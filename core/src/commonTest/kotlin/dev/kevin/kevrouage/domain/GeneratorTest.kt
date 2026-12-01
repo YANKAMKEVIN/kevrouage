@@ -15,7 +15,7 @@ class GeneratorTest {
     private val params = GenParams(chain = 3, decoys = 3, spares = 1, belts = 1, rusted = 1, impose = 1.0)
 
     @Test
-    fun `meme graine, meme niveau`() {
+    fun `meme graine - meme niveau`() {
         assertEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 42))
         assertTrue(LevelGenerator.generate(params, 42) != LevelGenerator.generate(params, 43))
     }

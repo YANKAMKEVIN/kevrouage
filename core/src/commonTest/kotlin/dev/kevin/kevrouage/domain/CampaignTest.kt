@@ -20,7 +20,7 @@ import kotlin.test.assertTrue
 
 class CampaignTest {
     @Test
-    fun `les 60 niveaux sont coherents, gagnables et a solution unique`() {
+    fun `les 60 niveaux sont coherents - gagnables et a solution unique`() {
         for (n in 1..Campaign.LEVELS) {
             val level = Campaign.level(n)
             assertNull(Rules.validate(level), "niveau $n : ${Rules.validate(level)}")
@@ -46,7 +46,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `le niveau 1 se gagne en un geste, chaque lecon pose sa regle`() {
+    fun `le niveau 1 se gagne en un geste - chaque lecon pose sa regle`() {
         val one = Campaign.level(1)
         assertEquals(listOf(Action.Place(1, one.tray.single())), Solver.solve(Rules.initial(one)).moves)
         assertEquals(Status.WON, Rules.initial(one).play(Action.Place(1, one.tray.single())).status)
@@ -83,7 +83,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `ateliers, niveaux corses et coffres`() {
+    fun `ateliers - niveaux corses et coffres`() {
         assertEquals(0, Campaign.stage(1))
         assertEquals(5, Campaign.stage(60))
         assertEquals(5, Campaign.stage(500))
@@ -98,7 +98,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `apres la campagne, l'atelier continue sans fin`() {
+    fun `apres la campagne - l'atelier continue sans fin`() {
         for (n in Campaign.LEVELS + 1..Campaign.LEVELS + 3) {
             val level = Campaign.level(n)
             assertEquals(1, Solver.analyse(level).solutions)

@@ -25,7 +25,7 @@ import kotlin.test.assertTrue
 
 class SessionTest {
     @Test
-    fun `annuler revient en arriere, meme apres un echec, mais pas apres une victoire`() {
+    fun `annuler revient en arriere - meme apres un echec - mais pas apres une victoire`() {
         val s = GameSession(TRIANGLE, par = 1)
         assertFalse(s.canUndo)
         assertFalse(s.undo())
@@ -41,7 +41,7 @@ class SessionTest {
     }
 
     @Test
-    fun `les etoiles - sans aide ni detour 3, sans indice 2, sinon 1`() {
+    fun `les etoiles - sans aide ni detour 3 - sans indice 2 - sinon 1`() {
         val perfect = GameSession(LINE, par = 1)
         perfect.play(place(1, M))
         assertEquals(3, perfect.stars())

@@ -47,7 +47,7 @@ class SolverTest {
     }
 
     @Test
-    fun `sans retirer, on ne peut parfois plus finir - le solveur retire d'abord`() {
+    fun `sans retirer - on ne peut parfois plus finir - le solveur retire d'abord`() {
         val blocked = Rules.initial(LINE).play(place(1, S))
         assertEquals(Verdict.DEAD, Solver.extend(blocked).verdict)
         val solution = Solver.solve(blocked)
@@ -55,7 +55,7 @@ class SolverTest {
     }
 
     @Test
-    fun `partie finie, budget epuise, niveau impossible`() {
+    fun `partie finie - budget epuise - niveau impossible`() {
         val won = Rules.initial(LINE).play(place(1, M))
         assertEquals(Verdict.WINNABLE, Solver.solve(won).verdict)
         assertEquals(Verdict.WINNABLE, Solver.extend(won).verdict)
@@ -71,7 +71,7 @@ class SolverTest {
     }
 
     @Test
-    fun `quand une seule roue retiree ne suffit pas, il repart de la solution de reference`() {
+    fun `quand une seule roue retiree ne suffit pas - il repart de la solution de reference`() {
         // Deux roues mal placées : il faut les retirer toutes les deux.
         val fixed = LINE.fixed.map { if (it.axle == 2) it.copy(axle = 3) else it }
         val level = Level(axles(0 to 18, 0 to 12, 0 to 6, 0 to 1), fixed, listOf(S, S, M, M))

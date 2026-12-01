@@ -13,7 +13,7 @@ import kotlin.test.assertTrue
  */
 class PaletteTest {
     @Test
-    fun `les textes ont un contraste d'au moins 4,5 sur leurs fonds`() {
+    fun `les textes ont un contraste d'au moins 4 -5 sur leurs fonds`() {
         val pairs =
             mapOf(
                 "encre sur papier" to (Palette.INK to Palette.PAPER),

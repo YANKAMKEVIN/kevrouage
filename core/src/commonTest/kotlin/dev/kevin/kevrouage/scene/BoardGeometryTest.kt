@@ -17,7 +17,7 @@ class BoardGeometryTest {
     private val g = BoardGeometry(360f, 560f, LINE)
 
     @Test
-    fun `la planche tient dans sa zone, la boite dessous`() {
+    fun `la planche tient dans sa zone - la boite dessous`() {
         assertEquals(560f * 0.2f, g.trayHeight, 0.01f)
         LINE.axles.indices.forEach { i ->
             val p = g.axle(i)
@@ -59,7 +59,7 @@ class BoardGeometryTest {
     }
 
     @Test
-    fun `la boite a une case par taille, toujours au meme endroit`() {
+    fun `la boite a une case par taille - toujours au meme endroit`() {
         GearSize.entries.forEach { size ->
             val c = g.traySlot(size)
             assertTrue(c.y > g.boardHeight)

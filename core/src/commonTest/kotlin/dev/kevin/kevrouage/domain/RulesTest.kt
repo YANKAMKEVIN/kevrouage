@@ -32,7 +32,7 @@ import kotlin.test.assertTrue
 
 class RulesTest {
     @Test
-    fun `deux roues engrenent a la somme exacte de leurs rayons, se heurtent en deca`() {
+    fun `deux roues engrenent a la somme exacte de leurs rayons - se heurtent en deca`() {
         val (a, b, c) = axles(0 to 0, 3 to 4, 0 to 4)
         assertTrue(Mechanism.meshes(a, S, b, M))
         assertTrue(!Mechanism.collides(a, S, b, M))
@@ -73,7 +73,7 @@ class RulesTest {
     }
 
     @Test
-    fun `poser joue la cloche, retirer et deplacer rendent la roue`() {
+    fun `poser joue la cloche - retirer et deplacer rendent la roue`() {
         val placed = Rules.apply(Rules.initial(LINE), place(1, M))
         assertIs<MoveResult.Moved>(placed)
         assertEquals(listOf(MoveEvent.Placed(1, M), MoveEvent.Rang(2, true)), placed.events)
@@ -110,7 +110,7 @@ class RulesTest {
     }
 
     @Test
-    fun `gestes refuses - roue fixe, boite vide, collision`() {
+    fun `gestes refuses - roue fixe - boite vide - collision`() {
         val start = Rules.initial(LINE)
         assertEquals(MoveResult.Refused(0, Refusal.FIXED), Rules.apply(start, place(0, S)))
         assertEquals(MoveResult.Refused(2, Refusal.FIXED), Rules.apply(start, Action.Remove(2)))
@@ -137,7 +137,7 @@ class RulesTest {
     }
 
     @Test
-    fun `une courroie croisee inverse le sens, une roue rouillee coince`() {
+    fun `une courroie croisee inverse le sens - une roue rouillee coince`() {
         val start = Rules.initial(BELTED)
         assertEquals(Spin.CCW, start.motion.spins[1])
         assertEquals(Spin.CW, start.motion.spins[2])

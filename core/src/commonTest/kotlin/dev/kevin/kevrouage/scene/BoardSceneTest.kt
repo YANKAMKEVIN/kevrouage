@@ -26,7 +26,7 @@ class BoardSceneTest {
     ) = Rules.apply(state, action) as MoveResult.Moved
 
     @Test
-    fun `poser une roue - elle rebondit, la manivelle donne un elan, la cloche sonne`() {
+    fun `poser une roue - elle rebondit - la manivelle donne un elan - la cloche sonne`() {
         val scene = BoardScene(LINE, timing)
         val start = Rules.initial(LINE)
         scene.reset(start)
@@ -85,7 +85,7 @@ class BoardSceneTest {
     }
 
     @Test
-    fun `un blocage fait trembler tout le bloc, sans elan`() {
+    fun `un blocage fait trembler tout le bloc - sans elan`() {
         val scene = BoardScene(TRIANGLE, timing)
         val start = Rules.initial(TRIANGLE)
         scene.reset(start)
@@ -99,7 +99,7 @@ class BoardSceneTest {
     }
 
     @Test
-    fun `retirer une roue l'efface, un refus la fait tressaillir`() {
+    fun `retirer une roue l'efface - un refus la fait tressaillir`() {
         val scene = BoardScene(LINE, timing)
         val idle = Rules.initial(LINE).play(place(1, S))
         scene.reset(idle)
@@ -126,7 +126,7 @@ class BoardSceneTest {
     }
 
     @Test
-    fun `en mode rapide, rien ne dure`() {
+    fun `en mode rapide - rien ne dure`() {
         val scene = BoardScene(LINE, Timing.INSTANT)
         val start = Rules.initial(LINE)
         scene.reset(start)

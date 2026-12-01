@@ -141,7 +141,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `niveau 2 - la main montre la grande roue dans la boite, puis l'axe`() =
+    fun `niveau 2 - la main montre la grande roue dans la boite - puis l'axe`() =
         runTest {
             val c = controller(GameMode.Route(2), progressAt(2))
             assertEquals(S, c.state.value.selected)
@@ -178,7 +178,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `retirer, deplacer, collision - chaque geste a sa reponse`() =
+    fun `retirer - deplacer - collision - chaque geste a sa reponse`() =
         runTest {
             val c = controller(GameMode.Route(3), progressAt(3))
             tap(c, 1)
@@ -250,7 +250,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `l'indice choisit la taille, se compte et s'efface au geste suivant`() =
+    fun `l'indice choisit la taille - se compte et s'efface au geste suivant`() =
         runTest {
             val repo = progressAt(3)
             val c = controller(GameMode.Route(3), repo)
