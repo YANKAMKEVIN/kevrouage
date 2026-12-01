@@ -270,7 +270,7 @@ class AppJourneyTest {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
 
-            // Le bouton principal : au moins 240 x 52 dp, centré entre 70 et 80 % de la hauteur.
+            // Le bouton principal : au moins 240 x 52 dp, centré entre 72 et 79 % de la hauteur.
             val play = onNodeWithTag("jouer").fetchSemanticsNode()
             assertTrue(play.size.width >= MAIN_WIDTH && play.size.height >= MAIN_HEIGHT, "bouton principal : ${play.size}")
             val center = play.boundsInRoot.center.y / PHONE_HEIGHT
@@ -358,8 +358,8 @@ class AppJourneyTest {
         const val MIN_TARGET = 44
         const val MAIN_WIDTH = 240
         const val MAIN_HEIGHT = 52
-        const val MAIN_FROM = 0.70f
-        const val MAIN_TO = 0.80f
+        const val MAIN_FROM = 0.72f
+        const val MAIN_TO = 0.79f
         const val PERCENT = 100
         val TEST_TIMEOUT = 5.minutes
     }
