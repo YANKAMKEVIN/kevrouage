@@ -209,7 +209,7 @@ class AppJourneyTest {
         tap("accueil")
         waitTag("ecran-accueil")
         assertEquals(listOf(first.code), progress.run?.moves)
-        assertTrue(exists("jour"))
+        assertFalse(exists("jour"))
         tap("jouer")
         waitTag("ecran-partie")
         waitUntil(timeoutMillis = TIMEOUT) { description("axe-${first.axle}") != free }
