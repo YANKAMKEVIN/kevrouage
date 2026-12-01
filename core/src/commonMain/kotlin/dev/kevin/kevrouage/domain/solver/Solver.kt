@@ -153,8 +153,7 @@ object Solver {
             for (axle in gears.indices) {
                 if (gears[axle] != null) continue
                 for (size in GearSize.entries) {
-                    if (level.trayCount(size) - placed.count { it == size } <= 0) continue
-                    if (!driven(gears, motion.spins, axle, size) || Mechanism.obstacle(level, gears, axle, size) >= 0) continue
+                    if (!candidate(placed, gears, motion.spins, axle, size)) continue
                     val child = k or (size.ordinal + 1L shl (axle * 2))
                     if (child in parent) continue
                     parent[child] = k
@@ -170,6 +169,18 @@ object Solver {
             }
             return true
         }
+
+        /** Une roue [size] reste dans la boîte, tient sur [axle] sans heurter, et engrène avec ce qui tourne. */
+        private fun candidate(
+            placed: List<GearSize?>,
+            gears: List<GearSize?>,
+            spins: List<*>,
+            axle: Int,
+            size: GearSize,
+        ): Boolean =
+            level.trayCount(size) - placed.count { it == size } > 0 &&
+                driven(gears, spins, axle, size) &&
+                Mechanism.obstacle(level, gears, axle, size) < 0
 
         /** La roue [size] posée sur [axle] engrène avec une roue qui tourne. */
         private fun driven(

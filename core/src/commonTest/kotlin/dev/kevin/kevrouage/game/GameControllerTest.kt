@@ -49,9 +49,7 @@ private class RecordingFeedback : BoardFeedback {
 
     override fun turn() = log.add("turn").let { }
 
-    override fun ring() = log.add("ring").let { }
-
-    override fun wrong() = log.add("wrong").let { }
+    override fun ring(right: Boolean) = log.add(if (right) "ring" else "wrong").let { }
 
     override fun jam() = log.add("jam").let { }
 

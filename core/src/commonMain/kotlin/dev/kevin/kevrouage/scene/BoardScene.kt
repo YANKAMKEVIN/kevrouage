@@ -200,9 +200,10 @@ class BoardScene(
         }
         for (axle in Teeth.order(motion.parents)) {
             val parent = motion.parents[axle]
-            val from = state.gearAt(parent)
-            val to = state.gearAt(axle)
-            if (from != null && to != null && (fresh || !before[axle]) && Teeth.meshes(state.level, parent, from, axle, to)) {
+            val from = state.gearAt(parent) ?: continue
+            val to = state.gearAt(axle) ?: continue
+            val starting = fresh || !before[axle]
+            if (starting && Teeth.meshes(state.level, parent, from, axle, to)) {
                 anchor[axle] = Teeth.align(state.level, parent, from, anchor[parent], axle, to)
             }
         }

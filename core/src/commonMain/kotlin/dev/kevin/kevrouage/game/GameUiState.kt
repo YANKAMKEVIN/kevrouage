@@ -131,9 +131,8 @@ interface BoardFeedback {
     /** La manivelle donne un élan : cliquetis. */
     fun turn()
 
-    fun ring()
-
-    fun wrong()
+    /** Une cloche se met à tourner : elle sonne juste ([right]) ou fait un bruit de travers. */
+    fun ring(right: Boolean)
 
     fun jam()
 
@@ -154,9 +153,7 @@ interface BoardFeedback {
 
         override fun turn() = Unit
 
-        override fun ring() = Unit
-
-        override fun wrong() = Unit
+        override fun ring(right: Boolean) = Unit
 
         override fun jam() = Unit
 

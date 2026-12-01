@@ -285,8 +285,8 @@ class GameController(
                     CueKind.PLACE -> deps.feedback.place()
                     CueKind.REMOVE -> deps.feedback.remove()
                     CueKind.TURN -> deps.feedback.turn()
-                    CueKind.RING -> deps.feedback.ring()
-                    CueKind.WRONG -> deps.feedback.wrong()
+                    CueKind.RING -> deps.feedback.ring(true)
+                    CueKind.WRONG -> deps.feedback.ring(false)
                     CueKind.JAM -> deps.feedback.jam()
                 }
             }
