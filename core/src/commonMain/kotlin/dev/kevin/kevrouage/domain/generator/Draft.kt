@@ -59,7 +59,8 @@ internal class Draft(
             val candidates = path.filter { it.kind == Kind.PATH }
             candidates[rng.nextInt(candidates.size)].kind = Kind.FIXED
         }
-        repeat(params.decoys) { decoy() ?: return null }
+        // Un leurre qui ne trouve pas sa place est simplement omis : la planche est déjà bien remplie.
+        repeat(params.decoys) { decoy() }
         repeat(params.rusted) { rusted() ?: return null }
         return assemble()
     }
@@ -216,7 +217,7 @@ internal class Draft(
         const val TRIES = 40
         const val CHOICES = 4
         const val JITTER = 5.0
-        const val MIN_GAP2 = 9
+        const val MIN_GAP2 = 16
         const val BELT_SPAN = 7
         val BELL_SIZES = listOf(GearSize.SMALL, GearSize.MEDIUM)
     }

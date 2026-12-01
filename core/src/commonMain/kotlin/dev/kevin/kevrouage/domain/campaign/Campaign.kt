@@ -66,7 +66,7 @@ object Campaign {
             decoys = base.decoys + step / GROWTH + if (hard) 1 else 0,
             // Une courroie un niveau sur deux à partir du deuxième atelier, pour varier les mécanismes.
             belts = if (stage >= 1 && (number % 2 == 1 || stage == 1)) 1 else 0,
-            crossed = base.crossed && number % 4 != 1,
+            crossed = base.crossed && number % 4 != 3,
         )
     }
 
@@ -79,8 +79,8 @@ object Campaign {
             GenParams(chain = 2, decoys = 2, spares = 1, impose = 0.5, width = 14, height = 20),
             GenParams(chain = 2, decoys = 3, spares = 1, impose = 0.5),
             GenParams(chain = 3, decoys = 3, spares = 1, rusted = 1, impose = 0.6, width = 17, height = 23),
-            GenParams(chain = 2, branch = 2, decoys = 3, spares = 1, rusted = 1, impose = 0.6, width = 18, height = 24),
-            GenParams(chain = 3, decoys = 4, spares = 2, crossed = true, rusted = 1, impose = 0.7, width = 18, height = 24),
+            GenParams(chain = 2, branch = 2, decoys = 3, spares = 1, rusted = 1, impose = 0.6, width = 19, height = 25),
+            GenParams(chain = 4, decoys = 4, spares = 2, crossed = true, rusted = 1, impose = 0.7, width = 18, height = 24),
             GenParams(chain = 3, branch = 2, decoys = 4, spares = 2, crossed = true, rusted = 1, impose = 0.7, width = 19, height = 25),
         )
 }

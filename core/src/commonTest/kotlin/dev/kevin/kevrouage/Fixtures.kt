@@ -54,7 +54,7 @@ val LINE =
  */
 val TRIANGLE =
     Level(
-        axles(8 to 20, 8 to 14, 12 to 17, 12 to 12, 8 to 9),
+        axles(8 to 20, 8 to 14, 12 to 17, 16 to 14, 12 to 11),
         listOf(FixedGear(0, M, Role.CRANK), FixedGear(1, M, Role.FIXED), FixedGear(3, M, Role.BELL)),
         listOf(S, S),
     )

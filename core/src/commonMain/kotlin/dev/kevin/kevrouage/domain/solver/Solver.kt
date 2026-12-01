@@ -71,7 +71,10 @@ object Solver {
         if (reference.verdict != Verdict.WINNABLE) return Solution(reference.verdict, nodes = spent + reference.nodes)
         val target = arrayOfNulls<GearSize>(state.placed.size)
         reference.moves.filterIsInstance<Action.Place>().forEach { target[it.axle] = it.size }
-        val removals = state.placed.indices.filter { state.placed[it] != null && state.placed[it] != target[it] }.map { Action.Remove(it) }
+        val removals =
+            state.placed.indices
+                .filter { state.placed[it] != null && state.placed[it] != target[it] }
+                .map { Action.Remove(it) }
         val placements = reference.moves.filterIsInstance<Action.Place>().filter { state.placed[it.axle] != it.size }
         return Solution(Verdict.WINNABLE, removals + placements, spent + reference.nodes)
     }

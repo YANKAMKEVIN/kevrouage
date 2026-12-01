@@ -37,7 +37,7 @@ internal object Handmade {
                 listOf(GearSize.SMALL, GearSize.MEDIUM, GearSize.MEDIUM),
             ),
             Level(
-                axles(8 to 20, 8 to 14, 12 to 17, 12 to 12, 8 to 9),
+                axles(8 to 20, 8 to 14, 12 to 17, 16 to 14, 12 to 11),
                 listOf(crank(0), FixedGear(1, GearSize.MEDIUM, Role.FIXED), FixedGear(3, GearSize.MEDIUM, Role.BELL)),
                 listOf(GearSize.SMALL, GearSize.SMALL),
             ),

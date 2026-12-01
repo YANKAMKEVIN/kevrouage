@@ -108,10 +108,11 @@ object Rules {
                 val gears = Mechanism.gears(state.level, state.placed)
                 val other = Mechanism.obstacle(state.level, gears, to, size, ignoring = from)
                 if (other >= 0) return MoveResult.Refused(to, Refusal.COLLIDES, other)
-                val placed = state.placed.toMutableList().also {
-                    it[from] = null
-                    it[to] = size
-                }
+                val placed =
+                    state.placed.toMutableList().also {
+                        it[from] = null
+                        it[to] = size
+                    }
                 conclude(state, placed, listOf(MoveEvent.Removed(from, size), MoveEvent.Placed(to, size)))
             }
         }
@@ -151,7 +152,8 @@ object Rules {
                 is Action.Remove -> return Preview(PreviewKind.IDLE)
             }
         return when (val result = apply(state, action)) {
-            is MoveResult.Refused -> Preview(PreviewKind.COLLIDES, other = result.other)
+            is MoveResult.Refused ->
+                if (result.reason == Refusal.COLLIDES) Preview(PreviewKind.COLLIDES, other = result.other) else Preview(PreviewKind.IDLE)
             MoveResult.Ignored -> Preview(PreviewKind.IDLE)
             is MoveResult.Moved -> {
                 val after = result.state
@@ -174,16 +176,20 @@ object Rules {
     fun validate(level: Level): String? {
         val gears = Mechanism.gears(level, emptyList())
         val clash =
-            level.fixed.any { f ->
-                Mechanism.obstacle(level, gears, f.axle, f.size) >= 0
-            }
+            level.fixed.any { f -> f.axle in level.axles.indices && Mechanism.obstacle(level, gears, f.axle, f.size) >= 0 }
         return when {
             level.axles.size > Level.MAX_AXLES -> "Trop d'axes"
             level.axles.withIndex().any { (i, a) -> a.id != i } -> "Identifiants d'axes désordonnés"
-            level.axles.map { it.x to it.y }.toSet().size != level.axles.size -> "Deux axes au même endroit"
+            level.axles
+                .map { it.x to it.y }
+                .toSet()
+                .size != level.axles.size -> "Deux axes au même endroit"
             level.fixed.count { it.role == Role.CRANK } != 1 -> "Il faut une seule manivelle"
             level.bells.isEmpty() -> "Aucune cloche"
-            level.fixed.any { it.axle !in level.axles.indices } || level.fixed.map { it.axle }.toSet().size != level.fixed.size ->
+            level.fixed.any { it.axle !in level.axles.indices } || level.fixed
+                .map { it.axle }
+                .toSet()
+                .size != level.fixed.size ->
                 "Roue fixe mal placée"
             level.belts.any { level.fixedAt(it.a) == null || level.fixedAt(it.b) == null } -> "Courroie sans poulie"
             clash -> "Deux roues fixes se heurtent"

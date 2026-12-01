@@ -19,7 +19,7 @@ class Inspecter {
             val ms = (System.nanoTime() - start) / 1_000_000
             val analysis = Solver.analyse(level)
             println(
-                "niveau $number : ${ms} ms, par ${analysis.par}, solutions ${analysis.solutions}, " +
+                "niveau $number : $ms ms, par ${analysis.par}, solutions ${analysis.solutions}, " +
                     "axes ${level.axles.size}, boîte ${level.tray.size}, effort ${analysis.nodes}",
             )
         }

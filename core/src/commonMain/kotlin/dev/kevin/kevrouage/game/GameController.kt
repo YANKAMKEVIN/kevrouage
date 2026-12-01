@@ -128,7 +128,13 @@ class GameController(
             game.placed[axle] != null -> play(Action.Remove(axle))
             else -> {
                 val size = state.value.selected
-                if (size == null || game.inTray(size) <= 0) refuse(MoveResult.Refused(axle, Refusal.NO_GEAR)) else play(Action.Place(axle, size))
+                if (size == null ||
+                    game.inTray(size) <= 0
+                ) {
+                    refuse(MoveResult.Refused(axle, Refusal.NO_GEAR))
+                } else {
+                    play(Action.Place(axle, size))
+                }
             }
         }
     }
