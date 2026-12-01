@@ -1,12 +1,16 @@
 package dev.kevin.kevrouage
 
-import dev.kevin.kevrouage.domain.model.Bus
-import dev.kevin.kevrouage.domain.model.Dest
-import dev.kevin.kevrouage.domain.model.Dir
+import dev.kevin.kevrouage.domain.model.Action
+import dev.kevin.kevrouage.domain.model.Axle
+import dev.kevin.kevrouage.domain.model.Belt
+import dev.kevin.kevrouage.domain.model.FixedGear
 import dev.kevin.kevrouage.domain.model.GameState
+import dev.kevin.kevrouage.domain.model.GearSize
 import dev.kevin.kevrouage.domain.model.Level
 import dev.kevin.kevrouage.domain.model.MoveResult
 import dev.kevin.kevrouage.domain.model.Progress
+import dev.kevin.kevrouage.domain.model.Role
+import dev.kevin.kevrouage.domain.model.Spin
 import dev.kevin.kevrouage.domain.repository.ProgressRepository
 import dev.kevin.kevrouage.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,35 +34,52 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+fun axles(vararg points: Pair<Int, Int>): List<Axle> = points.mapIndexed { i, (x, y) -> Axle(i, x, y) }
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+val S = GearSize.SMALL
+val M = GearSize.MEDIUM
+val L = GearSize.LARGE
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
+/** Une ligne droite : manivelle (0), un axe libre (1), une cloche (2). Une moyenne au milieu suffit. */
+val LINE =
     Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
+        axles(0 to 12, 0 to 6, 0 to 1),
+        listOf(FixedGear(0, M, Role.CRANK), FixedGear(2, S, Role.BELL)),
+        listOf(S, M),
     )
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
+/**
+ * Le piège du triangle : manivelle (0) et roue fixée (1) engrènent ; une petite en (2) les touche toutes
+ * les deux (boucle impaire). La cloche (3) se rejoint par (4).
+ */
+val TRIANGLE =
     Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
+        axles(8 to 20, 8 to 14, 12 to 17, 12 to 12, 8 to 9),
+        listOf(FixedGear(0, M, Role.CRANK), FixedGear(1, M, Role.FIXED), FixedGear(3, M, Role.BELL)),
+        listOf(S, S),
     )
 
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+/**
+ * Une courroie croisée relie les poulies (1) et (2) ; une moyenne en (6) mène à la cloche (3), qui veut
+ * tourner dans le sens horaire. Une roue rouillée (5) guette l'axe (4), voisin de la manivelle.
+ */
+val BELTED =
+    Level(
+        axles(0 to 20, 0 to 14, 12 to 14, 12 to 3, 6 to 20, 6 to 26, 12 to 8),
+        listOf(
+            FixedGear(0, M, Role.CRANK),
+            FixedGear(1, M, Role.FIXED),
+            FixedGear(2, M, Role.FIXED),
+            FixedGear(3, S, Role.BELL, want = Spin.CW),
+            FixedGear(5, M, Role.RUSTED),
+        ),
+        listOf(M),
+        belts = listOf(Belt(1, 2, crossed = true)),
+    )
+
+fun GameState.play(vararg actions: Action): GameState = actions.fold(this) { s, a -> (Rules.apply(s, a) as MoveResult.Moved).state }
+
+fun place(
+    axle: Int,
+    size: GearSize,
+) = Action.Place(axle, size)

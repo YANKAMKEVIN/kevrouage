@@ -1,75 +1,103 @@
 package dev.kevin.kevrouage.domain.model
 
-/** Sens de marche d'un minibus dans la cour (y vers le bas). */
-enum class Dir(
-    val dx: Int,
-    val dy: Int,
+/**
+ * Tailles de roue. Le rayon est compté en crans de la planche (la grille des axes) ; toutes les roues
+ * ont la même finesse de denture, donc n'importe lesquelles engrènent entre elles.
+ */
+enum class GearSize(
+    val radius: Int,
 ) {
-    N(0, -1),
-    E(1, 0),
-    S(0, 1),
-    W(-1, 0),
+    SMALL(2),
+    MEDIUM(3),
+    LARGE(4),
     ;
 
-    val horizontal: Boolean get() = dx != 0
+    /** Nombre de dents : proportionnel au rayon. */
+    val teeth: Int get() = radius * TEETH_PER_NOTCH
+
+    companion object {
+        const val TEETH_PER_NOTCH = 5
+        val MAX_RADIUS: Int = LARGE.radius
+    }
 }
 
-/** Destinations : chacune a sa couleur ET son pictogramme (jamais la couleur seule). */
-enum class Dest { PLAGE, MARCHE, MONTAGNE, VILLAGE, PORT, VILLE, STADE }
+/** Sens de rotation vu de face (l'axe y descend : horaire = angle croissant). */
+enum class Spin(
+    val sign: Int,
+) {
+    CW(1),
+    CCW(-1),
+    ;
 
-data class Cell(
+    val reversed: Spin get() = if (this == CW) CCW else CW
+}
+
+/** Un axe planté dans la planche, en crans. */
+data class Axle(
+    val id: Int,
     val x: Int,
     val y: Int,
 )
 
-/**
- * Un minibus garé dans la cour : il occupe [len] cases à partir de ([x], [y]) (coin haut-gauche),
- * et roule tout droit dans le sens [dir] jusqu'à sortir de la cour.
- */
-data class Bus(
-    val id: Int,
-    val x: Int,
-    val y: Int,
-    val len: Int,
-    val dir: Dir,
-    val dest: Dest,
-) {
-    /** Deux places par case : 4 pour un minibus, 6 pour un car. */
-    val seats: Int get() = len * SEATS_PER_CELL
+/** Rôle d'une roue posée d'avance. */
+enum class Role {
+    /** La manivelle : c'est elle qui tourne et entraîne tout. */
+    CRANK,
 
-    fun cells(): List<Cell> = List(len) { i -> if (dir.horizontal) Cell(x + i, y) else Cell(x, y + i) }
+    /** Une cloche à faire sonner, parfois dans un sens imposé. */
+    BELL,
 
-    /** Case de l'avant (côté du sens de marche). */
-    fun front(): Cell =
-        when (dir) {
-            Dir.E -> Cell(x + len - 1, y)
-            Dir.S -> Cell(x, y + len - 1)
-            Dir.N, Dir.W -> Cell(x, y)
-        }
+    /** Une roue fixée à son axe : elle tourne librement mais ne se retire pas. */
+    FIXED,
 
-    companion object {
-        const val SEATS_PER_CELL = 2
-    }
+    /** Une roue rouillée : elle ne tourne pas, et coince tout ce qui l'entraîne. */
+    RUSTED,
 }
 
+/** Roue posée d'avance sur l'axe [axle], qu'on ne peut pas retirer. [want] : sens imposé (cloches). */
+data class FixedGear(
+    val axle: Int,
+    val size: GearSize,
+    val role: Role,
+    val want: Spin? = null,
+)
+
+/** Courroie entre deux axes à roue fixe : ils tournent dans le même sens, ou en sens inverse si elle est croisée. */
+data class Belt(
+    val a: Int,
+    val b: Int,
+    val crossed: Boolean = false,
+)
+
 /**
- * Un niveau : la cour ([width] x [height]) et ses minibus, les étals qui gênent ([blocks]),
- * la file des voyageurs (dans l'ordre) et le nombre de places à quai ([slots]).
- * Si [mystery], seuls les premiers voyageurs de la file montrent leur destination.
+ * Un niveau : les axes de la planche, les roues posées d'avance (une manivelle, une ou deux cloches,
+ * parfois des roues fixées ou rouillées), les courroies, et la boîte de roues à poser ([tray]).
  */
 data class Level(
-    val width: Int,
-    val height: Int,
-    val buses: List<Bus>,
-    val queue: List<Dest>,
-    val slots: Int,
-    val blocks: Set<Cell> = emptySet(),
-    val mystery: Boolean = false,
+    val axles: List<Axle>,
+    val fixed: List<FixedGear>,
+    val tray: List<GearSize>,
+    val belts: List<Belt> = emptyList(),
+    val crankSpin: Spin = Spin.CW,
 ) {
-    val dests: List<Dest> get() = buses.map { it.dest }.distinct().sortedBy { it.ordinal }
+    private val byAxle: Array<FixedGear?> =
+        arrayOfNulls<FixedGear>(axles.size).also { table -> fixed.forEach { if (it.axle in table.indices) table[it.axle] = it } }
+
+    val crank: FixedGear get() = fixed.first { it.role == Role.CRANK }
+
+    val bells: List<FixedGear> get() = fixed.filter { it.role == Role.BELL }
+
+    /** Roue posée d'avance sur l'axe [axle], s'il y en a une. */
+    fun fixedAt(axle: Int): FixedGear? = byAxle.getOrNull(axle)
+
+    /** Nombre de roues de taille [size] dans la boîte au départ. */
+    fun trayCount(size: GearSize): Int = tray.count { it == size }
+
+    /** Tailles présentes dans la boîte, de la plus petite à la plus grande. */
+    val traySizes: List<GearSize> get() = tray.distinct().sortedBy { it.ordinal }
 
     companion object {
-        /** Voyageurs dont la destination reste visible en tête d'une file « mystère ». */
-        const val MYSTERY_VISIBLE = 4
+        /** Au plus 30 axes : l'état d'une planche tient dans un entier de 64 bits (2 bits par axe). */
+        const val MAX_AXLES = 30
     }
 }

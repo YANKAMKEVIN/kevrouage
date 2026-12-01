@@ -1,156 +1,211 @@
 package dev.kevin.kevrouage.scene
 
 import dev.kevin.kevrouage.domain.model.GameState
+import dev.kevin.kevrouage.domain.model.GearSize
 import dev.kevin.kevrouage.domain.model.Level
 import dev.kevin.kevrouage.domain.model.MoveEvent
+import dev.kevin.kevrouage.domain.model.Status
+import kotlin.math.PI
+import kotlin.math.sin
 
 /** Durées des animations, en millisecondes. Tout à zéro en mode rapide (parcours automatisés). */
 data class Timing(
-    val exitMs: Long = 420,
-    val hopMs: Long = 230,
-    val hopGapMs: Long = 75,
-    val leavePauseMs: Long = 110,
-    val leaveMs: Long = 380,
+    val popMs: Long = 280,
+    val removeMs: Long = 220,
+    val runMs: Long = 1_500,
+    val winRunMs: Long = 2_600,
+    val shakeMs: Long = 450,
+    val ringMs: Long = 950,
     val bumpMs: Long = 320,
 ) {
     companion object {
-        val INSTANT = Timing(0, 0, 0, 0, 0, 0)
+        val INSTANT = Timing(0, 0, 0, 0, 0, 0, 0)
     }
 }
 
-enum class BusPhase { YARD, EXITING, DOCKED, LEAVING, GONE }
-
-/** Où en est un minibus à un instant donné. */
-data class BusPose(
-    val phase: BusPhase,
-    /** Avancement de la phase (0..1) pour EXITING et LEAVING. */
-    val progress: Float,
-    val slot: Int,
-    /** Avancement du sursaut « bloqué » (0..1), ou -1. */
-    val bump: Float,
-    val boarded: Int,
+/** Comment dessiner une roue à un instant : angle (radians), échelle (rebond d'apparition), tremblement. */
+data class GearPose(
+    val angle: Float,
+    val scale: Float,
+    /** Décalage du tremblement, en crans (blocage, toucher refusé). */
+    val shake: Float,
 )
 
-enum class CueKind { EXIT, HOP, DEPART }
+/** Une roue qu'on vient de retirer et qui s'efface. */
+data class Ghost(
+    val axle: Int,
+    val size: GearSize,
+    val progress: Float,
+)
 
-/** Un son à jouer à l'instant [at] ; [step] monte d'un cran à chaque voyageur du même minibus. */
+enum class CueKind { PLACE, REMOVE, TURN, RING, WRONG, JAM }
+
+/** Un son à jouer à l'instant [at]. */
 data class Cue(
     val at: Long,
     val kind: CueKind,
-    val step: Int = 0,
-)
-
-/** Un voyageur en train de sauter de la file vers son minibus. */
-data class Hop(
-    val traveler: Int,
-    val busId: Int,
-    val seat: Int,
-    val progress: Float,
 )
 
 /**
- * La scène animée du plateau, en Kotlin pur : elle transforme les événements des règles en une
- * chronologie (sortie du minibus, montée des voyageurs un par un, départ) que l'écran lit à chaque image.
- * Le joueur peut rejouer pendant une animation : les chronologies se chevauchent sans se gêner.
+ * La scène animée du plateau, en Kotlin pur. La manivelle tourne par élans (après chaque geste,
+ * plus longtemps à la victoire) puis s'arrête : l'écran ne redessine que pendant ces élans. Chaque roue
+ * entraînée suit la manivelle à sa vitesse, dents calées sur celles qui la mènent.
  */
 class BoardScene(
     private val level: Level,
     private val timing: Timing = Timing(),
 ) {
-    private val exitAt = LongArray(level.buses.size) { NEVER }
-    private val leaveAt = LongArray(level.buses.size) { NEVER }
-    private val bumpAt = LongArray(level.buses.size) { NEVER }
-    private val slotOf = IntArray(level.buses.size) { -1 }
-    private val hopAt = LongArray(level.queue.size) { NEVER }
-    private val hopBus = IntArray(level.queue.size) { -1 }
-    private val hopSeat = IntArray(level.queue.size) { -1 }
-    private var lastHopAt = PAST
+    private val n = level.axles.size
+    private val anchor = DoubleArray(n)
+    private val anchorCrank = DoubleArray(n)
+    private val rate = DoubleArray(n)
+    private val turning = BooleanArray(n)
+    private val popAt = LongArray(n) { NEVER }
+    private val shakeAt = LongArray(n) { NEVER }
+    private val shakeMs = LongArray(n)
+    private val ringAt = LongArray(n) { NEVER }
+    private val ringRight = BooleanArray(n)
+    private val goneAt = LongArray(n) { NEVER }
+    private val goneSize = arrayOfNulls<GearSize>(n)
+    private var crankBase = 0.0
+    private var runStart = NEVER
+    private var runLength = 0L
 
     /** Instant où toutes les animations lancées seront finies. */
     var settleAt: Long = PAST
         private set
 
+    /** Instant où l'issue du dernier geste (victoire, blocage) peut être présentée. */
+    var resultAt: Long = PAST
+        private set
+
     /** Remet la scène dans l'état [state], sans animation (reprise, annulation, nouveau niveau). */
     fun reset(state: GameState) {
-        exitAt.fill(NEVER)
-        leaveAt.fill(NEVER)
-        bumpAt.fill(NEVER)
-        slotOf.fill(-1)
-        hopAt.fill(NEVER)
-        hopBus.fill(-1)
-        lastHopAt = PAST
+        popAt.fill(NEVER)
+        shakeAt.fill(NEVER)
+        ringAt.fill(NEVER)
+        goneAt.fill(NEVER)
+        goneSize.fill(null)
+        runStart = NEVER
         settleAt = PAST
-        val boarded = IntArray(level.buses.size)
-        state.quay.forEachIndexed { slot, docked ->
-            if (docked != null) {
-                exitAt[docked.busId] = PAST
-                slotOf[docked.busId] = slot
-                boarded[docked.busId] = docked.boarded
-            }
-        }
-        level.buses.forEach { bus ->
-            if (!state.inYard(bus.id) && exitAt[bus.id] == NEVER) {
-                exitAt[bus.id] = PAST
-                leaveAt[bus.id] = PAST
-            }
-        }
-        // Les voyageurs déjà partis : on ne retient que ceux assis dans un minibus encore à quai.
-        var next = 0
-        state.quay.filterNotNull().forEach { docked ->
-            repeat(docked.boarded) { seat ->
-                if (next < state.served) {
-                    hopAt[next] = PAST
-                    hopBus[next] = docked.busId
-                    hopSeat[next] = seat
-                    next++
-                }
-            }
-        }
-        for (i in next until state.served) hopAt[i] = PAST
+        resultAt = PAST
+        recalibrate(state, PAST, fresh = true)
     }
 
-    /** Programme les animations d'un coup joué à l'instant [now] ; renvoie les sons à jouer, dans l'ordre. */
+    /** Programme les animations d'un geste joué à l'instant [now] ; renvoie les sons, dans l'ordre. */
     fun apply(
+        state: GameState,
         events: List<MoveEvent>,
         now: Long,
     ): List<Cue> {
         val cues = ArrayList<Cue>()
+        var jammed = false
         for (event in events) {
             when (event) {
-                is MoveEvent.Exited -> {
-                    exitAt[event.busId] = now
-                    slotOf[event.busId] = event.slot
-                    settle(now + timing.exitMs)
-                    cues += Cue(now, CueKind.EXIT)
+                is MoveEvent.Placed -> {
+                    popAt[event.axle] = now
+                    goneAt[event.axle] = NEVER
+                    settle(now + timing.popMs)
+                    cues += Cue(now, CueKind.PLACE)
                 }
-                is MoveEvent.Boarded -> {
-                    val arrival = exitAt[event.busId] + timing.exitMs
-                    val start = maxOf(now, arrival, if (lastHopAt == PAST) now else lastHopAt + timing.hopGapMs)
-                    hopAt[event.traveler] = start
-                    hopBus[event.traveler] = event.busId
-                    hopSeat[event.traveler] = event.seat
-                    lastHopAt = start
-                    settle(start + timing.hopMs)
-                    cues += Cue(start + timing.hopMs, CueKind.HOP, event.seat)
+                is MoveEvent.Removed -> {
+                    goneAt[event.axle] = now
+                    goneSize[event.axle] = event.size
+                    settle(now + timing.removeMs)
+                    cues += Cue(now, CueKind.REMOVE)
                 }
-                is MoveEvent.Departed -> {
-                    val start = maxOf(now, lastHopAt + timing.hopMs + timing.leavePauseMs)
-                    leaveAt[event.busId] = start
-                    settle(start + timing.leaveMs)
-                    cues += Cue(start, CueKind.DEPART)
+                is MoveEvent.Jammed -> {
+                    jammed = true
+                    event.jam.axles.forEach { shake(it, now, timing.shakeMs) }
+                    resultAt = maxOf(resultAt, now + timing.shakeMs)
+                    cues += Cue(now, CueKind.JAM)
+                }
+                is MoveEvent.Rang -> {
+                    val at = now + timing.popMs / 2
+                    ringAt[event.axle] = at
+                    ringRight[event.axle] = event.right
+                    settle(at + timing.ringMs)
+                    resultAt = maxOf(resultAt, at + timing.ringMs)
+                    cues += Cue(at, if (event.right) CueKind.RING else CueKind.WRONG)
                 }
             }
         }
-        return cues
+        recalibrate(state, now, fresh = false)
+        if (!jammed && state.motion.spins.count { it != null } > 1) {
+            run(now, if (state.status == Status.WON) timing.winRunMs else timing.runMs)
+            cues += Cue(now, CueKind.TURN)
+        }
+        return cues.sortedBy { it.at }
     }
 
-    /** Le minibus [busId], bloqué, sursaute à l'instant [now]. */
-    fun bump(
-        busId: Int,
+    /** La manivelle donne un élan à partir de [now] pendant [length] ms. */
+    fun run(
         now: Long,
+        length: Long = timing.runMs,
     ) {
-        bumpAt[busId] = now
-        settle(now + timing.bumpMs)
+        crankBase = crankAt(now)
+        runStart = now
+        runLength = length
+        settle(now + length)
+    }
+
+    /** Le toucher sur l'axe [axle] est refusé : sa roue tressaille. */
+    fun bump(
+        axle: Int,
+        now: Long,
+    ) = shake(axle, now, timing.bumpMs)
+
+    private fun shake(
+        axle: Int,
+        now: Long,
+        length: Long,
+    ) {
+        shakeAt[axle] = now
+        shakeMs[axle] = length
+        settle(now + length)
+    }
+
+    /** Angle parcouru par la manivelle à l'instant [t] (un élan : trois quarts de tour, doux au départ et à l'arrivée). */
+    fun crankAt(t: Long): Double {
+        if (runStart == NEVER || t <= runStart) return crankBase
+        val p = ratio(t, runStart, runLength).toDouble()
+        val eased = p * p * (3 - 2 * p)
+        return crankBase + RUN_TURN * runLength / timing.runMs.coerceAtLeast(1) * eased
+    }
+
+    private fun angleAt(
+        axle: Int,
+        t: Long,
+    ): Double = if (turning[axle]) anchor[axle] + rate[axle] * (crankAt(t) - anchorCrank[axle]) else anchor[axle]
+
+    /**
+     * Fige l'angle de chaque roue à l'instant [now], prend la nouvelle transmission, et cale les dents de
+     * chaque roue qui se met à tourner sur celles de la roue qui la mène.
+     */
+    private fun recalibrate(
+        state: GameState,
+        now: Long,
+        fresh: Boolean,
+    ) {
+        val crank = crankAt(now)
+        val before = turning.copyOf()
+        for (i in 0 until n) {
+            anchor[i] = if (fresh) 0.0 else angleAt(i, now)
+            anchorCrank[i] = crank
+        }
+        val motion = state.motion
+        for (i in 0 until n) {
+            turning[i] = motion.spins[i] != null
+            rate[i] = motion.rates[i]
+        }
+        for (axle in Teeth.order(motion.parents)) {
+            val parent = motion.parents[axle]
+            val from = state.gearAt(parent)
+            val to = state.gearAt(axle)
+            if (from != null && to != null && (fresh || !before[axle]) && Teeth.meshes(state.level, parent, from, axle, to)) {
+                anchor[axle] = Teeth.align(state.level, parent, from, anchor[parent], axle, to)
+            }
+        }
     }
 
     private fun settle(at: Long) {
@@ -159,56 +214,43 @@ class BoardScene(
 
     fun animating(now: Long): Boolean = now < settleAt
 
-    fun busPose(
-        busId: Int,
+    fun pose(
+        axle: Int,
         now: Long,
-    ): BusPose {
-        val bump = if (bumpAt[busId] != NEVER && now < bumpAt[busId] + timing.bumpMs) ratio(now, bumpAt[busId], timing.bumpMs) else -1f
-        val slot = slotOf[busId]
-        val boarded = boarded(busId, now)
-        return when {
-            exitAt[busId] == NEVER || now < exitAt[busId] -> BusPose(BusPhase.YARD, 0f, -1, bump, 0)
-            leaveAt[busId] != NEVER && now >= leaveAt[busId] + timing.leaveMs -> BusPose(BusPhase.GONE, 1f, slot, -1f, boarded)
-            leaveAt[busId] != NEVER && now >= leaveAt[busId] ->
-                BusPose(BusPhase.LEAVING, ratio(now, leaveAt[busId], timing.leaveMs), slot, -1f, boarded)
-            now < exitAt[busId] + timing.exitMs -> BusPose(BusPhase.EXITING, ratio(now, exitAt[busId], timing.exitMs), slot, -1f, boarded)
-            else -> BusPose(BusPhase.DOCKED, 1f, slot, -1f, boarded)
-        }
+    ): GearPose {
+        val pop = if (popAt[axle] != NEVER && now < popAt[axle] + timing.popMs) backOut(ratio(now, popAt[axle], timing.popMs)) else 1f
+        val shaking = shakeAt[axle] != NEVER && now < shakeAt[axle] + shakeMs[axle]
+        val shake =
+            if (shaking) {
+                val p = ratio(now, shakeAt[axle], shakeMs[axle])
+                sin(p * SHAKES * PI.toFloat()) * (1f - p) * SHAKE
+            } else {
+                0f
+            }
+        return GearPose(angleAt(axle, now).toFloat(), pop, shake)
     }
 
-    /** Voyageurs assis dans le minibus [busId] à l'instant [now]. */
-    fun boarded(
-        busId: Int,
+    /** Balancement de la cloche [axle] (-1..1) pendant qu'elle sonne. */
+    fun bellSwing(
+        axle: Int,
         now: Long,
-    ): Int {
-        var count = 0
-        for (i in hopAt.indices) {
-            if (hopBus[i] == busId && hopAt[i] != NEVER && now >= hopAt[i] + timing.hopMs) count++
-        }
-        return count
+    ): Float {
+        val at = ringAt[axle]
+        if (at == NEVER || now < at || now >= at + timing.ringMs) return 0f
+        val p = ratio(now, at, timing.ringMs)
+        return sin(p * SWINGS * PI.toFloat()) * (1f - p)
     }
 
-    /** Nombre de voyageurs partis de la file à l'instant [now], fractionnaire pendant un saut : la file avance en douceur. */
-    fun queueOffset(now: Long): Float {
-        var offset = 0f
-        for (i in hopAt.indices) {
-            val at = hopAt[i]
-            if (at == NEVER || now < at) break
-            offset += if (now >= at + timing.hopMs) 1f else ratio(now, at, timing.hopMs)
-        }
-        return offset
-    }
+    /** La cloche [axle] a sonné dans le bon sens à son dernier coup. */
+    fun rangRight(axle: Int): Boolean = ringRight[axle]
 
-    /** Voyageurs en plein saut à l'instant [now]. */
-    fun hops(now: Long): List<Hop> {
-        val list = ArrayList<Hop>()
-        for (i in hopAt.indices) {
-            val at = hopAt[i]
-            if (at == NEVER || now < at) break
-            if (now < at + timing.hopMs) list += Hop(i, hopBus[i], hopSeat[i], ratio(now, at, timing.hopMs))
+    /** Roues retirées en train de s'effacer. */
+    fun ghosts(now: Long): List<Ghost> =
+        (0 until n).mapNotNull { i ->
+            val size = goneSize[i]
+            val at = goneAt[i]
+            if (size != null && at != NEVER && now < at + timing.removeMs) Ghost(i, size, ratio(now, at, timing.removeMs)) else null
         }
-        return list
-    }
 
     private fun ratio(
         now: Long,
@@ -216,8 +258,19 @@ class BoardScene(
         duration: Long,
     ): Float = if (duration <= 0) 1f else ((now - start).toFloat() / duration).coerceIn(0f, 1f)
 
+    private fun backOut(t: Float): Float {
+        val u = t - 1f
+        return 1f + BACK_C3 * u * u * u + BACK_C1 * u * u
+    }
+
     private companion object {
         const val NEVER = Long.MAX_VALUE
         const val PAST = Long.MIN_VALUE / 4
+        const val RUN_TURN = 1.5 * PI
+        const val SHAKES = 6f
+        const val SHAKE = 0.18f
+        const val SWINGS = 5f
+        const val BACK_C1 = 1.70158f
+        const val BACK_C3 = BACK_C1 + 1f
     }
 }
