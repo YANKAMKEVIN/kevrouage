@@ -122,8 +122,7 @@ private fun Stage(card: StageCard) {
 /** Le poinçon de l'atelier : une roue frappée dans le métal une fois gagné, un cadenas sinon. */
 @Composable
 private fun Stamp(card: StageCard) {
-    val size = GearSize.entries[card.index % GearSize.entries.size]
-    val metal = size.metal
+    val metal = GearSize.entries[card.index % GearSize.entries.size].metal
     val label = stringResource(if (card.stamped) Res.string.album_stamp_done else Res.string.album_stamp_todo)
     Box(Modifier.size(Dimens.stamp).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         if (card.stamped) {
