@@ -44,4 +44,7 @@ object Dimens {
     val titleOutline = 6.dp
     val logoOutline = 8.dp
     val chip = 36.dp
+
+    /** Plus petite cible tactile. */
+    val target = 44.dp
 }

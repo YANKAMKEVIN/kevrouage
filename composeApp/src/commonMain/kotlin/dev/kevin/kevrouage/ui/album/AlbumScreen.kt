@@ -29,7 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.kevrouage.domain.campaign.Campaign
-import dev.kevin.kevrouage.domain.model.Dest
+import dev.kevin.kevrouage.domain.model.GearSize
 import dev.kevin.kevrouage.presentation.album.AlbumUiState
 import dev.kevin.kevrouage.presentation.album.AlbumViewModel
 import dev.kevin.kevrouage.presentation.album.StageCard
@@ -43,16 +43,16 @@ import dev.kevin.kevrouage.resources.album_stamp_todo
 import dev.kevin.kevrouage.resources.album_title
 import dev.kevin.kevrouage.resources.back
 import dev.kevin.kevrouage.resources.stars
-import dev.kevin.kevrouage.ui.components.GareIcons
+import dev.kevin.kevrouage.ui.components.AtelierIcons
 import dev.kevin.kevrouage.ui.components.MenuScaffold
 import dev.kevin.kevrouage.ui.components.ProgressPill
-import dev.kevin.kevrouage.ui.game.drawPictogram
+import dev.kevin.kevrouage.ui.game.drawGear
 import dev.kevin.kevrouage.ui.text.stageName
+import dev.kevin.kevrouage.ui.theme.AtelierColors
+import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
-import dev.kevin.kevrouage.ui.theme.GareColors
-import dev.kevin.kevrouage.ui.theme.GareTheme
 import dev.kevin.kevrouage.ui.theme.Spacing
-import dev.kevin.kevrouage.ui.theme.colors
+import dev.kevin.kevrouage.ui.theme.metal
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -63,7 +63,7 @@ fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
     AlbumScreenContent(state, viewModel::onBack)
 }
 
-/** Le carnet de route : une page par gare, tamponnée quand ses dix niveaux sont gagnés. */
+/** Le carnet d'Adjo : une page par atelier, poinçonnée quand ses dix niveaux sont gagnés. */
 @Composable
 fun AlbumScreenContent(
     state: AlbumUiState,
@@ -77,11 +77,11 @@ fun AlbumScreenContent(
             Text(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = GareTheme.type.bodyStrong,
+                style = AtelierTheme.type.bodyStrong,
             )
             state.stages.forEach { Stage(it) }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = GareTheme.type.body)
+                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = AtelierTheme.type.body)
             }
         }
     }
@@ -95,46 +95,47 @@ private fun Stage(card: StageCard) {
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (reached) GareColors.Paper else GareColors.SandDeep)
-            .border(Dimens.border, if (card.current) GareColors.Action else GareColors.SandLine, shape)
+            .background(if (reached) AtelierColors.Paper else AtelierColors.SandDeep)
+            .border(Dimens.border, if (card.current) AtelierColors.Action else AtelierColors.SandLine, shape)
             .padding(Spacing.m)
-            .testTag("gare-${card.index}"),
+            .testTag("atelier-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Stamp(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(stringResource(stageName(card.index)), style = GareTheme.type.heading)
+            Text(stringResource(stageName(card.index)), style = AtelierTheme.type.heading)
             if (reached) {
                 ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
-                    style = GareTheme.type.label,
+                    style = AtelierTheme.type.label,
                 )
             } else {
-                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = GareTheme.type.label)
+                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = AtelierTheme.type.label)
             }
         }
     }
 }
 
-/** Le tampon de la gare : à l'encre de sa couleur une fois gagné, en creux sinon. */
+/** Le poinçon de l'atelier : une roue frappée dans le métal une fois gagné, un cadenas sinon. */
 @Composable
 private fun Stamp(card: StageCard) {
-    val dest = Dest.entries[card.index % Dest.entries.size]
+    val metal = GearSize.entries[card.index % GearSize.entries.size].metal
     val label = stringResource(if (card.stamped) Res.string.album_stamp_done else Res.string.album_stamp_todo)
     Box(Modifier.size(Dimens.stamp).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         if (card.stamped) {
             Canvas(Modifier.size(Dimens.stamp).rotate(STAMP_TILT).clearAndSetSemantics {}) {
                 val r = size.minDimension / 2
                 val c = Offset(size.width / 2, size.height / 2)
-                drawCircle(dest.colors.dark, r * OUTER, c, style = Stroke(r * RING))
-                drawCircle(dest.colors.dark, r * INNER, c, style = Stroke(r * THIN))
-                drawPictogram(dest, c, r, dest.colors.dark)
+                drawCircle(metal.deep, r * OUTER, c, style = Stroke(r * RING))
+                drawCircle(metal.deep, r * INNER, c, style = Stroke(r * THIN))
+                val teeth = STAMP_TEETH + card.index
+                drawGear(c, r * GEAR, teeth, 0f, metal, r * GEAR / teeth * TOOTH, card.index % DOTS + 1)
             }
         } else {
-            Icon(GareIcons.Lock, contentDescription = null, tint = GareColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(AtelierIcons.Lock, contentDescription = null, tint = AtelierColors.InkFaint, modifier = Modifier.size(Dimens.icon))
         }
     }
 }
@@ -144,3 +145,7 @@ private const val OUTER = 0.9f
 private const val INNER = 0.72f
 private const val RING = 0.1f
 private const val THIN = 0.04f
+private const val GEAR = 0.48f
+private const val STAMP_TEETH = 8
+private const val TOOTH = 4f
+private const val DOTS = 3

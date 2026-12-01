@@ -1,133 +1,74 @@
 package dev.kevin.kevrouage.scene
 
-import dev.kevin.kevrouage.BLOCKED_PAIR
+import dev.kevin.kevrouage.LINE
+import dev.kevin.kevrouage.M
+import dev.kevin.kevrouage.S
 import dev.kevin.kevrouage.domain.campaign.Campaign
-import dev.kevin.kevrouage.domain.model.Dir
-import kotlin.math.abs
+import dev.kevin.kevrouage.domain.model.GearSize
+import dev.kevin.kevrouage.domain.rules.Rules
+import dev.kevin.kevrouage.place
+import dev.kevin.kevrouage.play
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class BoardGeometryTest {
-    /** Surface de jeu d'un téléphone de 360 x 780 dp une fois retirés la barre du haut et les outils. */
-    private val w = 360f
-    private val h = 600f
-
-    private fun near(
-        expected: Float,
-        actual: Float,
-    ) = assertTrue(abs(expected - actual) < 0.01f, "attendu $expected, obtenu $actual")
+    private val g = BoardGeometry(360f, 560f, LINE)
 
     @Test
-    fun `les cases de tous les niveaux font au moins 44 dp sur un petit telephone`() {
-        for (number in 1..Campaign.LEVELS) {
-            val g = BoardGeometry(w, h, Campaign.level(number))
-            assertTrue(g.cell >= 44f, "niveau $number : ${g.cell}")
-            assertTrue(g.yardLeft >= 0f && g.yardLeft + g.yardWidth <= w)
-            assertTrue(g.yardTop >= g.yardTopLimit && g.yardTop + g.yardHeight <= h, "niveau $number")
-            // Le quai tient dans la largeur, et un car de trois cases dans sa hauteur.
-            assertTrue(g.slotX(0) - g.quayCell / 2 >= 0f)
-            assertTrue(3 * g.quayCell <= g.quayHeight)
-            assertTrue(g.token >= 30f)
+    fun `la planche tient dans sa zone - la boite dessous`() {
+        assertEquals(560f * 0.2f, g.trayHeight, 0.01f)
+        LINE.axles.indices.forEach { i ->
+            val p = g.axle(i)
+            val reach = g.radius(GearSize.LARGE)
+            assertTrue(p.x - reach >= 0f && p.x + reach <= g.width, "axe $i en x")
+            assertTrue(p.y - reach >= 0f && p.y + reach <= g.boardHeight, "axe $i en y")
+        }
+        assertEquals(g.unit * 3, g.radius(M), 0.001f)
+    }
+
+    @Test
+    fun `chaque niveau de la campagne tient a l'ecran avec des axes assez espaces pour le doigt`() {
+        for (n in 1..Campaign.LEVELS) {
+            val level = Campaign.level(n)
+            // Plateau d'un téléphone de 360 x 800 dp, une fois les barres retirées.
+            val geo = BoardGeometry(360f, 580f, level)
+            // Deux axes sont toujours à 4 crans au moins : 4 crans font au moins 44 dp à l'écran.
+            assertTrue(geo.unit * 4 >= 44f, "niveau $n : un cran fait ${geo.unit}")
+            val close =
+                level.axles.minOf { a ->
+                    level.axles.filter { it != a }.minOf {
+                        (it.x - a.x) * (it.x - a.x) +
+                            (it.y - a.y) * (it.y - a.y)
+                    }
+                }
+            assertTrue(close >= 16, "niveau $n : deux axes trop proches")
         }
     }
 
     @Test
-    fun `un minibus gare est centre sur ses cases et tourne dans son sens`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val east = g.placement(BLOCKED_PAIR.buses[0], BusPose(BusPhase.YARD, 0f, -1, -1f, 0))
-        near(g.yardLeft + g.cell, east.x)
-        near(g.yardTop + 2.5f * g.cell, east.y)
-        assertEquals(90f, east.angle)
-        assertEquals(g.cell, east.cell)
-        val north = g.placement(BLOCKED_PAIR.buses[1], BusPose(BusPhase.YARD, 0f, -1, -1f, 0))
-        near(g.yardLeft + 3.5f * g.cell, north.x)
-        near(g.yardTop + 2f * g.cell, north.y)
-        assertEquals(0f, north.angle)
-        assertEquals(listOf(0f, 90f, 180f, 270f), Dir.entries.map(BoardGeometry::angleOf))
+    fun `le doigt trouve l'axe le plus proche et la roue du joueur`() {
+        val p = g.axle(1)
+        assertEquals(1, g.nearestAxle(Pt(p.x + 3f, p.y - 2f)))
+        assertEquals(-1, g.nearestAxle(Pt(-500f, -500f)))
+        val state = Rules.initial(LINE).play(place(1, S))
+        assertEquals(1, g.playerGearAt(state, Pt(p.x + g.unit, p.y)))
+        assertEquals(-1, g.playerGearAt(state, g.axle(0)))
+        assertEquals(-1, g.playerGearAt(Rules.initial(LINE), p))
     }
 
     @Test
-    fun `le sursaut avance puis revient`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val bus = BLOCKED_PAIR.buses[0]
-        val rest = g.placement(bus, BusPose(BusPhase.YARD, 0f, -1, -1f, 0))
-        val mid = g.placement(bus, BusPose(BusPhase.YARD, 0f, -1, 0.5f, 0))
-        val end = g.placement(bus, BusPose(BusPhase.YARD, 0f, -1, 1f, 0))
-        assertTrue(mid.x > rest.x + 0.1f * g.cell)
-        near(rest.x, end.x)
-        near(rest.y, mid.y)
-    }
-
-    @Test
-    fun `la sortie roule hors de la cour puis le minibus entre a quai par le haut`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val bus = BLOCKED_PAIR.buses[1]
-        val start = g.placement(bus, BusPose(BusPhase.EXITING, 0f, 1, -1f, 0))
-        val out = g.placement(bus, BusPose(BusPhase.EXITING, 0.499f, 1, -1f, 0))
-        assertEquals(1f, start.alpha)
-        assertTrue(out.y < g.yardTop - 0.9f * g.cell)
-        assertTrue(out.alpha < 0.05f)
-        val entering = g.placement(bus, BusPose(BusPhase.EXITING, 0.5f, 1, -1f, 0))
-        assertEquals(BoardGeometry.NOSE_DOWN, entering.angle)
-        assertTrue(entering.y < 0f)
-        val docked = g.placement(bus, BusPose(BusPhase.DOCKED, 1f, 1, -1f, 0))
-        near(docked.y, g.placement(bus, BusPose(BusPhase.EXITING, 1f, 1, -1f, 0)).y)
-        near(g.slotX(1), docked.x)
-        assertEquals(g.quayCell, docked.cell)
-        assertTrue(docked.y + g.quayCell <= g.quayHeight)
-        val leaving = g.placement(bus, BusPose(BusPhase.LEAVING, 0.5f, 1, -1f, 0))
-        assertTrue(leaving.y < docked.y)
-        assertEquals(0f, g.placement(bus, BusPose(BusPhase.GONE, 1f, 1, -1f, 0)).alpha)
-    }
-
-    @Test
-    fun `chaque sens sort par son bord`() {
-        val level = Campaign.level(30)
-        val g = BoardGeometry(w, h, level)
-        for (bus in level.buses) {
-            val p = g.placement(bus, BusPose(BusPhase.EXITING, 0.4999f, 0, -1f, 0))
-            val half = bus.len * g.cell / 2
-            when (bus.dir) {
-                Dir.N -> assertTrue(p.y + half <= g.yardTop + 1f)
-                Dir.S -> assertTrue(p.y - half >= g.yardTop + g.yardHeight - 1f)
-                Dir.W -> assertTrue(p.x + half <= g.yardLeft + 1f)
-                Dir.E -> assertTrue(p.x - half >= g.yardLeft + g.yardWidth - 1f)
-            }
+    fun `la boite a une case par taille - toujours au meme endroit`() {
+        GearSize.entries.forEach { size ->
+            val c = g.traySlot(size)
+            assertTrue(c.y > g.boardHeight)
+            assertEquals(size, g.trayAt(c))
+            assertTrue(g.trayRadius(size) <= g.slotSize / 2)
         }
-    }
-
-    @Test
-    fun `la file serpente sur deux rangs entre le quai et la cour`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val head = g.queuePoint(0f)
-        val second = g.queuePoint(1f)
-        assertTrue(second.x > head.x)
-        near(head.y, second.y)
-        near((head.x + second.x) / 2, g.queuePoint(0.5f).x)
-        val turn = g.queuePoint(g.perRow.toFloat())
-        near(g.queuePoint(g.perRow - 1f).x, turn.x)
-        assertTrue(turn.y > head.y)
-        assertTrue(g.queuePoint(g.perRow + 1f).x < turn.x)
-        assertEquals(g.perRow * 2, g.visible)
-        assertTrue(head.y - g.token / 2 >= g.quayHeight)
-        assertTrue(turn.y + g.token / 2 <= g.yardTopLimit)
-        assertEquals(head, g.queuePoint(-3f))
-    }
-
-    @Test
-    fun `les sieges se remplissent deux par deux depuis l'arriere`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val bus = BLOCKED_PAIR.buses[0]
-        val s0 = g.seat(bus, 0, 0)
-        val s1 = g.seat(bus, 0, 1)
-        val s2 = g.seat(bus, 0, 2)
-        assertTrue(s0.x < g.slotX(0) && s1.x > g.slotX(0))
-        near(s0.y, s1.y)
-        assertTrue(s2.y > s0.y)
-        near(s0.x, s2.x)
-        assertTrue(g.seat(bus, 0, 3).y < g.quayHeight)
-        assertEquals(1f, BoardGeometry.easeIn(1f))
-        assertEquals(0.75f, BoardGeometry.easeOut(0.5f))
+        assertTrue(g.traySlot(GearSize.SMALL).x < g.traySlot(GearSize.LARGE).x)
+        assertNull(g.trayAt(Pt(10f, 10f)))
+        assertNull(g.trayAt(Pt(g.traySlot(GearSize.SMALL).x, g.height + 400f)))
+        assertEquals(5f, Pt(0f, 0f).distanceTo(Pt(3f, 4f)), 0.001f)
     }
 }

@@ -1,11 +1,13 @@
 package dev.kevin.kevrouage.domain
 
-import dev.kevin.kevrouage.BLOCKED_PAIR
-import dev.kevin.kevrouage.THREE_FREE
-import dev.kevin.kevrouage.bus
+import dev.kevin.kevrouage.BELTED
+import dev.kevin.kevrouage.LINE
+import dev.kevin.kevrouage.M
+import dev.kevin.kevrouage.S
+import dev.kevin.kevrouage.TRIANGLE
+import dev.kevin.kevrouage.axles
 import dev.kevin.kevrouage.domain.campaign.Campaign
-import dev.kevin.kevrouage.domain.model.Dest
-import dev.kevin.kevrouage.domain.model.Dir
+import dev.kevin.kevrouage.domain.model.Action
 import dev.kevin.kevrouage.domain.model.Level
 import dev.kevin.kevrouage.domain.model.MoveResult
 import dev.kevin.kevrouage.domain.model.Status
@@ -13,7 +15,7 @@ import dev.kevin.kevrouage.domain.session.GameSession
 import dev.kevin.kevrouage.domain.session.Hint
 import dev.kevin.kevrouage.domain.session.HintReason
 import dev.kevin.kevrouage.domain.session.SavedRun
-import dev.kevin.kevrouage.travelers
+import dev.kevin.kevrouage.place
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -23,152 +25,111 @@ import kotlin.test.assertTrue
 
 class SessionTest {
     @Test
-    fun `annuler revient au coup precedent et se compte`() {
-        val s = GameSession(THREE_FREE)
+    fun `annuler revient en arriere - meme apres un echec - mais pas apres une victoire`() {
+        val s = GameSession(TRIANGLE, par = 1)
         assertFalse(s.canUndo)
         assertFalse(s.undo())
-        assertIs<MoveResult.Moved>(s.tap(0))
-        assertEquals(listOf(0), s.moves)
+        s.play(place(2, S))
+        assertEquals(Status.LOST, s.state.status)
         assertTrue(s.undo())
-        assertEquals(emptyList(), s.moves)
-        assertTrue(s.state.inYard(0))
+        assertEquals(Status.PLAYING, s.state.status)
         assertEquals(1, s.undos)
+        s.play(place(4, S))
+        assertEquals(Status.WON, s.state.status)
+        assertFalse(s.canUndo)
+        assertEquals(2, s.stars())
     }
 
     @Test
-    fun `un toucher bloque ne change rien`() {
-        val s = GameSession(BLOCKED_PAIR)
-        assertIs<MoveResult.Blocked>(s.tap(0))
-        assertEquals(emptyList(), s.moves)
+    fun `les etoiles - sans aide ni detour 3 - sans indice 2 - sinon 1`() {
+        val perfect = GameSession(LINE, par = 1)
+        perfect.play(place(1, M))
+        assertEquals(3, perfect.stars())
+        val detour = GameSession(LINE, par = 1)
+        detour.play(place(1, S))
+        detour.play(place(1, M))
+        assertEquals(2, detour.stars())
+        val helped = GameSession(LINE, par = 1)
+        assertIs<Hint.Place>(helped.hint())
+        helped.play(place(1, M))
+        assertEquals(1, helped.stars())
+        assertEquals(Hint.None, helped.hint())
+        assertEquals(1, helped.hints)
+    }
+
+    @Test
+    fun `la partie se sauvegarde geste par geste et se reprend`() {
+        val s = GameSession(LINE, par = 1)
+        s.play(place(1, S))
+        s.play(Action.Remove(1))
+        s.useHint()
+        val saved = s.snapshot()
+        assertEquals(SavedRun(listOf(place(1, S).code, Action.Remove(1).code), 0, 1), saved)
+        val again = GameSession(LINE, 1, saved)
+        assertEquals(s.state, again.state)
+        assertEquals(listOf(place(1, S), Action.Remove(1)), again.moves)
+        assertEquals(1, again.hints)
+    }
+
+    @Test
+    fun `une sauvegarde abimee s'arrete au premier geste impossible`() {
+        val broken = SavedRun(listOf(place(1, S).code, 99_999, place(1, M).code))
+        assertEquals(1, GameSession(LINE, 1, broken).moves.size)
+        val refused = SavedRun(listOf(place(0, S).code, place(1, M).code))
+        assertTrue(GameSession(LINE, 1, refused).moves.isEmpty())
+    }
+
+    @Test
+    fun `recommencer efface tout`() {
+        val s = GameSession(LINE, 1, SavedRun(listOf(place(1, S).code), undos = 2, hints = 1))
+        s.restart()
+        assertEquals(0, s.state.placedCount)
+        assertEquals(0, s.undos)
+        assertEquals(0, s.hints)
         assertFalse(s.canUndo)
     }
 
     @Test
-    fun `on peut annuler apres un echec mais pas apres une victoire`() {
-        val lost =
-            GameSession(THREE_FREE).apply {
-                tap(0)
-                tap(1)
-            }
-        assertEquals(Status.LOST, lost.state.status)
-        assertTrue(lost.undo())
-        assertEquals(Status.PLAYING, lost.state.status)
-        val won =
-            GameSession(BLOCKED_PAIR).apply {
-                tap(1)
-                tap(0)
-            }
-        assertEquals(Status.WON, won.state.status)
-        assertFalse(won.canUndo)
+    fun `impasse - plus moyen de finir sans retirer une roue`() {
+        val s = GameSession(LINE, 1)
+        assertEquals(false, s.isDeadEnd())
+        s.play(place(1, S))
+        assertEquals(true, s.isDeadEnd())
+        assertNull(GameSession(BELTED, 1).isDeadEnd(budget = 0))
+        s.play(Action.Remove(1))
+        s.play(place(1, M))
+        assertEquals(false, s.isDeadEnd())
     }
 
     @Test
-    fun `les etoiles recompensent le jeu sans aide`() {
-        val clean = GameSession(BLOCKED_PAIR)
-        assertEquals(3, clean.stars())
-        val undone =
-            GameSession(BLOCKED_PAIR).apply {
-                tap(1)
-                undo()
-            }
-        assertEquals(2, undone.stars())
-        val hinted = GameSession(BLOCKED_PAIR).apply { hint() }
-        assertEquals(1, hinted.stars())
+    fun `l'indice explique son conseil`() {
+        assertEquals(Hint.Place(1, M, HintReason.RINGS), Hint.of(GameSession(LINE, 1).state))
+        val idle = GameSession(LINE, 1).also { it.play(place(1, S)) }
+        assertEquals(Hint.Remove(1, HintReason.USELESS), Hint.of(idle.state))
+        val lost = GameSession(TRIANGLE, 1).also { it.play(place(2, S)) }
+        assertEquals(Hint.Undo, Hint.of(lost.state))
+        assertEquals(Hint.None, Hint.of(GameSession(BELTED, 1).state, budget = 0))
+        // Niveau 3 : le chemin court fait tourner la cloche à l'envers, l'indice le dit.
+        val three = GameSession(Campaign.level(3), 2)
+        val hint = Hint.of(three.state)
+        assertIs<Hint.Place>(hint)
+        assertEquals(HintReason.DIRECTION, hint.reason)
+        three.play(Action.Place(hint.axle, hint.size))
+        assertEquals(HintReason.RINGS, (Hint.of(three.state) as Hint.Place).reason)
     }
 
     @Test
-    fun `l'indice explique pourquoi`() {
-        val direct = assertIs<Hint.Play>(GameSession(BLOCKED_PAIR).hint())
-        assertEquals(Hint.Play(1, HintReason.BOARD_NOW, Dest.MARCHE), direct)
-
-        // La file attend Plage, barré par le minibus Marché : il faut d'abord le dégager.
-        val frees = GameSession(BLOCKED_PAIR.copy(queue = travelers(Dest.PLAGE to 4, Dest.MARCHE to 4)))
-        assertEquals(Hint.Play(1, HintReason.FREES, Dest.PLAGE), frees.hint())
-
-        // Le minibus Village barre le Marché, qui barre lui-même la Plage attendue : il prépare la suite.
-        val chain =
+    fun `une roue qui tourne mais gene est signalee comme encombrante`() {
+        // La moyenne en (1) tourne mais prend la place : la cloche (3) veut deux roues ailleurs.
+        val level =
             Level(
-                5,
-                3,
-                listOf(bus(0, 0, 1, Dir.E, Dest.PLAGE), bus(1, 2, 0, Dir.S, Dest.MARCHE), bus(2, 1, 2, Dir.W, Dest.VILLAGE)),
-                travelers(Dest.PLAGE to 4, Dest.MARCHE to 4, Dest.VILLAGE to 4),
-                slots = 3,
+                axles(0 to 12, 0 to 6, 0 to 0, 6 to 12, 12 to 12, 12 to 6),
+                listOf(LINE.fixed[0], LINE.fixed[1].copy(axle = 5, size = M)),
+                listOf(M, M),
             )
-        assertEquals(Hint.Play(2, HintReason.PREPARE, Dest.PLAGE), GameSession(chain).hint())
-    }
-
-    @Test
-    fun `dans une impasse l'indice conseille d'annuler`() {
-        val s = GameSession(THREE_FREE.copy(slots = 1))
-        s.tap(0)
-        // Une place, occupée par un minibus que personne n'attend encore : perdu d'office.
-        assertEquals(Status.LOST, s.state.status)
-        assertEquals(Hint.None, s.hint())
-        val dead = GameSession(DEAD_END).apply { tap(0) }
-        assertEquals(Status.PLAYING, dead.state.status)
-        assertEquals(true, dead.isDeadEnd())
-        assertEquals(Hint.Undo, dead.hint())
-        assertEquals(false, GameSession(DEAD_END).isDeadEnd())
-        assertNull(GameSession(Campaign.level(45)).isDeadEnd(budget = 1))
-        assertEquals(Hint.None, GameSession(Campaign.level(45)).hint(budget = 1))
-    }
-
-    @Test
-    fun `une victoire ne donne plus d'indice`() {
-        val s =
-            GameSession(BLOCKED_PAIR).apply {
-                tap(1)
-                tap(0)
-            }
-        assertEquals(Hint.None, s.hint())
-        assertEquals(0, s.hints)
-    }
-
-    @Test
-    fun `recommencer remet tout a zero`() {
-        val s =
-            GameSession(THREE_FREE).apply {
-                tap(0)
-                undo()
-                hint()
-                tap(2)
-                restart()
-            }
-        assertEquals(SavedRun(), s.snapshot())
-        assertEquals(12, s.state.remaining)
-    }
-
-    @Test
-    fun `une partie sauvegardee reprend la ou elle en etait`() {
-        val s = GameSession(THREE_FREE, SavedRun(listOf(2, 1), undos = 2, hints = 1))
-        assertEquals(8, s.state.served)
-        assertEquals(SavedRun(listOf(2, 1), 2, 1), s.snapshot())
-        assertTrue(s.canUndo)
-        assertEquals(1, s.stars())
-    }
-
-    @Test
-    fun `une sauvegarde abimee s'arrete au premier coup impossible`() {
-        val s = GameSession(BLOCKED_PAIR, SavedRun(listOf(1, 1, 0)))
-        assertEquals(listOf(1), s.moves)
-        assertEquals(Status.PLAYING, s.state.status)
-    }
-
-    private companion object {
-        /** Deux places : la Ville attendue est barrée par le Stade, il faut les deux places. Sortir la Plage d'abord condamne la partie. */
-        val DEAD_END =
-            Level(
-                5,
-                4,
-                listOf(
-                    bus(0, 0, 0, Dir.W, Dest.PLAGE),
-                    bus(1, 0, 1, Dir.W, Dest.VILLAGE),
-                    bus(2, 0, 2, Dir.W, Dest.MARCHE),
-                    bus(3, 3, 3, Dir.W, Dest.VILLE),
-                    bus(4, 1, 3, Dir.W, Dest.STADE),
-                ),
-                travelers(Dest.VILLE to 4, Dest.STADE to 4, Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-                slots = 2,
-            )
+        val s = GameSession(level, 2)
+        assertIs<MoveResult.Moved>(s.play(place(1, M)))
+        val hint = Hint.of(s.state)
+        assertEquals(Hint.Remove(1, HintReason.IN_THE_WAY), hint)
     }
 }
