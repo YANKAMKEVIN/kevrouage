@@ -34,34 +34,32 @@ import dev.kevin.kevrouage.resources.game_beyond
 import dev.kevin.kevrouage.resources.game_daily
 import dev.kevin.kevrouage.resources.game_hard
 import dev.kevin.kevrouage.resources.game_level
+import dev.kevin.kevrouage.resources.game_moves
+import dev.kevin.kevrouage.resources.game_moves_short
 import dev.kevin.kevrouage.resources.game_pause
-import dev.kevin.kevrouage.resources.game_remaining
-import dev.kevin.kevrouage.resources.game_remaining_short
 import dev.kevin.kevrouage.resources.tool_hint
 import dev.kevin.kevrouage.resources.tool_restart
 import dev.kevin.kevrouage.resources.tool_undo
-import dev.kevin.kevrouage.ui.components.GareIcons
+import dev.kevin.kevrouage.ui.components.AtelierIcons
 import dev.kevin.kevrouage.ui.components.RoundIconButton
 import dev.kevin.kevrouage.ui.components.pulse
 import dev.kevin.kevrouage.ui.text.stageName
+import dev.kevin.kevrouage.ui.theme.AtelierColors
+import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
-import dev.kevin.kevrouage.ui.theme.GareColors
-import dev.kevin.kevrouage.ui.theme.GareTheme
 import dev.kevin.kevrouage.ui.theme.Spacing
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, voyageurs restants à droite. */
+/** Barre du haut : pause à gauche, niveau au centre, gestes joués et roues de la solution à droite. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val remaining = state.game.remaining
-    val remainingLabel = pluralStringResource(Res.plurals.game_remaining, remaining, remaining)
+    val movesLabel = stringResource(Res.string.game_moves, state.moves, state.par)
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
         RoundIconButton(
-            GareIcons.Pause,
+            AtelierIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
             Modifier.align(Alignment.CenterStart).testTag("pause"),
@@ -71,7 +69,7 @@ fun GameTopBar(
                 is GameMode.Route -> {
                     Text(
                         stringResource(Res.string.game_level, mode.number),
-                        style = GareTheme.type.heading,
+                        style = AtelierTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
@@ -82,13 +80,13 @@ fun GameTopBar(
                         } else {
                             stringResource(stageName(Campaign.stage(mode.number)))
                         },
-                        style = GareTheme.type.label,
+                        style = AtelierTheme.type.label,
                     )
                 }
                 is GameMode.Daily ->
                     Text(
                         stringResource(Res.string.game_daily),
-                        style = GareTheme.type.heading,
+                        style = AtelierTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
             }
@@ -97,13 +95,14 @@ fun GameTopBar(
             Modifier
                 .align(Alignment.CenterEnd)
                 .clip(CircleShape)
-                .background(GareColors.Paper)
+                .background(AtelierColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
-                .clearAndSetSemantics { contentDescription = remainingLabel },
+                .testTag("gestes")
+                .clearAndSetSemantics { contentDescription = movesLabel },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("$remaining", style = GareTheme.type.number)
-            Text(stringResource(Res.string.game_remaining_short), style = GareTheme.type.caption)
+            Text("${state.moves} / ${state.par}", style = AtelierTheme.type.number)
+            Text(stringResource(Res.string.game_moves_short), style = AtelierTheme.type.caption)
         }
     }
 }
@@ -121,14 +120,14 @@ fun GameToolBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tool(
-            GareIcons.Undo,
+            AtelierIcons.Undo,
             stringResource(Res.string.tool_undo),
             "annuler",
             enabled = state.canUndo,
             urgent = state.deadEnd && state.canUndo,
         ) { onEvent(GameEvent.UndoClicked) }
-        Tool(GareIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(GareIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+        Tool(AtelierIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
+        Tool(AtelierIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
             onEvent(GameEvent.RestartClicked)
         }
     }
@@ -156,7 +155,7 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (urgent) GareColors.Sun else GareColors.Paper,
+            background = if (urgent) AtelierColors.Sun else AtelierColors.Paper,
             modifier =
                 Modifier.testTag(tag).graphicsLayer {
                     scaleX = 1f + beat * URGENT_GROW
@@ -165,7 +164,7 @@ private fun Tool(
         )
         Text(
             label,
-            style = GareTheme.type.label.copy(color = if (enabled) GareColors.Ink else GareColors.InkSoft),
+            style = AtelierTheme.type.label.copy(color = if (enabled) AtelierColors.Ink else AtelierColors.InkSoft),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }

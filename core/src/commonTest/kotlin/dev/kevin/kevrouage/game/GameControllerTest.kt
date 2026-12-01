@@ -193,6 +193,9 @@ class GameControllerTest {
             assertEquals(0, c.state.value.game.placedCount)
             assertEquals(listOf("place", "refused", "remove", "place", "turn", "remove"), feedback.log)
             assertEquals(3, c.state.value.moves)
+            tap(c, 0)
+            assertEquals(1, c.state.value.turns)
+            assertEquals("turn", feedback.log.last())
         }
 
     @Test

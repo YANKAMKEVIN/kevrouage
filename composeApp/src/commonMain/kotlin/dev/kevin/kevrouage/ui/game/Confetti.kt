@@ -14,8 +14,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.kevin.kevrouage.domain.model.Dest
-import dev.kevin.kevrouage.ui.theme.colors
+import dev.kevin.kevrouage.domain.model.GearSize
+import dev.kevin.kevrouage.ui.theme.AtelierColors
+import dev.kevin.kevrouage.ui.theme.metal
 import kotlin.random.Random
 
 private class Piece(
@@ -28,7 +29,9 @@ private class Piece(
     val color: Color,
 )
 
-/** Pluie de confettis aux couleurs des destinations : deux secondes, puis plus rien n'est dessiné. */
+private val confettiColors = GearSize.entries.map { it.metal.main } + listOf(AtelierColors.Sun, AtelierColors.ActionLight)
+
+/** Pluie de confettis aux couleurs des métaux de l'atelier : deux secondes, puis plus rien n'est dessiné. */
 @Composable
 fun Confetti(modifier: Modifier = Modifier) {
     val pieces =
@@ -42,7 +45,7 @@ fun Confetti(modifier: Modifier = Modifier) {
                     sway = random.nextFloat() * 2f - 1f,
                     spin = random.nextFloat() * MAX_SPIN,
                     size = MIN_SIZE + random.nextFloat() * (1f - MIN_SIZE),
-                    color = Dest.entries[it % Dest.entries.size].colors.main,
+                    color = confettiColors[it % confettiColors.size],
                 )
             }
         }

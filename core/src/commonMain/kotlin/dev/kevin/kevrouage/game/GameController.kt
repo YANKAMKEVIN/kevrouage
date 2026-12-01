@@ -122,7 +122,7 @@ class GameController(
             fixed?.role == Role.CRANK && game.status == Status.PLAYING && game.motion.jam == null -> {
                 scene.run(deps.clock())
                 deps.feedback.turn()
-                mutable.update { it.copy(game = session.state) }
+                mutable.update { it.copy(game = session.state, turns = it.turns + 1) }
             }
             fixed != null -> refuse(MoveResult.Refused(axle, Refusal.FIXED))
             game.placed[axle] != null -> play(Action.Remove(axle))

@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.stateIn
 data class HomeUiState(
     /** Prochain niveau de la route. */
     val level: Int = 1,
-    /** Gare (0..5) de ce niveau. */
+    /** Atelier (0..5) de ce niveau. */
     val stage: Int = 0,
     /** Une partie est en cours sur ce niveau. */
     val inProgress: Boolean = false,

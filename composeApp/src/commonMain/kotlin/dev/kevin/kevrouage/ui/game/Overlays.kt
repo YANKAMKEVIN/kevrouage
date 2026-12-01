@@ -24,12 +24,14 @@ import dev.kevin.kevrouage.domain.model.LossReason
 import dev.kevin.kevrouage.game.GameEvent
 import dev.kevin.kevrouage.game.Overlay
 import dev.kevin.kevrouage.resources.Res
-import dev.kevin.kevrouage.resources.lost_quay_text
-import dev.kevin.kevrouage.resources.lost_quay_title
+import dev.kevin.kevrouage.resources.lost_loop_text
+import dev.kevin.kevrouage.resources.lost_loop_title
 import dev.kevin.kevrouage.resources.lost_restart
-import dev.kevin.kevrouage.resources.lost_stuck_text
-import dev.kevin.kevrouage.resources.lost_stuck_title
+import dev.kevin.kevrouage.resources.lost_rusted_text
+import dev.kevin.kevrouage.resources.lost_rusted_title
 import dev.kevin.kevrouage.resources.lost_undo
+import dev.kevin.kevrouage.resources.lost_wrong_text
+import dev.kevin.kevrouage.resources.lost_wrong_title
 import dev.kevin.kevrouage.resources.pause_home
 import dev.kevin.kevrouage.resources.pause_restart
 import dev.kevin.kevrouage.resources.pause_resume
@@ -40,10 +42,11 @@ import dev.kevin.kevrouage.ui.components.ButtonStyle
 import dev.kevin.kevrouage.ui.components.Mascot
 import dev.kevin.kevrouage.ui.components.Mood
 import dev.kevin.kevrouage.ui.components.Panel
+import dev.kevin.kevrouage.ui.theme.AtelierColors
+import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
-import dev.kevin.kevrouage.ui.theme.GareColors
-import dev.kevin.kevrouage.ui.theme.GareTheme
 import dev.kevin.kevrouage.ui.theme.Spacing
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** Voile sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
@@ -56,7 +59,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(AtelierColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -75,13 +78,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = AtelierTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = AtelierTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -108,7 +111,7 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Échec : court, expliqué, sans punition. Un toucher annule le dernier coup et remet en jeu ;
+ * Échec : court, il dit quelle règle a cassé, sans punition. Un toucher retire la dernière roue et remet en jeu ;
  * rien n'est perdu, il n'y a ni vies ni attente.
  */
 @Composable
@@ -117,7 +120,7 @@ fun LostOverlay(
     canUndo: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
+    val (title, text) = overlay.reason.texts
     Scrim(Modifier.testTag("echec")) {
         Column(
             Modifier
@@ -130,14 +133,14 @@ fun LostOverlay(
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
+                    stringResource(title),
+                    style = AtelierTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
+                    stringResource(text),
+                    style = AtelierTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
                 )
@@ -161,3 +164,12 @@ fun LostOverlay(
         }
     }
 }
+
+/** Titre et explication de chaque échec : la règle qui a cassé. */
+private val LossReason.texts: Pair<StringResource, StringResource>
+    get() =
+        when (this) {
+            LossReason.LOOP -> Res.string.lost_loop_title to Res.string.lost_loop_text
+            LossReason.RUSTED -> Res.string.lost_rusted_title to Res.string.lost_rusted_text
+            LossReason.WRONG_WAY -> Res.string.lost_wrong_title to Res.string.lost_wrong_text
+        }

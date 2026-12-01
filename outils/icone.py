@@ -3,8 +3,9 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est le visage d'Adjo, la souris horlogère (le même dessin que dans le jeu, voir
+ui/components/Mascot.kt), en gros plan : pas de texte, lisible à 48 px. La variante de fin d'année
+(foulard rouge, étoile dorée) est rendue à côté, dans vitrine/.
 """
 import json
 import pathlib
@@ -19,62 +20,69 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
+INK = "#43281A"
 GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+FUR = "#B09A88"
+FUR_DARK = "#6B5446"
+MUZZLE = "#E4D3C3"
+EAR = "#E8A9A0"
+NOSE = "#D9707A"
+WAX = "#E9812F"
+WAX_DEEP = "#9A4A12"
+ACTION = "#3550A8"
+ACTION_LIGHT = "#5B78D0"
+SAND = "#F8EED9"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
+def adjo(saison: bool = False) -> str:
+    """Visage d'Adjo dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse, sans le corps)."""
+    wax, wax_deep, dot, dot_in = (WAX, WAX_DEEP, ACTION, WAX)
+    if saison:
+        wax, wax_deep, dot, dot_in = ("#B8262E", "#6E1015", "#FFF3C4", "#1E9450")
+    ears = "".join(
+        f'<circle cx="{x}" cy="28" r="16" fill="{FUR_DARK}"/><circle cx="{x}" cy="28" r="14.5" fill="{FUR}"/>'
+        f'<circle cx="{x}" cy="29" r="9" fill="{EAR}"/>'
+        for x in (23, 77)
+    )
+    dots = "".join(
+        f'<circle cx="{x}" cy="{y}" r="2.4" fill="{dot}"/><circle cx="{x}" cy="{y}" r="1.1" fill="{dot_in}"/>'
+        for x, y in ((34, 38), (44, 31), (56, 31), (66, 38), (50, 38))
+    )
+    scarf = (
+        f'<path d="M25 47C25 22 75 22 75 47Q50 38 25 47Z" fill="{wax}"/>{dots}'
+        f'<path d="M25 47C25 22 75 22 75 47Q50 38 25 47Z" fill="none" stroke="{wax_deep}" stroke-width="1.4"/>'
+        f'<ellipse cx="43.5" cy="21.5" rx="5.5" ry="4.5" fill="{wax}"/><ellipse cx="56.5" cy="21.5" rx="5.5" ry="4.5" fill="{wax}"/>'
+        f'<circle cx="50" cy="23" r="3.2" fill="{wax_deep}"/>'
     )
     if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
-    eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
+        scarf += '<path d="M50 19l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#FFC53D"/>'
+    whiskers = "".join(
+        f'<path d="M{50 + s * 9} 61L{50 + s * 22} {59 + d * 2}" stroke="{FUR_DARK}" stroke-width=".9" stroke-linecap="round"/>'
+        for s in (-1, 1)
+        for d in (-1.5, 2)
     )
-    garland = ""
-    if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
-        )
+    face = (
+        f'<circle cx="40" cy="52" r="3.6" fill="{INK}"/><circle cx="38.7" cy="50.7" r="1.26" fill="#fff"/>'
+        f'<circle cx="61" cy="51" r="9.5" fill="{GLASS}" opacity=".28"/>'
+        f'<circle cx="61" cy="51" r="5.2" fill="{INK}"/><circle cx="59.2" cy="49.2" r="1.8" fill="#fff"/>'
+        f'<path d="M70 48L76 45" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>'
+        f'<circle cx="61" cy="51" r="9.5" fill="none" stroke="{INK}" stroke-width="2.6"/>'
+        f'<ellipse cx="50" cy="60" rx="3.5" ry="2.5" fill="{NOSE}"/>'
+        + whiskers
+        + f'<path d="M44 64.5Q50 70.5 56 64.5" stroke="{INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+    )
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
-        + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        '<ellipse cx="50" cy="84" rx="26" ry="4" fill="#160A20" opacity=".22"/>'
+        + ears
+        + f'<circle cx="50" cy="52" r="27" fill="{FUR_DARK}"/><circle cx="50" cy="52" r="25.5" fill="{FUR}"/>'
+        f'<circle cx="50" cy="63" r="12" fill="{MUZZLE}"/>'
+        + scarf
+        + face
     )
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond indigo en dégradé, avec un halo clair derrière Adjo."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
         f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
@@ -87,18 +95,18 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Adjo centrée, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{adjo(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
-    return svg(fond('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + pose(0.86, saison, 1.5))
+    return svg(fond('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + pose(1.0, saison, -2))
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
-    return svg(pose(0.56, dy=0.8))
+    """Icône adaptative : Adjo dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    return svg(pose(0.66, dy=-1))
 
 
 def arriere_plan() -> str:
@@ -106,13 +114,13 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
-    return svg(pose(0.5, dy=0.8))
+    """Écran de démarrage du système : Adjo seule, dans le disque central du canevas."""
+    return svg(pose(0.6, dy=-1))
 
 
-def plein(inner_scale: float = 0.78) -> str:
+def plein(inner_scale: float = 0.92) -> str:
     """Icône iOS : carré plein (le système arrondit les coins)."""
-    return svg(fond('<rect width="100" height="100" fill="url(#g)"/>') + pose(inner_scale, dy=1.5))
+    return svg(fond('<rect width="100" height="100" fill="url(#g)"/>') + pose(inner_scale, dy=-1))
 
 
 def rendre(jobs: list[tuple[str, int, pathlib.Path]]) -> None:

@@ -24,29 +24,31 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevrouage.domain.campaign.Lesson
-import dev.kevin.kevrouage.domain.model.Blocker
+import dev.kevin.kevrouage.domain.model.Refusal
 import dev.kevin.kevrouage.domain.session.Hint
 import dev.kevin.kevrouage.domain.session.HintReason
 import dev.kevin.kevrouage.game.GameUiState
 import dev.kevin.kevrouage.resources.Res
-import dev.kevin.kevrouage.resources.blocked_bus
-import dev.kevin.kevrouage.resources.blocked_stall
 import dev.kevin.kevrouage.resources.dead_end
-import dev.kevin.kevrouage.resources.hint_board
-import dev.kevin.kevrouage.resources.hint_frees
+import dev.kevin.kevrouage.resources.hint_direction
+import dev.kevin.kevrouage.resources.hint_in_the_way
 import dev.kevin.kevrouage.resources.hint_none
-import dev.kevin.kevrouage.resources.hint_prepare
-import dev.kevin.kevrouage.resources.lesson_blocked
-import dev.kevin.kevrouage.resources.lesson_queue
-import dev.kevin.kevrouage.resources.lesson_tap
-import dev.kevin.kevrouage.resources.lesson_undo
-import dev.kevin.kevrouage.resources.quay_last
+import dev.kevin.kevrouage.resources.hint_rings
+import dev.kevin.kevrouage.resources.hint_toward
+import dev.kevin.kevrouage.resources.hint_useless
+import dev.kevin.kevrouage.resources.lesson_direction
+import dev.kevin.kevrouage.resources.lesson_jam
+import dev.kevin.kevrouage.resources.lesson_place
+import dev.kevin.kevrouage.resources.lesson_sizes
+import dev.kevin.kevrouage.resources.refused_collides
+import dev.kevin.kevrouage.resources.refused_fixed
+import dev.kevin.kevrouage.resources.refused_no_gear
 import dev.kevin.kevrouage.resources.upcoming
-import dev.kevin.kevrouage.ui.components.GareIcons
+import dev.kevin.kevrouage.ui.components.AtelierIcons
 import dev.kevin.kevrouage.ui.text.label
+import dev.kevin.kevrouage.ui.theme.AtelierColors
+import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
-import dev.kevin.kevrouage.ui.theme.GareColors
-import dev.kevin.kevrouage.ui.theme.GareTheme
 import dev.kevin.kevrouage.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -55,9 +57,9 @@ private enum class Tone(
     val background: Color,
     val border: Color,
 ) {
-    INFO(GareColors.Paper, GareColors.SandLine),
-    ADVICE(GareColors.Paper, GareColors.Sun),
-    WARNING(GareColors.Paper, GareColors.Danger),
+    INFO(AtelierColors.Paper, AtelierColors.SandLine),
+    ADVICE(AtelierColors.Paper, AtelierColors.Sun),
+    WARNING(AtelierColors.Paper, AtelierColors.Danger),
 }
 
 private class Message(
@@ -68,7 +70,7 @@ private class Message(
 
 /**
  * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi c'est bloqué, l'indice demandé, l'impasse, la leçon du niveau, la nouveauté qui approche).
+ * (pourquoi un geste est refusé, l'indice demandé, l'impasse, la leçon du niveau, la nouveauté qui approche).
  */
 @Composable
 fun MessageStrip(
@@ -93,9 +95,9 @@ fun MessageStrip(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = GareColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = AtelierColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = GareTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(message.text, style = AtelierTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -103,42 +105,54 @@ fun MessageStrip(
 
 @Composable
 private fun messageFor(state: GameUiState): Message? {
-    val blocked = state.blocked
+    val refused = state.refused
     val hint = state.hint
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        blocked != null ->
-            Message(
-                stringResource(if (blocked.by is Blocker.ByBus) Res.string.blocked_bus else Res.string.blocked_stall),
-                Tone.WARNING,
-                GareIcons.Lock,
-            )
-        hint is Hint.Play -> Message(hintText(hint), Tone.ADVICE, GareIcons.Hint)
-        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, GareIcons.Undo)
-        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, GareIcons.Hint)
+        refused != null -> Message(stringResource(refused.reason.text), Tone.WARNING, AtelierIcons.Lock)
+        hint is Hint.Place || hint is Hint.Remove -> Message(hintText(hint), Tone.ADVICE, AtelierIcons.Hint)
+        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, AtelierIcons.Undo)
+        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, AtelierIcons.Hint)
         lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
-        state.game.freeSlots == 1 -> Message(stringResource(Res.string.quay_last), Tone.WARNING, null)
         upcoming != null ->
-            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, GareIcons.Lock)
+            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, AtelierIcons.Lock)
         else -> null
     }
 }
 
-/** L'indice dit pourquoi ce minibus : c'est ce qui apprend à jouer. */
+/** L'indice dit pourquoi ce geste : c'est ce qui apprend à jouer. */
 @Composable
-private fun hintText(hint: Hint.Play): String =
-    when (hint.reason) {
-        HintReason.BOARD_NOW -> stringResource(Res.string.hint_board, stringResource(hint.wanted.label))
-        HintReason.FREES -> stringResource(Res.string.hint_frees, stringResource(hint.wanted.label))
-        HintReason.PREPARE -> stringResource(Res.string.hint_prepare)
+private fun hintText(hint: Hint): String {
+    val size = (hint as? Hint.Place)?.size?.let { stringResource(it.label) }.orEmpty()
+    val reason =
+        when (hint) {
+            is Hint.Place -> hint.reason
+            is Hint.Remove -> hint.reason
+            else -> HintReason.USELESS
+        }
+    return when (reason) {
+        HintReason.RINGS -> stringResource(Res.string.hint_rings, size)
+        HintReason.TOWARD -> stringResource(Res.string.hint_toward, size)
+        HintReason.DIRECTION -> stringResource(Res.string.hint_direction, size)
+        HintReason.USELESS -> stringResource(Res.string.hint_useless)
+        HintReason.IN_THE_WAY -> stringResource(Res.string.hint_in_the_way)
     }
+}
+
+private val Refusal.text: StringResource
+    get() =
+        when (this) {
+            Refusal.COLLIDES -> Res.string.refused_collides
+            Refusal.FIXED -> Res.string.refused_fixed
+            Refusal.NO_GEAR -> Res.string.refused_no_gear
+        }
 
 private val Lesson.text: StringResource
     get() =
         when (this) {
-            Lesson.TAP -> Res.string.lesson_tap
-            Lesson.BLOCKED -> Res.string.lesson_blocked
-            Lesson.QUEUE -> Res.string.lesson_queue
-            Lesson.UNDO -> Res.string.lesson_undo
+            Lesson.PLACE -> Res.string.lesson_place
+            Lesson.SIZES -> Res.string.lesson_sizes
+            Lesson.DIRECTION -> Res.string.lesson_direction
+            Lesson.JAM -> Res.string.lesson_jam
         }

@@ -12,14 +12,18 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.kevin.kevrouage.ui.theme.GareColors
+import dev.kevin.kevrouage.domain.model.GearSize
+import dev.kevin.kevrouage.ui.game.drawGear
+import dev.kevin.kevrouage.ui.theme.AtelierColors
+import dev.kevin.kevrouage.ui.theme.metal
 
-/** Humeurs de Zémi, le minibus mascotte. */
-enum class Mood { HAPPY, CHEER, SAD }
+/** Humeurs et poses d'Adjo, l'horlogère. */
+enum class Mood { HAPPY, CHEER, WINK, SAD }
 
 /**
- * Zémi, le minibus jaune vu de face : ses phares sont ses yeux, sa calandre sa bouche, et sa galerie
- * déborde de bagages. Dessiné en code, il reste net à toutes les tailles et suit l'humeur du moment.
+ * Adjo, la souris horlogère, vue de face : un foulard en wax noué entre ses grandes oreilles, une loupe
+ * d'horloger vissée à l'œil droit, un tablier à poche. Dessinée en code, elle reste nette à toutes les
+ * tailles ; sa pose suit le moment (sourire, bras levés avec une roue, clin d'œil, oreilles basses).
  */
 @Composable
 fun Mascot(
@@ -29,94 +33,170 @@ fun Mascot(
     Canvas(modifier.clearAndSetSemantics {}) { drawMascot(mood) }
 }
 
-@Suppress("LongMethod")
-private fun DrawScope.drawMascot(mood: Mood) {
-    val u = size.minDimension / UNITS
-    val left = (size.width - UNITS * u) / 2
-    val top = (size.height - UNITS * u) / 2
-
+private class Grid(
+    val u: Float,
+    val left: Float,
+    val top: Float,
+) {
     fun at(
         x: Float,
         y: Float,
     ) = Offset(left + x * u, top + y * u)
+}
 
-    fun box(
-        color: Color,
-        x: Float,
-        y: Float,
-        w: Float,
-        h: Float,
-        r: Float,
-    ) = drawRoundRect(color, at(x, y), Size(w * u, h * u), CornerRadius(r * u))
+private fun DrawScope.drawMascot(mood: Mood) {
+    val u = size.minDimension / UNITS
+    val g = Grid(u, (size.width - UNITS * u) / 2, (size.height - UNITS * u) / 2)
+    drawOval(AtelierColors.Shadow, g.at(22f, 92f), Size(56 * u, 7 * u))
+    drawBody(g, mood)
+    drawEars(g, mood == Mood.SAD)
+    drawCircle(MascotColors.FurDark, 27 * u, g.at(50f, 52f))
+    drawCircle(MascotColors.Fur, 25.5f * u, g.at(50f, 52f))
+    drawCircle(MascotColors.Muzzle, 12 * u, g.at(50f, 63f))
+    drawScarf(g)
+    drawFace(g, mood)
+}
 
-    // Ombre au sol et roues.
-    drawOval(GareColors.Shadow, at(14f, 88f), Size(72 * u, 9 * u))
-    box(GareColors.Glass, 20f, 78f, 14f, 13f, 4f)
-    box(GareColors.Glass, 66f, 78f, 14f, 13f, 4f)
-    // Bagages sur la galerie.
-    box(MascotColors.Bundle1, 24f, 9f, 20f, 15f, 5f)
-    box(MascotColors.Bundle2, 42f, 4f, 22f, 20f, 6f)
-    box(MascotColors.Bundle3, 62f, 11f, 15f, 13f, 5f)
-    drawLine(GareColors.Ink, at(26f, 16f), at(42f, 16f), 1.6f * u, StrokeCap.Round)
-    drawLine(GareColors.Ink, at(53f, 5f), at(53f, 23f), 1.6f * u, StrokeCap.Round)
-    box(GareColors.Ink, 18f, 22f, 64f, 5f, 2.5f)
-    // Carrosserie.
-    box(MascotColors.BodyDark, 12f, 25f, 76f, 62f, 16f)
-    box(MascotColors.Body, 14.5f, 27.5f, 71f, 55f, 14f)
-    box(GareColors.White.copy(alpha = 0.35f), 19f, 30.5f, 30f, 3f, 1.5f)
-    // Pare-brise.
-    box(GareColors.Glass, 20f, 34f, 60f, 21f, 8f)
-    drawLine(GareColors.White.copy(alpha = 0.3f), at(29f, 51f), at(40f, 38f), 3.5f * u, StrokeCap.Round)
-    drawLine(GareColors.White.copy(alpha = 0.2f), at(37f, 51f), at(46f, 40f), 2f * u, StrokeCap.Round)
-    // Phares : les yeux.
-    val gaze =
-        when (mood) {
-            Mood.HAPPY -> Offset.Zero
-            Mood.CHEER -> Offset(0f, -1.6f * u)
-            Mood.SAD -> Offset(0f, 1.8f * u)
+/** Le tablier, et les bras : levés avec une roue quand elle exulte. */
+private fun DrawScope.drawBody(
+    g: Grid,
+    mood: Mood,
+) {
+    val u = g.u
+    drawRoundRect(MascotColors.FurDark, g.at(29f, 70f), Size(42 * u, 25 * u), CornerRadius(14 * u))
+    drawRoundRect(MascotColors.Fur, g.at(30.5f, 71.5f), Size(39 * u, 22 * u), CornerRadius(12 * u))
+    drawRoundRect(AtelierColors.Paper, g.at(36f, 76f), Size(28 * u, 18 * u), CornerRadius(5 * u))
+    drawRoundRect(AtelierColors.SandLine, g.at(42f, 83f), Size(16 * u, 7 * u), CornerRadius(2 * u))
+    drawLine(AtelierColors.Iron, g.at(46f, 79f), g.at(48f, 86f), 1.6f * u, StrokeCap.Round)
+    if (mood == Mood.CHEER) {
+        drawLine(MascotColors.FurDark, g.at(31f, 76f), g.at(16f, 58f), 6 * u, StrokeCap.Round)
+        drawLine(MascotColors.FurDark, g.at(69f, 76f), g.at(84f, 58f), 6 * u, StrokeCap.Round)
+        drawGear(g.at(84f, 52f), 7 * u, GearSize.SMALL.teeth, 0.3f, GearSize.MEDIUM.metal, 3.2f * u, 1)
+        drawCircle(MascotColors.Muzzle, 3.4f * u, g.at(16f, 57f))
+    } else {
+        drawLine(MascotColors.FurDark, g.at(32f, 76f), g.at(26f, 88f), 6 * u, StrokeCap.Round)
+        drawLine(MascotColors.FurDark, g.at(68f, 76f), g.at(74f, 88f), 6 * u, StrokeCap.Round)
+    }
+}
+
+/** Les grandes oreilles rondes ; tombantes quand ça coince. */
+private fun DrawScope.drawEars(
+    g: Grid,
+    droop: Boolean,
+) {
+    val y = if (droop) 38f else 28f
+    for (x in listOf(23f, 77f)) {
+        val shift = if (droop) (if (x < 50) -4f else 4f) else 0f
+        drawCircle(MascotColors.FurDark, 16 * g.u, g.at(x + shift, y))
+        drawCircle(MascotColors.Fur, 14.5f * g.u, g.at(x + shift, y))
+        drawCircle(MascotColors.EarInner, 9 * g.u, g.at(x + shift, y + 1))
+    }
+}
+
+/** Le foulard en wax : une calotte orange semée de cercles indigo, nouée sur le dessus. */
+private fun DrawScope.drawScarf(g: Grid) {
+    val u = g.u
+    val cap =
+        Path().apply {
+            moveTo(g.left + 25 * u, g.top + 47 * u)
+            cubicTo(g.left + 25 * u, g.top + 22 * u, g.left + 75 * u, g.top + 22 * u, g.left + 75 * u, g.top + 47 * u)
+            quadraticTo(g.left + 50 * u, g.top + 38 * u, g.left + 25 * u, g.top + 47 * u)
+            close()
         }
-    for (x in listOf(30f, 70f)) {
-        drawCircle(MascotColors.BodyDark, 9.5f * u, at(x, 67f))
-        drawCircle(GareColors.White, 8f * u, at(x, 67f))
-        drawCircle(GareColors.Ink, 4.2f * u, at(x, 67f) + gaze)
-        drawCircle(GareColors.White, 1.5f * u, at(x - 1.6f, 65.2f) + gaze)
+    drawPath(cap, MascotColors.Wax)
+    WAX_DOTS.forEach { (x, y) ->
+        drawCircle(AtelierColors.Action, 2.4f * u, g.at(x, y))
+        drawCircle(MascotColors.Wax, 1.1f * u, g.at(x, y))
     }
+    drawPath(cap, MascotColors.WaxDeep, style = Stroke(1.4f * u))
+    drawOval(MascotColors.Wax, g.at(38f, 17f), Size(11 * u, 9 * u))
+    drawOval(MascotColors.Wax, g.at(51f, 17f), Size(11 * u, 9 * u))
+    drawCircle(MascotColors.WaxDeep, 3.2f * u, g.at(50f, 23f))
+}
+
+/** Les yeux (la loupe grossit le droit), le nez, la bouche et les moustaches. */
+private fun DrawScope.drawFace(
+    g: Grid,
+    mood: Mood,
+) {
+    val u = g.u
+    val line = Stroke(2.2f * u, cap = StrokeCap.Round)
+    when (mood) {
+        Mood.WINK, Mood.CHEER -> arc(g, 40f, 52f, 4f, up = true, line)
+        else -> eye(g, 40f, 52f, 3.6f)
+    }
+    drawCircle(AtelierColors.Glass, 9.5f * u, g.at(61f, 51f), alpha = LOUPE_GLASS)
+    if (mood == Mood.CHEER) arc(g, 61f, 52f, 5f, up = true, line) else eye(g, 61f, 51f, 5.2f)
+    drawLine(AtelierColors.Ink, g.at(70f, 48f), g.at(76f, 45f), 2 * u, StrokeCap.Round)
+    drawCircle(AtelierColors.Ink, 9.5f * u, g.at(61f, 51f), style = Stroke(2.6f * u))
     if (mood == Mood.SAD) {
-        drawLine(GareColors.Ink, at(21f, 56.5f), at(36f, 59.5f), 2.4f * u, StrokeCap.Round)
-        drawLine(GareColors.Ink, at(79f, 56.5f), at(64f, 59.5f), 2.4f * u, StrokeCap.Round)
+        drawLine(AtelierColors.Ink, g.at(34f, 44f), g.at(45f, 46.5f), 2 * u, StrokeCap.Round)
     }
-    // Calandre : la bouche.
+    drawOval(MascotColors.Nose, g.at(46.5f, 57.5f), Size(7 * u, 5 * u))
+    for (side in listOf(-1f, 1f)) {
+        for (dy in listOf(-1.5f, 2f)) {
+            drawLine(MascotColors.FurDark, g.at(50 + side * 9, 61f), g.at(50 + side * 22, 59f + dy * 2), 0.9f * u, StrokeCap.Round)
+        }
+    }
     val mouth = Path()
     when (mood) {
-        Mood.HAPPY -> {
-            mouth.moveTo(left + 43 * u, top + 68 * u)
-            mouth.quadraticTo(left + 50 * u, top + 76 * u, left + 57 * u, top + 68 * u)
-            drawPath(mouth, GareColors.Ink, style = Stroke(2.8f * u, cap = StrokeCap.Round))
+        Mood.SAD -> {
+            mouth.moveTo(g.left + 45 * u, g.top + 69 * u)
+            mouth.quadraticTo(g.left + 50 * u, g.top + 64.5f * u, g.left + 55 * u, g.top + 69 * u)
+            drawPath(mouth, AtelierColors.Ink, style = line)
         }
         Mood.CHEER -> {
-            mouth.moveTo(left + 42 * u, top + 66 * u)
-            mouth.quadraticTo(left + 50 * u, top + 82 * u, left + 58 * u, top + 66 * u)
+            mouth.moveTo(g.left + 43 * u, g.top + 64 * u)
+            mouth.quadraticTo(g.left + 50 * u, g.top + 76 * u, g.left + 57 * u, g.top + 64 * u)
             mouth.close()
-            drawPath(mouth, GareColors.Ink)
-            drawOval(MascotColors.Tongue, at(46.5f, 71f), Size(7 * u, 4.5f * u))
+            drawPath(mouth, AtelierColors.Ink)
+            drawOval(MascotColors.Nose, g.at(47f, 68.5f), Size(6 * u, 3.5f * u))
         }
-        Mood.SAD -> {
-            mouth.moveTo(left + 44 * u, top + 74 * u)
-            mouth.quadraticTo(left + 50 * u, top + 68 * u, left + 56 * u, top + 74 * u)
-            drawPath(mouth, GareColors.Ink, style = Stroke(2.8f * u, cap = StrokeCap.Round))
+        Mood.HAPPY, Mood.WINK -> {
+            mouth.moveTo(g.left + 44 * u, g.top + 64.5f * u)
+            mouth.quadraticTo(g.left + 50 * u, g.top + 70.5f * u, g.left + 56 * u, g.top + 64.5f * u)
+            drawPath(mouth, AtelierColors.Ink, style = line)
         }
     }
-    // Pare-chocs.
-    box(GareColors.Ink, 15f, 80f, 70f, 6.5f, 3.2f)
+}
+
+private fun DrawScope.eye(
+    g: Grid,
+    x: Float,
+    y: Float,
+    r: Float,
+) {
+    drawCircle(AtelierColors.Ink, r * g.u, g.at(x, y))
+    drawCircle(AtelierColors.White, r * HIGHLIGHT * g.u, g.at(x - r * HIGHLIGHT, y - r * HIGHLIGHT))
+}
+
+/** Œil fermé : un arc (vers le haut, de joie). */
+private fun DrawScope.arc(
+    g: Grid,
+    x: Float,
+    y: Float,
+    r: Float,
+    up: Boolean,
+    line: Stroke,
+) {
+    val p = Path()
+    val bend = if (up) -r else r
+    p.moveTo(g.left + (x - r) * g.u, g.top + y * g.u)
+    p.quadraticTo(g.left + x * g.u, g.top + (y + bend) * g.u, g.left + (x + r) * g.u, g.top + y * g.u)
+    drawPath(p, AtelierColors.Ink, style = line)
 }
 
 private object MascotColors {
-    val Body = Color(0xFFFFC62E)
-    val BodyDark = Color(0xFFC98A06)
-    val Bundle1 = Color(0xFF45ADF7)
-    val Bundle2 = Color(0xFFF06BB0)
-    val Bundle3 = Color(0xFF1E9450)
-    val Tongue = Color(0xFFFF7A6B)
+    val Fur = Color(0xFFB09A88)
+    val FurDark = Color(0xFF6B5446)
+    val Muzzle = Color(0xFFE4D3C3)
+    val EarInner = Color(0xFFE8A9A0)
+    val Nose = Color(0xFFD9707A)
+    val Wax = Color(0xFFE9812F)
+    val WaxDeep = Color(0xFF9A4A12)
 }
 
+private val WAX_DOTS = listOf(34f to 38f, 44f to 31f, 56f to 31f, 66f to 38f, 50f to 38f)
 private const val UNITS = 100f
+private const val LOUPE_GLASS = 0.28f
+private const val HIGHLIGHT = 0.35f

@@ -75,44 +75,76 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
         w.writeframes(data.tobytes())
 
 
-PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
+def metal(f: float, seconds: float, decay: float) -> np.ndarray:
+    """Choc de métal : partiels inharmoniques (comme une plaque) qui s'éteignent vite."""
+    x = t(seconds)
+    out = np.zeros_like(x)
+    for k, (ratio, gain) in enumerate(((1.0, 1.0), (2.76, 0.5), (5.4, 0.3), (8.93, 0.15))):
+        out += gain * np.sin(2 * np.pi * f * ratio * x) * np.exp(-x * decay * (1 + k * 0.8))
+    return out * np.minimum(1, x * 800)
 
 
-def monte() -> None:
-    """Un voyageur s'assoit : six notes qui montent, une par voyageur du même minibus."""
-    for i, midi in enumerate(PENTA):
-        ecrire(f"monte_{i}", lamelle(midi, 0.32), 0.7)
+def roue_posee() -> None:
+    """Une roue se pose sur son axe : un « clac » de laiton net, puis un petit cliquet."""
+    mix = np.zeros(int(0.25 * RATE))
+    pose(mix, metal(880, 0.2, 30), 0.0)
+    pose(mix, metal(1320, 0.08, 60), 0.05, 0.4)
+    ecrire("pose", mix, 0.65)
 
 
-def sortie() -> None:
-    """Un minibus démarre : petit ronflement de moteur qui monte, et un souffle."""
-    x = t(0.42)
-    f = 70 + 90 * (x / 0.42) ** 0.7
+def retire() -> None:
+    """Une roue revient dans la boîte : le même métal, plus grave et plus doux."""
+    mix = np.zeros(int(0.22 * RATE))
+    pose(mix, metal(520, 0.2, 34), 0.0)
+    ecrire("retire", mix, 0.5)
+
+
+def cliquetis() -> None:
+    """La manivelle donne un élan : un rochet qui cliquette et ralentit."""
+    mix = np.zeros(int(0.9 * RATE))
+    at = 0.0
+    gap = 0.05
+    while at < 0.8:
+        pose(mix, metal(2100, 0.03, 140) + 0.4 * passe_bas(bruit(0.03), 0.5) * np.exp(-t(0.03) * 200), at, 0.7)
+        at += gap
+        gap *= 1.12
+    ecrire("cliquetis", mix, 0.5)
+
+
+def cloche_son(f: float, seconds: float, fausse: bool) -> np.ndarray:
+    """Cloche : partiels de cloche (hum, prime, tierce, quinte, octave) ; fausse, ils sont désaccordés et battent."""
+    x = t(seconds)
+    partiels = ((0.5, 0.4), (1.0, 1.0), (1.2, 0.5), (1.5, 0.35), (2.0, 0.45), (2.6, 0.2))
+    out = np.zeros_like(x)
+    for ratio, gain in partiels:
+        r = ratio * (1.0 + (0.035 if fausse and ratio > 1 else 0.0))
+        out += gain * np.sin(2 * np.pi * f * r * x) * np.exp(-x * (2.2 + ratio * 1.4))
+        if fausse:
+            out += 0.6 * gain * np.sin(2 * np.pi * f * r * 1.02 * x) * np.exp(-x * (3 + ratio))
+    return out * np.minimum(1, x * 600)
+
+
+def cloches() -> None:
+    """La cloche sonne juste (do aigu, clair) ou à l'envers (désaccordée, qui grince un peu)."""
+    ecrire("cloche", cloche_son(hz(84), 1.4, False), 0.75)
+    ecrire("cloche_fausse", cloche_son(hz(78), 0.9, True), 0.6)
+
+
+def coince() -> None:
+    """Le mécanisme se bloque : un « clonc » sourd, puis un frottement bref. Pas agressif."""
+    x = t(0.4)
+    f = 140 * np.exp(-x * 9) + 60
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    moteur = (np.sign(np.sin(phase)) * 0.35 + np.sin(phase) * 0.65) * np.exp(-x * 3)
-    souffle = passe_bas(bruit(0.42), 0.12) * np.sin(np.pi * x / 0.42) ** 2
-    ecrire("sortie", passe_bas(moteur, 0.25) + 0.8 * souffle, 0.6)
+    frottement = passe_bas(bruit(0.4), 0.15) * np.exp(-x * 9) * (0.6 + 0.4 * np.sin(2 * np.pi * 34 * x))
+    ecrire("coince", np.sin(phase) * np.exp(-x * 12) + 0.5 * frottement, 0.7)
 
 
-def depart() -> None:
-    """Un minibus plein s'en va : deux coups de klaxon joyeux, puis le souffle du départ."""
-    mix = np.zeros(int(0.62 * RATE))
-    for at, midi in ((0.0, 76), (0.13, 79)):
-        x = t(0.11)
-        f = hz(midi)
-        ton = (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x))
-        pose(mix, ton * np.minimum(1, x * 300) * np.minimum(1, (0.11 - x) * 200), at, 0.6)
-    x = t(0.36)
-    pose(mix, passe_bas(bruit(0.36), 0.2) * np.sin(np.pi * x / 0.36) ** 2 * np.linspace(0.3, 1, len(x)), 0.26, 0.5)
-    ecrire("depart", mix, 0.7)
-
-
-def bloque() -> None:
-    """Minibus bloqué : un « bong » sourd et court, sans agressivité."""
-    x = t(0.22)
-    f = 150 * np.exp(-x * 9) + 70
+def refus() -> None:
+    """Geste refusé : un « toc » sourd et court."""
+    x = t(0.18)
+    f = 220 * np.exp(-x * 12) + 120
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    ecrire("bloque", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
+    ecrire("refus", np.sin(phase) * np.exp(-x * 22), 0.55)
 
 
 def annuler() -> None:
@@ -212,6 +244,8 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (monte, sortie, depart, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
+    for old in OUT.glob("*.wav"):
+        old.unlink()
+    for build in (roue_posee, retire, cliquetis, cloches, coince, refus, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

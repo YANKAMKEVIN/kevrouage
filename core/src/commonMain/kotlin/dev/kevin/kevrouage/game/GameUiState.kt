@@ -86,6 +86,8 @@ data class GameUiState(
     /** Roues de la solution la plus courte, et gestes joués. */
     val par: Int = 0,
     val moves: Int = 0,
+    /** Élans de manivelle donnés à la main : change à chaque fois, pour relancer l'animation. */
+    val turns: Int = 0,
 )
 
 sealed interface GameEvent {

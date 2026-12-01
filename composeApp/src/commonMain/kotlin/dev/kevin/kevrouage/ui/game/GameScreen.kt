@@ -33,7 +33,7 @@ fun GameScreen(
 
 /**
  * L'écran de jeu. De haut en bas, toujours au même endroit : la barre du niveau, le bandeau de
- * conseil (hauteur fixe : le plateau ne bouge jamais), le plateau, puis les trois outils sous le pouce.
+ * conseil (hauteur fixe : le plateau ne bouge jamais), le plateau et sa boîte à roues, puis les trois outils sous le pouce.
  */
 @Composable
 fun GameScreenContent(
@@ -52,7 +52,7 @@ fun GameScreenContent(
                 state = state,
                 scene = scene,
                 now = now,
-                onTap = { onEvent(GameEvent.BusTapped(it)) },
+                onEvent = onEvent,
                 modifier = Modifier.weight(1f).fillMaxWidth(),
             )
             GameToolBar(state, onEvent)
