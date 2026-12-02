@@ -36,6 +36,8 @@ import dev.kevin.kevrouage.domain.rules.Rules
 import dev.kevin.kevrouage.domain.solver.Solver
 import dev.kevin.kevrouage.domain.usecase.TodayUseCase
 import dev.kevin.kevrouage.presentation.AppConfig
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -64,10 +66,12 @@ class AppJourneyTest {
     @BeforeTest
     fun start() {
         stopKoin()
+        // La CI tourne en anglais : le parcours vérifie les textes français.
+        val store = MemoryStore().also { LanguagePreference(it).select(AppLanguage.FRENCH) }
         startKoin {
             modules(
                 appModules(
-                    PlatformServices(MemoryStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
+                    PlatformServices(store, NoHaptics, NoSounds, edgeSwipeBack = false),
                     AppConfig(fast = true, version = "test"),
                 ),
             )

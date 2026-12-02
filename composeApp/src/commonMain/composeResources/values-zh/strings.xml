@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关起开放每日机关</string>
+    <string name="home_daily_done">今日机关已完成</string>
+    <string name="home_daily_pitch">每天一个机关，人人相同</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">阿乔的工作台</string>
+    <string name="stage_1">滑轮作坊</string>
+    <string name="stage_2">旧轮子院</string>
+    <string name="stage_3">双钟亭</string>
+    <string name="stage_4">钟表匠街</string>
+    <string name="stage_5">大钟琴</string>
+
+    <!-- Roues -->
+    <string name="size_small">小</string>
+    <string name="size_medium">中</string>
+    <string name="size_large">大</string>
+    <string name="gear_player">%1$s齿轮</string>
+    <string name="gear_crank">摇柄</string>
+    <string name="gear_bell">铃铛</string>
+    <string name="gear_fixed">固定的%1$s齿轮</string>
+    <string name="gear_rusted">生锈的%1$s齿轮</string>
+    <string name="axle_free">空轴</string>
+    <string name="spin_cw">顺时针转动</string>
+    <string name="spin_ccw">逆时针转动</string>
+    <string name="spin_none">静止</string>
+    <string name="spin_want_cw">必须顺时针转</string>
+    <string name="spin_want_ccw">必须逆时针转</string>
+    <string name="axle_advised">推荐</string>
+    <plurals name="tray_slot">
+        <item quantity="other">%2$s齿轮，盒里还有 %1$d 个</item>
+    </plurals>
+    <string name="tray_selected">已选</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日机关</string>
+    <string name="game_hard">难关</string>
+    <string name="game_beyond">作坊之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_moves_short">齿轮</string>
+    <string name="game_moves">已走 %1$d 步，最优解用 %2$d 个齿轮</string>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">重玩</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">先点盒里的齿轮，再点空轴：摇柄就会让铃铛响起来。</string>
+    <string name="lesson_sizes">两个齿轮的齿碰到一起就会啮合：选对大小。</string>
+    <string name="lesson_direction">相邻的齿轮转向相反。跟着铃铛上的箭头走。</string>
+    <string name="lesson_jam">三个齿轮围成三角会卡死：换条路试试。</string>
+    <string name="hint_rings">在发光的轴上放一个%1$s齿轮：它能碰到铃铛。</string>
+    <string name="hint_toward">在发光的轴上放一个%1$s齿轮：它接过转动，传向铃铛。</string>
+    <string name="hint_direction">走近路的话，铃铛会转反：从发光的轴绕过去，放一个%1$s齿轮。</string>
+    <string name="hint_useless">拿掉发光的齿轮：它没碰到任何转动的东西。</string>
+    <string name="hint_in_the_way">拿掉发光的齿轮：它占了一个有用齿轮的位置。</string>
+    <string name="hint_none">这里没什么可提示的：你来决定。</string>
+    <string name="dead_end">不拿掉齿轮已经没法完成了。撤销一步，或拿掉一个吧！</string>
+    <string name="refused_collides">放不下：会撞到正在抖动的齿轮。</string>
+    <string name="refused_fixed">这个齿轮固定在木板上。</string>
+    <string name="refused_no_gear">先从盒里选一个齿轮。</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_belts">皮带，转向保持不变</string>
+    <string name="feature_rusted">锈齿轮，一转就全卡住</string>
+    <string name="feature_two_bells">两个铃铛都要响</string>
+    <string name="feature_crossed">交叉皮带，转向会反过来</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的每一步都已保存。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">转起来了！</string>
+    <string name="win_title_1">叮铃！</string>
+    <string name="win_title_2">咬合完美！</string>
+    <string name="win_title_3">滴答正好！</string>
+    <string name="win_title_4">精巧机关！</string>
+    <string name="win_title_5">铃声悠扬！</string>
+    <string name="win_title_6">严丝合缝！</string>
+    <string name="win_title_7">匠心之作！</string>
+    <string name="win_praise_3">不靠提示、不走回头路：完美。</string>
+    <string name="win_praise_2">一次提示都没用：漂亮。</string>
+    <string name="win_praise_1">铃铛响了，靠了一点帮助。</string>
+    <string name="win_moves">%1$d 步，最优解 %2$d 个齿轮</string>
+    <string name="win_chest_open">宝箱打开！“%1$s”印记收进了你的手册。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">卡住了！</string>
+    <string name="lost_loop_text">这些齿轮连成了奇数环：每一个都想同时朝两个方向转。</string>
+    <string name="lost_rusted_title">锈齿轮！</string>
+    <string name="lost_rusted_text">锈齿轮被带进了转动：它转不动，把一切都卡住了。</string>
+    <string name="lost_wrong_title">转反了！</string>
+    <string name="lost_wrong_text">铃铛逆着箭头转：路上要多一个齿轮，或少一个。</string>
+    <string name="lost_undo">撤销上一步</string>
+    <string name="lost_restart">重新开始</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">先点盒里的齿轮再点空轴，或者直接拖过去。两个齿轮的齿碰到一起就会啮合。</string>
+    <string name="how_2">啮合的两个齿轮转向相反。皮带保持转向；交叉的皮带会让转向反过来。</string>
+    <string name="how_3">让铃铛响起来；如果铃铛有箭头，就要按箭头的方向转。三个齿轮连成环，或带动了锈齿轮，都会全部卡住。</string>
+    <string name="how_4">拖动齿轮时，它的箭头会显示它将怎么转。撤销、提示和重来都免费且不限次数。</string>
+    <string name="settings_fair">这里没有广告、没有内购、没有体力、不用等待、不用注册。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">阿乔的手册</string>
+    <string name="album_progress">%1$d / %2$d 关</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">已获得印记</string>
+    <string name="album_stamp_todo">待获得印记</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另在作坊之外赢了 %1$d 关。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

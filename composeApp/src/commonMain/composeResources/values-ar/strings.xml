@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة المستوى %1$d</string>
+    <string name="home_daily_locked">آلة اليوم ابتداءً من المستوى %1$d</string>
+    <string name="home_daily_done">أُنجزت آلة اليوم</string>
+    <string name="home_daily_pitch">آلة كل يوم، هي نفسها للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d مستوى</item>
+        <item quantity="one">صندوق بعد مستوى واحد</item>
+        <item quantity="two">صندوق بعد مستويين</item>
+        <item quantity="few">صندوق بعد %1$d مستويات</item>
+        <item quantity="many">صندوق بعد %1$d مستوى</item>
+        <item quantity="other">صندوق بعد %1$d مستوى</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">طاولة أدجو</string>
+    <string name="stage_1">ورشة البكرات</string>
+    <string name="stage_2">ساحة العجلات القديمة</string>
+    <string name="stage_3">كشك الجرسين</string>
+    <string name="stage_4">شارع الساعاتيين</string>
+    <string name="stage_5">برج الأجراس الكبير</string>
+
+    <!-- Roues -->
+    <string name="size_small">صغير</string>
+    <string name="size_medium">متوسط</string>
+    <string name="size_large">كبير</string>
+    <string name="gear_player">ترس %1$s</string>
+    <string name="gear_crank">ذراع التدوير</string>
+    <string name="gear_bell">جرس</string>
+    <string name="gear_fixed">ترس ثابت، %1$s</string>
+    <string name="gear_rusted">ترس صدئ، %1$s</string>
+    <string name="axle_free">محور فارغ</string>
+    <string name="spin_cw">يدور مع عقارب الساعة</string>
+    <string name="spin_ccw">يدور عكس عقارب الساعة</string>
+    <string name="spin_none">ساكن</string>
+    <string name="spin_want_cw">يجب أن يدور مع عقارب الساعة</string>
+    <string name="spin_want_ccw">يجب أن يدور عكس عقارب الساعة</string>
+    <string name="axle_advised">مقترح</string>
+    <plurals name="tray_slot">
+        <item quantity="zero">ترس %2$s، في العلبة %1$d</item>
+        <item quantity="one">ترس %2$s، في العلبة %1$d</item>
+        <item quantity="two">ترس %2$s، في العلبة %1$d</item>
+        <item quantity="few">ترس %2$s، في العلبة %1$d</item>
+        <item quantity="many">ترس %2$s، في العلبة %1$d</item>
+        <item quantity="other">ترس %2$s، في العلبة %1$d</item>
+    </plurals>
+    <string name="tray_selected">مختار</string>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_daily">آلة اليوم</string>
+    <string name="game_hard">مستوى صعب</string>
+    <string name="game_beyond">ما وراء الورشة</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_moves_short">تروس</string>
+    <string name="game_moves">الحركات: %1$d، والحل: %2$d من التروس</string>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_restart">إعادة</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">المس الترس في العلبة، ثم المحور الفارغ: سيجعل ذراع التدوير الجرس يرن.</string>
+    <string name="lesson_sizes">يتعشّق ترسان حين تتلامس أسنانهما: اختر الحجم المناسب.</string>
+    <string name="lesson_direction">الترسان المتجاوران يدوران في اتجاهين متعاكسين. اتبع سهم الجرس.</string>
+    <string name="lesson_jam">ثلاثة تروس في مثلث تنحشر: ابحث عن طريق آخر.</string>
+    <string name="hint_rings">يلزم ترس %1$s على المحور المضيء: إنه يلامس الجرس.</string>
+    <string name="hint_toward">يلزم ترس %1$s على المحور المضيء: يلتقط الحركة وينقلها نحو الجرس.</string>
+    <string name="hint_direction">من الطريق الأقصر سيدور الجرس بالعكس: مُرّ بالمحور المضيء، ويلزمه ترس %1$s.</string>
+    <string name="hint_useless">أزل الترس المضيء: لا يلامس شيئًا يدور.</string>
+    <string name="hint_in_the_way">أزل الترس المضيء: إنه يشغل مكان ترس مفيد.</string>
+    <string name="hint_none">لا نصيحة هنا: القرار لك.</string>
+    <string name="dead_end">لم يعد ممكنًا الإنهاء دون إزالة ترس. تراجع أو أزل واحدًا!</string>
+    <string name="refused_collides">لا مكان: سيصطدم بالترس الذي يرتجف.</string>
+    <string name="refused_fixed">هذا الترس مثبّت في اللوح.</string>
+    <string name="refused_no_gear">اختر ترسًا من العلبة أولًا.</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_belts">السيور، وهي تحفظ الاتجاه</string>
+    <string name="feature_rusted">التروس الصدئة، وهي توقف كل شيء</string>
+    <string name="feature_two_bells">جرسان يجب أن يرنّا</string>
+    <string name="feature_crossed">السيور المتقاطعة، وهي تعكس الاتجاه</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">لعبتك محفوظة، حركةً بحركة.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">إنها تدور!</string>
+    <string name="win_title_1">دِن دِن!</string>
+    <string name="win_title_2">تعشيق متقن!</string>
+    <string name="win_title_3">تك-تك مثالي!</string>
+    <string name="win_title_4">ميكانيكا بارعة!</string>
+    <string name="win_title_5">الجرس يغني!</string>
+    <string name="win_title_6">دقة الساعات!</string>
+    <string name="win_title_7">صنعة صائغ!</string>
+    <string name="win_praise_3">بلا مساعدة ولا تراجع: مثالي.</string>
+    <string name="win_praise_2">بلا أي تلميح: أحسنت.</string>
+    <string name="win_praise_1">رنّ الجرس، بقليل من المساعدة.</string>
+    <string name="win_moves">الحركات: %1$d، والحل: %2$d</string>
+    <string name="win_chest_open">فُتح الصندوق! دمغة «%1$s» تنضم إلى دفترك.</string>
+    <string name="win_unlock">في المستوى التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">انحشرت!</string>
+    <string name="lost_loop_text">هذه التروس تشكّل حلقة فردية: كل ترس يريد أن يدور في الاتجاهين معًا.</string>
+    <string name="lost_rusted_title">ترس صدئ!</string>
+    <string name="lost_rusted_text">دخل الترس الصدئ في الحركة: لا يدور ويوقف كل شيء.</string>
+    <string name="lost_wrong_title">بالعكس!</string>
+    <string name="lost_wrong_text">الجرس يدور عكس سهمه: يلزم الطريقَ ترسٌ زائد أو ترسٌ أقل.</string>
+    <string name="lost_undo">التراجع عن آخر حركة</string>
+    <string name="lost_restart">البدء من جديد</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">المس ترسًا في العلبة ثم محورًا فارغًا، أو اسحبه إليه. يتعشّق ترسان حين تتلامس أسنانهما.</string>
+    <string name="how_2">الترسان المتعشّقان يدوران في اتجاهين متعاكسين. السير يحفظ الاتجاه، وإذا تقاطع عكسه.</string>
+    <string name="how_3">اجعل الجرس يرن، في اتجاه سهمه إن كان له سهم. حلقة من ثلاثة تروس، أو ترس صدئ دخل الحركة، توقف كل شيء.</string>
+    <string name="how_4">أثناء سحب الترس، يُظهر سهمه كيف سيدور. التراجع والتلميح والبدء من جديد مجانية وبلا حدود.</string>
+    <string name="settings_fair">هنا لا إعلانات ولا مشتريات ولا أرواح ولا انتظار ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">دفتر أدجو</string>
+    <string name="album_progress">%1$d / %2$d مستوى</string>
+    <string name="album_locked">يُفتح في المستوى %1$d</string>
+    <string name="album_stamp_done">دمغة مكتسبة</string>
+    <string name="album_stamp_todo">دمغة بانتظارك</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d مستوى فُزت به ما وراء الورشة.</item>
+        <item quantity="one">ومستوى واحد فُزت به ما وراء الورشة.</item>
+        <item quantity="two">ومستويان فُزت بهما ما وراء الورشة.</item>
+        <item quantity="few">و%1$d مستويات فُزت بها ما وراء الورشة.</item>
+        <item quantity="many">و%1$d مستوى فُزت به ما وراء الورشة.</item>
+        <item quantity="other">و%1$d مستوى فُزت به ما وراء الورشة.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

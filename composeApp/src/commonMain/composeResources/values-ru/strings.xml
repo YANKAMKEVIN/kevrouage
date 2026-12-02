@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Механизм дня — с уровня %1$d</string>
+    <string name="home_daily_done">Механизм дня собран</string>
+    <string name="home_daily_pitch">Один механизм в день, общий для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d уровень</item>
+        <item quantity="few">Сундук через %1$d уровня</item>
+        <item quantity="many">Сундук через %1$d уровней</item>
+        <item quantity="other">Сундук через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">Верстак Аджо</string>
+    <string name="stage_1">Мастерская шкивов</string>
+    <string name="stage_2">Двор старых колёс</string>
+    <string name="stage_3">Беседка двух колоколов</string>
+    <string name="stage_4">Улица часовщиков</string>
+    <string name="stage_5">Большой карильон</string>
+
+    <!-- Roues -->
+    <string name="size_small">маленькая</string>
+    <string name="size_medium">средняя</string>
+    <string name="size_large">большая</string>
+    <string name="gear_player">Шестерёнка, %1$s</string>
+    <string name="gear_crank">Рукоятка</string>
+    <string name="gear_bell">Колокол</string>
+    <string name="gear_fixed">Закреплённая шестерёнка, %1$s</string>
+    <string name="gear_rusted">Ржавая шестерёнка, %1$s</string>
+    <string name="axle_free">Свободная ось</string>
+    <string name="spin_cw">крутится по часовой стрелке</string>
+    <string name="spin_ccw">крутится против часовой стрелки</string>
+    <string name="spin_none">стоит</string>
+    <string name="spin_want_cw">должна крутиться по часовой стрелке</string>
+    <string name="spin_want_ccw">должна крутиться против часовой стрелки</string>
+    <string name="axle_advised">совет</string>
+    <plurals name="tray_slot">
+        <item quantity="one">Шестерёнка, %2$s: в коробке %1$d</item>
+        <item quantity="few">Шестерёнка, %2$s: в коробке %1$d</item>
+        <item quantity="many">Шестерёнка, %2$s: в коробке %1$d</item>
+        <item quantity="other">Шестерёнка, %2$s: в коробке %1$d</item>
+    </plurals>
+    <string name="tray_selected">выбрана</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Механизм дня</string>
+    <string name="game_hard">Каверзный уровень</string>
+    <string name="game_beyond">За стенами мастерской</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_moves_short">шестерёнки</string>
+    <string name="game_moves">Ходов: %1$d, решение — шестерёнок: %2$d</string>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">Коснись шестерёнки в коробке, затем свободной оси: рукоятка заставит колокол зазвенеть.</string>
+    <string name="lesson_sizes">Две шестерёнки сцепляются, когда их зубцы касаются: подбери нужный размер.</string>
+    <string name="lesson_direction">Соседние шестерёнки крутятся в разные стороны. Следи за стрелкой колокола.</string>
+    <string name="lesson_jam">Три шестерёнки треугольником заклинивают: ищи другой путь.</string>
+    <string name="hint_rings">На светящуюся ось нужна %1$s шестерёнка: она касается колокола.</string>
+    <string name="hint_toward">На светящуюся ось нужна %1$s шестерёнка: она подхватит вращение и передаст его к колоколу.</string>
+    <string name="hint_direction">Коротким путём колокол закрутится не в ту сторону. Иди через светящуюся ось: там нужна %1$s шестерёнка.</string>
+    <string name="hint_useless">Убери светящуюся шестерёнку: она не касается ничего, что крутится.</string>
+    <string name="hint_in_the_way">Убери светящуюся шестерёнку: она занимает место нужной.</string>
+    <string name="hint_none">Тут подсказать нечего: решай сам.</string>
+    <string name="dead_end">Закончить, не убрав шестерёнку, уже не выйдет. Отмени ход или убери одну!</string>
+    <string name="refused_collides">Нет места: она заденет дрожащую шестерёнку.</string>
+    <string name="refused_fixed">Эта шестерёнка прикреплена к доске.</string>
+    <string name="refused_no_gear">Сначала выбери шестерёнку в коробке.</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_belts">ремни, которые сохраняют направление</string>
+    <string name="feature_rusted">ржавые шестерёнки, которые всё блокируют</string>
+    <string name="feature_two_bells">два колокола, и звенеть должны оба</string>
+    <string name="feature_crossed">перекрёстные ремни, которые меняют направление</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Игра сохраняется после каждого хода.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Крутится!</string>
+    <string name="win_title_1">Дзинь!</string>
+    <string name="win_title_2">Отлично сцеплено!</string>
+    <string name="win_title_3">Тик-так, идеально!</string>
+    <string name="win_title_4">Тонкая механика!</string>
+    <string name="win_title_5">Колокол поёт!</string>
+    <string name="win_title_6">Как часы!</string>
+    <string name="win_title_7">Ювелирная работа!</string>
+    <string name="win_praise_3">Без подсказок и без отмен: идеально.</string>
+    <string name="win_praise_2">Ни одной подсказки: молодец.</string>
+    <string name="win_praise_1">Колокол звенит, хоть и с подсказкой.</string>
+    <string name="win_moves">Ходов: %1$d, решение — шестерёнок: %2$d</string>
+    <string name="win_chest_open">Сундук открыт! Клеймо «%1$s» теперь в твоём блокноте.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">Заклинило!</string>
+    <string name="lost_loop_text">Эти шестерёнки замкнулись в нечётное кольцо: каждая хочет крутиться сразу в обе стороны.</string>
+    <string name="lost_rusted_title">Ржавая шестерёнка!</string>
+    <string name="lost_rusted_text">Ржавую шестерёнку втянуло в механизм: она не крутится и всё блокирует.</string>
+    <string name="lost_wrong_title">Не в ту сторону!</string>
+    <string name="lost_wrong_text">Колокол крутится против своей стрелки: на пути нужна ещё одна шестерёнка или на одну меньше.</string>
+    <string name="lost_undo">Отменить последний ход</string>
+    <string name="lost_restart">Начать заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Коснись шестерёнки в коробке, затем свободной оси, или перетащи её. Две шестерёнки сцепляются, когда их зубцы касаются.</string>
+    <string name="how_2">Сцепленные шестерёнки крутятся в разные стороны. Ремень сохраняет направление, а перекрёстный — меняет его.</string>
+    <string name="how_3">Заставь колокол звенеть, и в сторону его стрелки, если она есть. Кольцо из трёх шестерёнок или ржавая шестерёнка в механизме всё блокируют.</string>
+    <string name="how_4">Пока ты тащишь шестерёнку, её стрелка показывает, куда она будет крутиться. Отмена, подсказки и новый старт бесплатны и без ограничений.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Коснись ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">Блокнот Аджо</string>
+    <string name="album_progress">%1$d / %2$d уровней</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Клеймо получено</string>
+    <string name="album_stamp_todo">Клеймо ещё впереди</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d уровень пройден за стенами мастерской.</item>
+        <item quantity="few">И ещё %1$d уровня пройдено за стенами мастерской.</item>
+        <item quantity="many">И ещё %1$d уровней пройдено за стенами мастерской.</item>
+        <item quantity="other">И ещё %1$d уровня пройдено за стенами мастерской.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

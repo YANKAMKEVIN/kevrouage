@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Mechanism of the day from level %1$d</string>
+    <string name="home_daily_done">Mechanism of the day complete</string>
+    <string name="home_daily_pitch">One mechanism a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d level</item>
+        <item quantity="other">Chest in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">Adjo’s Workbench</string>
+    <string name="stage_1">The Pulley Workshop</string>
+    <string name="stage_2">The Old Wheel Yard</string>
+    <string name="stage_3">The Two-Bell Kiosk</string>
+    <string name="stage_4">Clockmakers’ Street</string>
+    <string name="stage_5">The Great Carillon</string>
+
+    <!-- Roues -->
+    <string name="size_small">small</string>
+    <string name="size_medium">medium</string>
+    <string name="size_large">large</string>
+    <string name="gear_player">Gear, %1$s</string>
+    <string name="gear_crank">Crank</string>
+    <string name="gear_bell">Bell</string>
+    <string name="gear_fixed">Fixed gear, %1$s</string>
+    <string name="gear_rusted">Rusty gear, %1$s</string>
+    <string name="axle_free">Empty axle</string>
+    <string name="spin_cw">turns clockwise</string>
+    <string name="spin_ccw">turns anticlockwise</string>
+    <string name="spin_none">still</string>
+    <string name="spin_want_cw">must turn clockwise</string>
+    <string name="spin_want_ccw">must turn anticlockwise</string>
+    <string name="axle_advised">suggested</string>
+    <plurals name="tray_slot">
+        <item quantity="one">Gear, %2$s, %1$d in the box</item>
+        <item quantity="other">Gear, %2$s, %1$d in the box</item>
+    </plurals>
+    <string name="tray_selected">selected</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Mechanism of the day</string>
+    <string name="game_hard">Tricky level</string>
+    <string name="game_beyond">Beyond the workshop</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_moves_short">gears</string>
+    <string name="game_moves">%1$d moves made, solved with %2$d gears</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Replay</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">Tap the gear in the box, then the empty axle: the crank will ring the bell.</string>
+    <string name="lesson_sizes">Two gears mesh when their teeth touch: pick the right size.</string>
+    <string name="lesson_direction">Neighbouring gears turn opposite ways. Follow the bell’s arrow.</string>
+    <string name="lesson_jam">Three gears in a triangle jam: find another way.</string>
+    <string name="hint_rings">A %1$s gear on the glowing axle: it touches the bell.</string>
+    <string name="hint_toward">A %1$s gear on the glowing axle: it picks up the motion and carries it toward the bell.</string>
+    <string name="hint_direction">The short way would turn the bell backwards: go through the glowing axle, with a %1$s gear.</string>
+    <string name="hint_useless">Remove the glowing gear: it touches nothing that turns.</string>
+    <string name="hint_in_the_way">Remove the glowing gear: it’s taking the spot of a useful one.</string>
+    <string name="hint_none">Nothing to suggest here: your call.</string>
+    <string name="dead_end">No way to finish without removing a gear. Undo, or take one out!</string>
+    <string name="refused_collides">No room: it would bump into the shaking gear.</string>
+    <string name="refused_fixed">This gear is fixed to the board.</string>
+    <string name="refused_no_gear">Pick a gear from the box first.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_belts">belts, which keep the direction</string>
+    <string name="feature_rusted">rusty gears, which jam everything</string>
+    <string name="feature_two_bells">two bells to ring</string>
+    <string name="feature_crossed">crossed belts, which reverse the direction</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your game is saved, move by move.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">It turns!</string>
+    <string name="win_title_1">Ding-a-ling!</string>
+    <string name="win_title_2">Nicely meshed!</string>
+    <string name="win_title_3">Perfect tick-tock!</string>
+    <string name="win_title_4">Fine mechanics!</string>
+    <string name="win_title_5">The bell sings!</string>
+    <string name="win_title_6">Clockwork precision!</string>
+    <string name="win_title_7">A master’s touch!</string>
+    <string name="win_praise_3">No help, no going back: perfect.</string>
+    <string name="win_praise_2">Not a single hint: well played.</string>
+    <string name="win_praise_1">The bell rings, with a little help.</string>
+    <string name="win_moves">%1$d moves, solved with %2$d</string>
+    <string name="win_chest_open">Chest open! The “%1$s” hallmark joins your notebook.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">Jammed!</string>
+    <string name="lost_loop_text">These gears form an odd loop: each one wants to turn both ways at once.</string>
+    <string name="lost_rusted_title">Rusty gear!</string>
+    <string name="lost_rusted_text">The rusty gear is caught in the motion: it won’t turn, and it jams everything.</string>
+    <string name="lost_wrong_title">Backwards!</string>
+    <string name="lost_wrong_text">The bell turns against its arrow: the path needs one gear more, or one fewer.</string>
+    <string name="lost_undo">Undo the last move</string>
+    <string name="lost_restart">Start over</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Tap a gear in the box, then an empty axle, or drag it there. Two gears mesh when their teeth touch.</string>
+    <string name="how_2">Two meshed gears turn opposite ways. A belt keeps the direction; crossed, it reverses it.</string>
+    <string name="how_3">Ring the bell, in the direction of its arrow if it has one. A loop of three gears, or a rusty gear set in motion, jams everything.</string>
+    <string name="how_4">While you drag a gear, its arrow shows which way it will turn. Undo, hints and starting over are free and unlimited.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">Adjo’s Notebook</string>
+    <string name="album_progress">%1$d / %2$d levels</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">Hallmark earned</string>
+    <string name="album_stamp_todo">Hallmark to earn</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d level won beyond the workshop.</item>
+        <item quantity="other">And %1$d levels won beyond the workshop.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

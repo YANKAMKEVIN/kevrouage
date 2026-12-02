@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">لیول %1$d دوبارہ شروع کرو</string>
+    <string name="home_daily_locked">آج کی مشین لیول %1$d سے</string>
+    <string name="home_daily_done">آج کی مشین مکمل</string>
+    <string name="home_daily_pitch">روز ایک مشین، سب کے لیے ایک جیسی</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d لیول بعد صندوق</item>
+        <item quantity="other">%1$d لیول بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">ادجو کی ورک بینچ</string>
+    <string name="stage_1">چرخیوں کی ورکشاپ</string>
+    <string name="stage_2">پرانے پہیوں کا صحن</string>
+    <string name="stage_3">دو گھنٹیوں والا چھپر</string>
+    <string name="stage_4">گھڑی سازوں کی گلی</string>
+    <string name="stage_5">بڑا گھنٹہ گھر</string>
+
+    <!-- Roues -->
+    <string name="size_small">چھوٹا</string>
+    <string name="size_medium">درمیانہ</string>
+    <string name="size_large">بڑا</string>
+    <string name="gear_player">پہیا، %1$s</string>
+    <string name="gear_crank">ہتھا</string>
+    <string name="gear_bell">گھنٹی</string>
+    <string name="gear_fixed">جڑا ہوا پہیا، %1$s</string>
+    <string name="gear_rusted">زنگ لگا پہیا، %1$s</string>
+    <string name="axle_free">خالی دھرا</string>
+    <string name="spin_cw">گھڑی کی سوئی کی سمت گھوم رہا ہے</string>
+    <string name="spin_ccw">گھڑی کی سوئی کی الٹی سمت گھوم رہا ہے</string>
+    <string name="spin_none">رکا ہوا</string>
+    <string name="spin_want_cw">گھڑی کی سوئی کی سمت گھومنا چاہیے</string>
+    <string name="spin_want_ccw">گھڑی کی سوئی کی الٹی سمت گھومنا چاہیے</string>
+    <string name="axle_advised">تجویز کردہ</string>
+    <plurals name="tray_slot">
+        <item quantity="one">پہیا، %2$s، ڈبے میں %1$d</item>
+        <item quantity="other">پہیا، %2$s، ڈبے میں %1$d</item>
+    </plurals>
+    <string name="tray_selected">چنا ہوا</string>
+
+    <!-- Partie -->
+    <string name="game_level">لیول %1$d</string>
+    <string name="game_daily">آج کی مشین</string>
+    <string name="game_hard">مشکل لیول</string>
+    <string name="game_beyond">ورکشاپ سے آگے</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_moves_short">پہیے</string>
+    <string name="game_moves">%1$d چالیں چلیں، حل %2$d پہیوں میں</string>
+    <string name="tool_undo">واپس لو</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_restart">پھر کھیلو</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">ڈبے کے پہیے کو چھوؤ، پھر خالی دھرے کو: ہتھا گھنٹی بجا دے گا۔</string>
+    <string name="lesson_sizes">جب دو پہیوں کے دندانے چھوتے ہیں تو وہ آپس میں پھنستے ہیں: صحیح ناپ چنو۔</string>
+    <string name="lesson_direction">پاس پاس کے پہیے الٹی سمت گھومتے ہیں۔ گھنٹی کے تیر کے پیچھے چلو۔</string>
+    <string name="lesson_jam">تکون میں لگے تین پہیے اٹک جاتے ہیں: کوئی اور راستہ ڈھونڈو۔</string>
+    <string name="hint_rings">چمکتے دھرے پر ایک %1$s پہیا لگاؤ: وہ گھنٹی کو چھوتا ہے۔</string>
+    <string name="hint_toward">چمکتے دھرے پر ایک %1$s پہیا لگاؤ: وہ گھماؤ پکڑ کر گھنٹی کی طرف لے جاتا ہے۔</string>
+    <string name="hint_direction">چھوٹے راستے سے گھنٹی الٹی گھومے گی: چمکتے دھرے سے ہو کر جاؤ، وہاں ایک %1$s پہیا لگاؤ۔</string>
+    <string name="hint_useless">چمکتا پہیا ہٹاؤ: وہ کسی گھومتی چیز کو نہیں چھوتا۔</string>
+    <string name="hint_in_the_way">چمکتا پہیا ہٹاؤ: وہ کسی کام کے پہیے کی جگہ گھیرے ہوئے ہے۔</string>
+    <string name="hint_none">یہاں کوئی مشورہ نہیں: تم خود طے کرو۔</string>
+    <string name="dead_end">اب کوئی پہیا ہٹائے بغیر ختم نہیں ہو گا۔ ایک چال واپس لو یا ایک پہیا ہٹاؤ!</string>
+    <string name="refused_collides">جگہ نہیں: یہ کانپتے پہیے سے ٹکرا جائے گا۔</string>
+    <string name="refused_fixed">یہ پہیا تختے میں جڑا ہوا ہے۔</string>
+    <string name="refused_no_gear">پہلے ڈبے سے ایک پہیا چنو۔</string>
+    <string name="upcoming">لیول %1$d: %2$s</string>
+    <string name="feature_belts">پٹے، جو سمت وہی رکھتے ہیں</string>
+    <string name="feature_rusted">زنگ لگے پہیے، جو سب کچھ اٹکا دیتے ہیں</string>
+    <string name="feature_two_bells">دو گھنٹیاں بجانی ہیں</string>
+    <string name="feature_crossed">کراس پٹے، جو سمت الٹ دیتے ہیں</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">تمہارا کھیل ہر چال کے ساتھ محفوظ ہوتا ہے۔</string>
+    <string name="pause_resume">جاری رکھو</string>
+    <string name="pause_restart">شروع سے</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">گھوم گیا!</string>
+    <string name="win_title_1">ٹن ٹن!</string>
+    <string name="win_title_2">کیا خوب پھنسے!</string>
+    <string name="win_title_3">ٹک ٹک بالکل ٹھیک!</string>
+    <string name="win_title_4">باریک کاریگری!</string>
+    <string name="win_title_5">گھنٹی گا اٹھی!</string>
+    <string name="win_title_6">گھڑی جیسا درست!</string>
+    <string name="win_title_7">استادوں والا کام!</string>
+    <string name="win_praise_3">نہ کوئی مدد، نہ پیچھے جانا: بالکل ٹھیک۔</string>
+    <string name="win_praise_2">ایک بھی اشارہ نہیں: شاباش۔</string>
+    <string name="win_praise_1">گھنٹی بج گئی، تھوڑی مدد کے ساتھ۔</string>
+    <string name="win_moves">%1$d چالیں، حل %2$d میں</string>
+    <string name="win_chest_open">صندوق کھل گیا! ”%1$s“ کی مہر تمہاری کاپی میں شامل ہو گئی۔</string>
+    <string name="win_unlock">اگلے لیول میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھو</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">اٹک گیا!</string>
+    <string name="lost_loop_text">یہ پہیے طاق دائرہ بناتے ہیں: ہر پہیا ایک ساتھ دونوں سمتوں میں گھومنا چاہتا ہے۔</string>
+    <string name="lost_rusted_title">زنگ لگا پہیا!</string>
+    <string name="lost_rusted_text">زنگ لگا پہیا گھماؤ میں پھنس گیا: وہ گھومتا نہیں اور سب کچھ اٹکا دیتا ہے۔</string>
+    <string name="lost_wrong_title">الٹا!</string>
+    <string name="lost_wrong_text">گھنٹی اپنے تیر کے الٹ گھوم رہی ہے: راستے میں ایک پہیا زیادہ یا ایک کم چاہیے۔</string>
+    <string name="lost_undo">آخری چال واپس لو</string>
+    <string name="lost_restart">شروع سے</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">آوازیں</string>
+    <string name="settings_haptics">ارتعاش</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">ڈبے کے پہیے کو چھوؤ، پھر خالی دھرے کو، یا اسے کھینچ کر لے جاؤ۔ جب دو پہیوں کے دندانے چھوتے ہیں تو وہ آپس میں پھنستے ہیں۔</string>
+    <string name="how_2">آپس میں پھنسے دو پہیے الٹی سمت گھومتے ہیں۔ پٹا سمت وہی رکھتا ہے؛ کراس ہو تو الٹ دیتا ہے۔</string>
+    <string name="how_3">گھنٹی بجاؤ، اور اگر اس پر تیر ہے تو اسی سمت میں۔ تین پہیوں کا دائرہ، یا گھماؤ میں کھنچا زنگ لگا پہیا، سب کچھ اٹکا دیتا ہے۔</string>
+    <string name="how_4">پہیا کھینچتے وقت اس کا تیر بتاتا ہے کہ وہ کدھر گھومے گا۔ واپس لینا، اشارہ اور دوبارہ شروع کرنا مفت ہیں، بغیر کسی حد کے۔</string>
+    <string name="settings_fair">یہاں نہ اشتہار، نہ خریداری، نہ لائف، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ انٹرنیٹ کے بغیر چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹاؤ</string>
+    <string name="settings_reset_confirm">سب مٹانے کے لیے دوبارہ چھوؤ</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">ادجو کی کاپی</string>
+    <string name="album_progress">%1$d / %2$d لیول</string>
+    <string name="album_locked">لیول %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر جیتنی ہے</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">سب سے لمبی لڑی: %1$d دن</item>
+        <item quantity="other">سب سے لمبی لڑی: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور ورکشاپ سے آگے %1$d لیول جیتا۔</item>
+        <item quantity="other">اور ورکشاپ سے آگے %1$d لیول جیتے۔</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

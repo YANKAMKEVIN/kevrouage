@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar o nível %1$d</string>
+    <string name="home_daily_locked">Mecanismo do dia a partir do nível %1$d</string>
+    <string name="home_daily_done">Mecanismo do dia concluído</string>
+    <string name="home_daily_pitch">Um mecanismo por dia, o mesmo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú em %1$d nível</item>
+        <item quantity="other">Baú em %1$d níveis</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">A bancada da Adjo</string>
+    <string name="stage_1">A oficina das polias</string>
+    <string name="stage_2">O pátio das rodas velhas</string>
+    <string name="stage_3">O quiosque dos dois sinos</string>
+    <string name="stage_4">A rua dos relojoeiros</string>
+    <string name="stage_5">O grande carrilhão</string>
+
+    <!-- Roues -->
+    <string name="size_small">pequena</string>
+    <string name="size_medium">média</string>
+    <string name="size_large">grande</string>
+    <string name="gear_player">Roda %1$s</string>
+    <string name="gear_crank">Manivela</string>
+    <string name="gear_bell">Sino</string>
+    <string name="gear_fixed">Roda fixa, %1$s</string>
+    <string name="gear_rusted">Roda enferrujada, %1$s</string>
+    <string name="axle_free">Eixo livre</string>
+    <string name="spin_cw">gira no sentido horário</string>
+    <string name="spin_ccw">gira no sentido anti-horário</string>
+    <string name="spin_none">parada</string>
+    <string name="spin_want_cw">deve girar no sentido horário</string>
+    <string name="spin_want_ccw">deve girar no sentido anti-horário</string>
+    <string name="axle_advised">recomendado</string>
+    <plurals name="tray_slot">
+        <item quantity="one">Roda %2$s, %1$d na caixa</item>
+        <item quantity="other">Roda %2$s, %1$d na caixa</item>
+    </plurals>
+    <string name="tray_selected">escolhida</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nível %1$d</string>
+    <string name="game_daily">Mecanismo do dia</string>
+    <string name="game_hard">Nível cabeludo</string>
+    <string name="game_beyond">Além da oficina</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_moves_short">rodas</string>
+    <string name="game_moves">%1$d jogadas, solução com %2$d rodas</string>
+    <string name="tool_undo">Desfazer</string>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_restart">Jogar de novo</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">Toque na roda da caixa e depois no eixo livre: a manivela vai tocar o sino.</string>
+    <string name="lesson_sizes">Duas rodas engrenam quando os dentes se tocam: escolha o tamanho certo.</string>
+    <string name="lesson_direction">Duas rodas vizinhas giram em sentidos opostos. Siga a seta do sino.</string>
+    <string name="lesson_jam">Três rodas em triângulo travam: procure outro caminho.</string>
+    <string name="hint_rings">Uma roda %1$s no eixo que brilha: ela toca o sino.</string>
+    <string name="hint_toward">Uma roda %1$s no eixo que brilha: ela pega o movimento e leva até o sino.</string>
+    <string name="hint_direction">Pelo caminho mais curto, o sino giraria ao contrário: passe pelo eixo que brilha, com uma roda %1$s.</string>
+    <string name="hint_useless">Tire a roda que brilha: ela não toca em nada que gira.</string>
+    <string name="hint_in_the_way">Tire a roda que brilha: ela ocupa o lugar de uma roda útil.</string>
+    <string name="hint_none">Nada a sugerir aqui: você decide.</string>
+    <string name="dead_end">Não dá mais para terminar sem tirar uma roda. Desfaça ou tire uma!</string>
+    <string name="refused_collides">Não cabe: ela bateria na roda que treme.</string>
+    <string name="refused_fixed">Esta roda está presa na prancha.</string>
+    <string name="refused_no_gear">Primeiro escolha uma roda na caixa.</string>
+    <string name="upcoming">Nível %1$d: %2$s</string>
+    <string name="feature_belts">as correias, que mantêm o sentido</string>
+    <string name="feature_rusted">as rodas enferrujadas, que travam tudo</string>
+    <string name="feature_two_bells">dois sinos para tocar</string>
+    <string name="feature_crossed">as correias cruzadas, que invertem o sentido</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Sua partida está salva, jogada por jogada.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Está girando!</string>
+    <string name="win_title_1">Blém!</string>
+    <string name="win_title_2">Bem engrenado!</string>
+    <string name="win_title_3">Tique-taque perfeito!</string>
+    <string name="win_title_4">Mecânica fina!</string>
+    <string name="win_title_5">O sino canta!</string>
+    <string name="win_title_6">Um reloginho!</string>
+    <string name="win_title_7">Trabalho de ourives!</string>
+    <string name="win_praise_3">Sem ajuda nem voltar atrás: perfeito.</string>
+    <string name="win_praise_2">Sem nenhuma dica: muito bem.</string>
+    <string name="win_praise_1">O sino toca, com uma ajudinha.</string>
+    <string name="win_moves">%1$d jogadas, solução com %2$d</string>
+    <string name="win_chest_open">Baú aberto! O selo «%1$s» entra no seu caderno.</string>
+    <string name="win_unlock">No próximo nível: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">Travou!</string>
+    <string name="lost_loop_text">Estas rodas formam um laço ímpar: cada uma queria girar nos dois sentidos ao mesmo tempo.</string>
+    <string name="lost_rusted_title">Roda enferrujada!</string>
+    <string name="lost_rusted_text">A roda enferrujada entrou no movimento: ela não gira e trava tudo.</string>
+    <string name="lost_wrong_title">Ao contrário!</string>
+    <string name="lost_wrong_text">O sino gira contra a seta: falta uma roda no caminho, ou sobra uma.</string>
+    <string name="lost_undo">Desfazer a última jogada</string>
+    <string name="lost_restart">Recomeçar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Toque numa roda da caixa e depois num eixo livre, ou arraste-a. Duas rodas engrenam quando os dentes se tocam.</string>
+    <string name="how_2">Duas rodas engrenadas giram em sentidos opostos. Uma correia mantém o sentido; cruzada, ela o inverte.</string>
+    <string name="how_3">Faça o sino tocar, no sentido da seta se ele tiver uma. Um laço de três rodas, ou uma roda enferrujada arrastada, trava tudo.</string>
+    <string name="how_4">Enquanto você arrasta uma roda, a seta mostra como ela vai girar. Desfazer, dicas e recomeçar são grátis e sem limite.</string>
+    <string name="settings_fair">Aqui não tem anúncio, nem compra, nem vidas, nem espera, nem conta. Tudo funciona offline.</string>
+    <string name="settings_reset">Apagar meu progresso</string>
+    <string name="settings_reset_confirm">Toque de novo para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">Caderno da Adjo</string>
+    <string name="album_progress">%1$d / %2$d níveis</string>
+    <string name="album_locked">Abre no nível %1$d</string>
+    <string name="album_stamp_done">Selo conquistado</string>
+    <string name="album_stamp_todo">Selo a conquistar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d nível vencido além da oficina.</item>
+        <item quantity="other">E %1$d níveis vencidos além da oficina.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>
