@@ -21,6 +21,9 @@ import dev.kevin.kevrouage.domain.model.MoveResult
 import dev.kevin.kevrouage.domain.model.Status
 import dev.kevin.kevrouage.domain.rules.Rules
 import dev.kevin.kevrouage.domain.solver.Solver
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
+import dev.kevin.kit.ui.AndroidStore
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -51,6 +54,8 @@ class GameJourneyTest {
             .edit()
             .clear()
             .commit()
+        // La CI tourne en anglais : le parcours vérifie les textes français.
+        LanguagePreference(AndroidStore(context, "kevrouage")).select(AppLanguage.FRENCH)
         launchedAt = SystemClock.elapsedRealtime()
         scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_FAST, true))
     }
