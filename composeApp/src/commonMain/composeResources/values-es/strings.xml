@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir en el nivel %1$d</string>
+    <string name="home_daily_locked">Mecanismo del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Mecanismo del día superado</string>
+    <string name="home_daily_pitch">Un mecanismo al día, el mismo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d nivel</item>
+        <item quantity="other">Cofre en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">El banco de Adjo</string>
+    <string name="stage_1">El taller de las poleas</string>
+    <string name="stage_2">El patio de las ruedas viejas</string>
+    <string name="stage_3">El quiosco de las dos campanas</string>
+    <string name="stage_4">La calle de los relojeros</string>
+    <string name="stage_5">El gran carillón</string>
+
+    <!-- Roues -->
+    <string name="size_small">pequeña</string>
+    <string name="size_medium">mediana</string>
+    <string name="size_large">grande</string>
+    <string name="gear_player">Rueda %1$s</string>
+    <string name="gear_crank">Manivela</string>
+    <string name="gear_bell">Campana</string>
+    <string name="gear_fixed">Rueda fija, %1$s</string>
+    <string name="gear_rusted">Rueda oxidada, %1$s</string>
+    <string name="axle_free">Eje libre</string>
+    <string name="spin_cw">gira en el sentido de las agujas del reloj</string>
+    <string name="spin_ccw">gira en sentido contrario a las agujas del reloj</string>
+    <string name="spin_none">quieta</string>
+    <string name="spin_want_cw">debe girar en el sentido de las agujas</string>
+    <string name="spin_want_ccw">debe girar en sentido contrario a las agujas</string>
+    <string name="axle_advised">recomendado</string>
+    <plurals name="tray_slot">
+        <item quantity="one">Rueda %2$s, %1$d en la caja</item>
+        <item quantity="other">Rueda %2$s, %1$d en la caja</item>
+    </plurals>
+    <string name="tray_selected">elegida</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_daily">Mecanismo del día</string>
+    <string name="game_hard">Nivel peliagudo</string>
+    <string name="game_beyond">Más allá del taller</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_moves_short">ruedas</string>
+    <string name="game_moves">%1$d movimientos, solución con %2$d ruedas</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_restart">Repetir</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">Toca la rueda de la caja y luego el eje libre: la manivela hará sonar la campana.</string>
+    <string name="lesson_sizes">Dos ruedas engranan cuando sus dientes se tocan: elige el tamaño correcto.</string>
+    <string name="lesson_direction">Dos ruedas vecinas giran en sentido contrario. Sigue la flecha de la campana.</string>
+    <string name="lesson_jam">Tres ruedas en triángulo se atascan: busca otro camino.</string>
+    <string name="hint_rings">Una rueda %1$s en el eje que brilla: toca la campana.</string>
+    <string name="hint_toward">Una rueda %1$s en el eje que brilla: recoge el movimiento y lo lleva hacia la campana.</string>
+    <string name="hint_direction">Por el camino corto, la campana giraría al revés: pasa por el eje que brilla, con una rueda %1$s.</string>
+    <string name="hint_useless">Quita la rueda que brilla: no toca nada que gire.</string>
+    <string name="hint_in_the_way">Quita la rueda que brilla: ocupa el sitio de una rueda útil.</string>
+    <string name="hint_none">Nada que aconsejar aquí: tú decides.</string>
+    <string name="dead_end">Ya no hay forma de terminar sin quitar una rueda. ¡Deshaz o quita una!</string>
+    <string name="refused_collides">No cabe: chocaría con la rueda que tiembla.</string>
+    <string name="refused_fixed">Esta rueda está fija en la tabla.</string>
+    <string name="refused_no_gear">Primero elige una rueda de la caja.</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_belts">las correas, que conservan el sentido</string>
+    <string name="feature_rusted">las ruedas oxidadas, que lo bloquean todo</string>
+    <string name="feature_two_bells">dos campanas que hacer sonar</string>
+    <string name="feature_crossed">las correas cruzadas, que invierten el sentido</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu partida está guardada, movimiento a movimiento.</string>
+    <string name="pause_resume">Seguir</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Gira!</string>
+    <string name="win_title_1">¡Tilín!</string>
+    <string name="win_title_2">¡Bien engranado!</string>
+    <string name="win_title_3">¡Tictac perfecto!</string>
+    <string name="win_title_4">¡Mecánica fina!</string>
+    <string name="win_title_5">¡La campana canta!</string>
+    <string name="win_title_6">¡Como un reloj!</string>
+    <string name="win_title_7">¡Trabajo de orfebre!</string>
+    <string name="win_praise_3">Sin ayuda ni marcha atrás: perfecto.</string>
+    <string name="win_praise_2">Sin una sola pista: bien jugado.</string>
+    <string name="win_praise_1">La campana suena, con una ayudita.</string>
+    <string name="win_moves">%1$d movimientos, solución con %2$d</string>
+    <string name="win_chest_open">¡Cofre abierto! El sello «%1$s» se suma a tu cuaderno.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">¡Se atasca!</string>
+    <string name="lost_loop_text">Estas ruedas forman un bucle impar: cada una querría girar en los dos sentidos a la vez.</string>
+    <string name="lost_rusted_title">¡Rueda oxidada!</string>
+    <string name="lost_rusted_text">La rueda oxidada ha entrado en el movimiento: no gira y lo bloquea todo.</string>
+    <string name="lost_wrong_title">¡Al revés!</string>
+    <string name="lost_wrong_text">La campana gira contra su flecha: hace falta una rueda más, o una menos, en el camino.</string>
+    <string name="lost_undo">Deshacer el último movimiento</string>
+    <string name="lost_restart">Empezar de nuevo</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo jugar</string>
+    <string name="how_1">Toca una rueda de la caja y luego un eje libre, o arrástrala. Dos ruedas engranan cuando sus dientes se tocan.</string>
+    <string name="how_2">Dos ruedas engranadas giran en sentido contrario. Una correa conserva el sentido; cruzada, lo invierte.</string>
+    <string name="how_3">Haz sonar la campana, en el sentido de su flecha si la tiene. Un bucle de tres ruedas, o una rueda oxidada arrastrada, lo bloquea todo.</string>
+    <string name="how_4">Mientras arrastras una rueda, su flecha muestra cómo girará. Deshacer, las pistas y empezar de nuevo son gratis y sin límite.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo funciona sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">Cuaderno de Adjo</string>
+    <string name="album_progress">%1$d / %2$d niveles</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d nivel ganado más allá del taller.</item>
+        <item quantity="other">Y %1$d niveles ganados más allá del taller.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

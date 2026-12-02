@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Mekanisme hari ini mulai level %1$d</string>
+    <string name="home_daily_done">Mekanisme hari ini selesai</string>
+    <string name="home_daily_pitch">Satu mekanisme sehari, sama untuk semua</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">Meja Kerja Adjo</string>
+    <string name="stage_1">Bengkel Katrol</string>
+    <string name="stage_2">Halaman Roda Tua</string>
+    <string name="stage_3">Kios Dua Lonceng</string>
+    <string name="stage_4">Jalan Tukang Jam</string>
+    <string name="stage_5">Karilon Agung</string>
+
+    <!-- Roues -->
+    <string name="size_small">kecil</string>
+    <string name="size_medium">sedang</string>
+    <string name="size_large">besar</string>
+    <string name="gear_player">Roda gigi %1$s</string>
+    <string name="gear_crank">Engkol</string>
+    <string name="gear_bell">Lonceng</string>
+    <string name="gear_fixed">Roda gigi tetap, %1$s</string>
+    <string name="gear_rusted">Roda gigi berkarat, %1$s</string>
+    <string name="axle_free">As kosong</string>
+    <string name="spin_cw">berputar searah jarum jam</string>
+    <string name="spin_ccw">berputar berlawanan arah jarum jam</string>
+    <string name="spin_none">diam</string>
+    <string name="spin_want_cw">harus berputar searah jarum jam</string>
+    <string name="spin_want_ccw">harus berputar berlawanan arah jarum jam</string>
+    <string name="axle_advised">disarankan</string>
+    <plurals name="tray_slot">
+        <item quantity="other">Roda gigi %2$s, %1$d di kotak</item>
+    </plurals>
+    <string name="tray_selected">dipilih</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Mekanisme hari ini</string>
+    <string name="game_hard">Level sulit</string>
+    <string name="game_beyond">Di luar bengkel</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_moves_short">roda</string>
+    <string name="game_moves">%1$d langkah, solusi dengan %2$d roda</string>
+    <string name="tool_undo">Batalkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Main lagi</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">Sentuh roda di kotak, lalu as yang kosong: engkol akan membunyikan lonceng.</string>
+    <string name="lesson_sizes">Dua roda saling mengait saat giginya bersentuhan: pilih ukuran yang pas.</string>
+    <string name="lesson_direction">Roda yang bersebelahan berputar berlawanan arah. Ikuti panah lonceng.</string>
+    <string name="lesson_jam">Tiga roda membentuk segitiga akan macet: cari jalan lain.</string>
+    <string name="hint_rings">Roda %1$s di as yang bersinar: roda itu menyentuh lonceng.</string>
+    <string name="hint_toward">Roda %1$s di as yang bersinar: roda itu menangkap putaran dan meneruskannya ke lonceng.</string>
+    <string name="hint_direction">Lewat jalan pintas, lonceng akan berputar terbalik: lewati as yang bersinar, dengan roda %1$s.</string>
+    <string name="hint_useless">Lepas roda yang bersinar: roda itu tidak menyentuh apa pun yang berputar.</string>
+    <string name="hint_in_the_way">Lepas roda yang bersinar: roda itu menempati tempat roda yang berguna.</string>
+    <string name="hint_none">Tak ada saran di sini: kamu yang pilih.</string>
+    <string name="dead_end">Tak bisa selesai tanpa melepas roda. Batalkan, atau lepas satu!</string>
+    <string name="refused_collides">Tak muat: roda ini akan menabrak roda yang bergetar.</string>
+    <string name="refused_fixed">Roda ini terpasang mati di papan.</string>
+    <string name="refused_no_gear">Pilih dulu roda dari kotak.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_belts">sabuk, yang menjaga arah putaran</string>
+    <string name="feature_rusted">roda berkarat, yang membuat semuanya macet</string>
+    <string name="feature_two_bells">dua lonceng yang harus berbunyi</string>
+    <string name="feature_crossed">sabuk silang, yang membalik arah putaran</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Permainanmu tersimpan, langkah demi langkah.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Berputar!</string>
+    <string name="win_title_1">Kring!</string>
+    <string name="win_title_2">Kaitan mantap!</string>
+    <string name="win_title_3">Tik-tak sempurna!</string>
+    <string name="win_title_4">Mekanik jempolan!</string>
+    <string name="win_title_5">Loncengnya bernyanyi!</string>
+    <string name="win_title_6">Presisi jam!</string>
+    <string name="win_title_7">Karya tangan ahli!</string>
+    <string name="win_praise_3">Tanpa bantuan, tanpa mundur: sempurna.</string>
+    <string name="win_praise_2">Tanpa satu petunjuk pun: hebat.</string>
+    <string name="win_praise_1">Lonceng berbunyi, dengan sedikit bantuan.</string>
+    <string name="win_moves">%1$d langkah, solusi dengan %2$d</string>
+    <string name="win_chest_open">Peti terbuka! Cap “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">Macet!</string>
+    <string name="lost_loop_text">Roda-roda ini membentuk lingkaran ganjil: tiap roda ingin berputar ke dua arah sekaligus.</string>
+    <string name="lost_rusted_title">Roda berkarat!</string>
+    <string name="lost_rusted_text">Roda berkarat ikut terbawa putaran: ia tak bisa berputar dan membuat semuanya macet.</string>
+    <string name="lost_wrong_title">Terbalik!</string>
+    <string name="lost_wrong_text">Lonceng berputar melawan panahnya: jalurnya perlu satu roda lagi, atau kurang satu.</string>
+    <string name="lost_undo">Batalkan langkah terakhir</string>
+    <string name="lost_restart">Mulai ulang</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getar</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Sentuh roda di kotak lalu as yang kosong, atau seret ke sana. Dua roda saling mengait saat giginya bersentuhan.</string>
+    <string name="how_2">Dua roda yang mengait berputar berlawanan arah. Sabuk menjaga arah; kalau disilang, sabuk membaliknya.</string>
+    <string name="how_3">Bunyikan lonceng, searah panahnya kalau ada. Lingkaran tiga roda, atau roda berkarat yang ikut berputar, membuat semuanya macet.</string>
+    <string name="how_4">Saat kamu menyeret roda, panahnya menunjukkan ke mana ia akan berputar. Batalkan, petunjuk, dan mulai ulang gratis tanpa batas.</string>
+    <string name="settings_fair">Di sini tak ada iklan, pembelian, nyawa, waktu tunggu, atau akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Sentuh lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">Buku Catatan Adjo</string>
+    <string name="album_progress">%1$d / %2$d level</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Cap didapat</string>
+    <string name="album_stamp_todo">Cap belum didapat</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d level dimenangkan di luar bengkel.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

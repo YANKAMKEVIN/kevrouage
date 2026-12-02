@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">लेवल %1$d फिर से शुरू करो</string>
+    <string name="home_daily_locked">आज की मशीन लेवल %1$d से</string>
+    <string name="home_daily_done">आज की मशीन पूरी हुई</string>
+    <string name="home_daily_pitch">रोज़ एक मशीन, सबके लिए एक जैसी</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d लेवल बाद संदूक</item>
+        <item quantity="other">%1$d लेवल बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">अद्जो की वर्कबेंच</string>
+    <string name="stage_1">घिरनियों की वर्कशॉप</string>
+    <string name="stage_2">पुराने पहियों का आँगन</string>
+    <string name="stage_3">दो घंटियों वाली छतरी</string>
+    <string name="stage_4">घड़ीसाज़ों की गली</string>
+    <string name="stage_5">बड़ा घंटा-घर</string>
+
+    <!-- Roues -->
+    <string name="size_small">छोटा</string>
+    <string name="size_medium">मँझला</string>
+    <string name="size_large">बड़ा</string>
+    <string name="gear_player">पहिया, %1$s</string>
+    <string name="gear_crank">हत्था</string>
+    <string name="gear_bell">घंटी</string>
+    <string name="gear_fixed">जड़ा हुआ पहिया, %1$s</string>
+    <string name="gear_rusted">ज़ंग लगा पहिया, %1$s</string>
+    <string name="axle_free">खाली धुरी</string>
+    <string name="spin_cw">घड़ी की सुई की दिशा में घूम रहा है</string>
+    <string name="spin_ccw">घड़ी की सुई की उलटी दिशा में घूम रहा है</string>
+    <string name="spin_none">रुका हुआ</string>
+    <string name="spin_want_cw">घड़ी की सुई की दिशा में घूमना चाहिए</string>
+    <string name="spin_want_ccw">घड़ी की सुई की उलटी दिशा में घूमना चाहिए</string>
+    <string name="axle_advised">सुझाई गई</string>
+    <plurals name="tray_slot">
+        <item quantity="one">पहिया, %2$s, डिब्बे में %1$d</item>
+        <item quantity="other">पहिया, %2$s, डिब्बे में %1$d</item>
+    </plurals>
+    <string name="tray_selected">चुना गया</string>
+
+    <!-- Partie -->
+    <string name="game_level">लेवल %1$d</string>
+    <string name="game_daily">आज की मशीन</string>
+    <string name="game_hard">कठिन लेवल</string>
+    <string name="game_beyond">वर्कशॉप से आगे</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_moves_short">पहिये</string>
+    <string name="game_moves">%1$d चालें चलीं, हल %2$d पहियों में</string>
+    <string name="tool_undo">वापस लो</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">फिर खेलो</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">डिब्बे के पहिये को छुओ, फिर खाली धुरी को: हत्था घंटी बजा देगा।</string>
+    <string name="lesson_sizes">जब दो पहियों के दाँत छूते हैं, तो वे आपस में फँसते हैं: सही नाप चुनो।</string>
+    <string name="lesson_direction">पास-पास के पहिये उलटी दिशा में घूमते हैं। घंटी के तीर के पीछे चलो।</string>
+    <string name="lesson_jam">त्रिकोण में लगे तीन पहिये अटक जाते हैं: कोई और रास्ता ढूँढो।</string>
+    <string name="hint_rings">चमकती धुरी पर एक %1$s पहिया लगाओ: वह घंटी को छूता है।</string>
+    <string name="hint_toward">चमकती धुरी पर एक %1$s पहिया लगाओ: वह घुमाव पकड़कर घंटी की ओर ले जाता है।</string>
+    <string name="hint_direction">छोटे रास्ते से घंटी उलटी घूमेगी: चमकती धुरी से होकर जाओ, वहाँ एक %1$s पहिया लगाओ।</string>
+    <string name="hint_useless">चमकता पहिया हटाओ: वह किसी घूमती चीज़ को नहीं छूता।</string>
+    <string name="hint_in_the_way">चमकता पहिया हटाओ: वह किसी काम के पहिये की जगह घेरे है।</string>
+    <string name="hint_none">यहाँ कोई सुझाव नहीं: तुम ही तय करो।</string>
+    <string name="dead_end">अब कोई पहिया हटाए बिना पूरा नहीं होगा। एक चाल वापस लो या एक पहिया हटाओ!</string>
+    <string name="refused_collides">जगह नहीं: यह काँपते पहिये से टकरा जाएगा।</string>
+    <string name="refused_fixed">यह पहिया तख़्ते में जड़ा हुआ है।</string>
+    <string name="refused_no_gear">पहले डिब्बे से एक पहिया चुनो।</string>
+    <string name="upcoming">लेवल %1$d: %2$s</string>
+    <string name="feature_belts">पट्टे, जो दिशा वही रखते हैं</string>
+    <string name="feature_rusted">ज़ंग लगे पहिये, जो सब कुछ अटका देते हैं</string>
+    <string name="feature_two_bells">दो घंटियाँ बजानी हैं</string>
+    <string name="feature_crossed">क्रॉस पट्टे, जो दिशा उलट देते हैं</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">तुम्हारा खेल हर चाल के साथ सहेजा जाता है।</string>
+    <string name="pause_resume">जारी रखो</string>
+    <string name="pause_restart">शुरू से</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">घूम गया!</string>
+    <string name="win_title_1">टन-टन!</string>
+    <string name="win_title_2">क्या फँसे हैं!</string>
+    <string name="win_title_3">टिक-टिक एकदम सही!</string>
+    <string name="win_title_4">बारीक कारीगरी!</string>
+    <string name="win_title_5">घंटी गा उठी!</string>
+    <string name="win_title_6">घड़ी जैसा सटीक!</string>
+    <string name="win_title_7">उस्तादों वाला काम!</string>
+    <string name="win_praise_3">न कोई मदद, न पीछे जाना: एकदम सही।</string>
+    <string name="win_praise_2">एक भी संकेत नहीं: शाबाश।</string>
+    <string name="win_praise_1">घंटी बज गई, थोड़ी मदद के साथ।</string>
+    <string name="win_moves">%1$d चालें, हल %2$d में</string>
+    <string name="win_chest_open">संदूक खुला! “%1$s” की मुहर तुम्हारी कॉपी में जुड़ गई।</string>
+    <string name="win_unlock">अगले लेवल में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ो</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">अटक गया!</string>
+    <string name="lost_loop_text">ये पहिये विषम घेरा बनाते हैं: हर पहिया एक साथ दोनों दिशाओं में घूमना चाहता है।</string>
+    <string name="lost_rusted_title">ज़ंग लगा पहिया!</string>
+    <string name="lost_rusted_text">ज़ंग लगा पहिया घुमाव में फँस गया: वह घूमता नहीं और सब कुछ अटका देता है।</string>
+    <string name="lost_wrong_title">उलटा!</string>
+    <string name="lost_wrong_text">घंटी अपने तीर के उलटी घूम रही है: रास्ते में एक पहिया ज़्यादा या एक कम चाहिए।</string>
+    <string name="lost_undo">आख़िरी चाल वापस लो</string>
+    <string name="lost_restart">शुरू से</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">आवाज़ें</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">डिब्बे के पहिये को छुओ, फिर खाली धुरी को, या उसे खींचकर ले जाओ। जब दो पहियों के दाँत छूते हैं, तो वे आपस में फँसते हैं।</string>
+    <string name="how_2">आपस में फँसे दो पहिये उलटी दिशा में घूमते हैं। पट्टा दिशा वही रखता है; क्रॉस हो तो उलट देता है।</string>
+    <string name="how_3">घंटी बजाओ, और अगर उस पर तीर है तो उसी दिशा में। तीन पहियों का घेरा, या घूमने में खिंचा ज़ंग लगा पहिया, सब कुछ अटका देता है।</string>
+    <string name="how_4">पहिया खींचते समय उसका तीर बताता है कि वह किधर घूमेगा। वापस लेना, संकेत और फिर से शुरू करना मुफ़्त हैं, बिना किसी सीमा के।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न ख़रीदारी, न लाइफ़, न इंतज़ार, न अकाउंट। सब कुछ बिना इंटरनेट के चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाओ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुओ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">अद्जो की कॉपी</string>
+    <string name="album_progress">%1$d / %2$d लेवल</string>
+    <string name="album_locked">लेवल %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर जीतनी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबी लड़ी: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी लड़ी: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और वर्कशॉप से आगे %1$d लेवल जीता।</item>
+        <item quantity="other">और वर्कशॉप से आगे %1$d लेवल जीते।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

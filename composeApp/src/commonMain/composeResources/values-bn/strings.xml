@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যাও</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">লেভেল %1$d আবার শুরু করো</string>
+    <string name="home_daily_locked">আজকের যন্ত্র লেভেল %1$d থেকে</string>
+    <string name="home_daily_done">আজকের যন্ত্র সম্পূর্ণ</string>
+    <string name="home_daily_pitch">রোজ একটা যন্ত্র, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$d লেভেল পরে সিন্দুক</item>
+        <item quantity="other">আর %1$d লেভেল পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Ateliers de la campagne -->
+    <string name="stage_0">আদজোর কাজের টেবিল</string>
+    <string name="stage_1">কপিকলের কারখানা</string>
+    <string name="stage_2">পুরোনো চাকার উঠোন</string>
+    <string name="stage_3">দুই ঘণ্টার মণ্ডপ</string>
+    <string name="stage_4">ঘড়িওয়ালাদের গলি</string>
+    <string name="stage_5">বড় ঘণ্টাঘর</string>
+
+    <!-- Roues -->
+    <string name="size_small">ছোট</string>
+    <string name="size_medium">মাঝারি</string>
+    <string name="size_large">বড়</string>
+    <string name="gear_player">চাকা, %1$s</string>
+    <string name="gear_crank">হাতল</string>
+    <string name="gear_bell">ঘণ্টা</string>
+    <string name="gear_fixed">আটকানো চাকা, %1$s</string>
+    <string name="gear_rusted">মরচে-ধরা চাকা, %1$s</string>
+    <string name="axle_free">খালি অক্ষদণ্ড</string>
+    <string name="spin_cw">ঘড়ির কাঁটার দিকে ঘুরছে</string>
+    <string name="spin_ccw">ঘড়ির কাঁটার উল্টো দিকে ঘুরছে</string>
+    <string name="spin_none">থেমে আছে</string>
+    <string name="spin_want_cw">ঘড়ির কাঁটার দিকে ঘুরতে হবে</string>
+    <string name="spin_want_ccw">ঘড়ির কাঁটার উল্টো দিকে ঘুরতে হবে</string>
+    <string name="axle_advised">পরামর্শ</string>
+    <plurals name="tray_slot">
+        <item quantity="one">চাকা, %2$s, বাক্সে %1$dটি</item>
+        <item quantity="other">চাকা, %2$s, বাক্সে %1$dটি</item>
+    </plurals>
+    <string name="tray_selected">বাছাই করা</string>
+
+    <!-- Partie -->
+    <string name="game_level">লেভেল %1$d</string>
+    <string name="game_daily">আজকের যন্ত্র</string>
+    <string name="game_hard">কঠিন লেভেল</string>
+    <string name="game_beyond">কারখানার বাইরে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_moves_short">চাকা</string>
+    <string name="game_moves">%1$d চাল খেলা হয়েছে, সমাধান %2$dটি চাকায়</string>
+    <string name="tool_undo">ফেরাও</string>
+    <string name="tool_hint">ইঙ্গিত</string>
+    <string name="tool_restart">আবার খেলো</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_place">বাক্সের চাকাটা ছোঁও, তারপর খালি অক্ষদণ্ডটা: হাতল ঘণ্টা বাজিয়ে দেবে।</string>
+    <string name="lesson_sizes">দুটো চাকার দাঁত ছুঁলে তারা খাঁজে খাঁজে মেলে: ঠিক মাপটা বেছে নাও।</string>
+    <string name="lesson_direction">পাশাপাশি দুটো চাকা উল্টো দিকে ঘোরে। ঘণ্টার তীর ধরে এগোও।</string>
+    <string name="lesson_jam">ত্রিভুজে বসানো তিনটে চাকা আটকে যায়: অন্য পথ খোঁজো।</string>
+    <string name="hint_rings">জ্বলজ্বলে অক্ষদণ্ডে একটা %1$s চাকা বসাও: সেটা ঘণ্টাকে ছোঁয়।</string>
+    <string name="hint_toward">জ্বলজ্বলে অক্ষদণ্ডে একটা %1$s চাকা বসাও: সেটা ঘোরাটা ধরে ঘণ্টার দিকে নিয়ে যায়।</string>
+    <string name="hint_direction">ছোট পথে গেলে ঘণ্টা উল্টো ঘুরবে: জ্বলজ্বলে অক্ষদণ্ড দিয়ে যাও, সেখানে একটা %1$s চাকা বসাও।</string>
+    <string name="hint_useless">জ্বলজ্বলে চাকাটা সরাও: ঘুরছে এমন কিছুই সেটা ছোঁয় না।</string>
+    <string name="hint_in_the_way">জ্বলজ্বলে চাকাটা সরাও: সেটা একটা কাজের চাকার জায়গা দখল করে আছে।</string>
+    <string name="hint_none">এখানে কিছু বলার নেই: তুমিই ঠিক করো।</string>
+    <string name="dead_end">চাকা না সরিয়ে আর শেষ করা যাবে না। চাল ফেরাও, বা একটা চাকা সরাও!</string>
+    <string name="refused_collides">জায়গা নেই: কাঁপতে থাকা চাকাটার সঙ্গে ধাক্কা লাগবে।</string>
+    <string name="refused_fixed">এই চাকাটা তক্তায় আটকানো।</string>
+    <string name="refused_no_gear">আগে বাক্স থেকে একটা চাকা বেছে নাও।</string>
+    <string name="upcoming">লেভেল %1$d: %2$s</string>
+    <string name="feature_belts">বেল্ট, যা দিক একই রাখে</string>
+    <string name="feature_rusted">মরচে-ধরা চাকা, যা সব আটকে দেয়</string>
+    <string name="feature_two_bells">দুটো ঘণ্টা বাজাতে হবে</string>
+    <string name="feature_crossed">ক্রস বেল্ট, যা দিক উল্টে দেয়</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">তোমার খেলা প্রতিটা চালে সেভ হয়ে থাকে।</string>
+    <string name="pause_resume">চালিয়ে যাও</string>
+    <string name="pause_restart">নতুন করে শুরু</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">ঘুরছে!</string>
+    <string name="win_title_1">ঢং ঢং!</string>
+    <string name="win_title_2">দারুণ খাপে খাপ!</string>
+    <string name="win_title_3">টিক-টক একদম ঠিক!</string>
+    <string name="win_title_4">সূক্ষ্ম কারিগরি!</string>
+    <string name="win_title_5">ঘণ্টা গান গাইছে!</string>
+    <string name="win_title_6">ঘড়ির মতো নিখুঁত!</string>
+    <string name="win_title_7">ওস্তাদের হাতের কাজ!</string>
+    <string name="win_praise_3">কোনো সাহায্য নেই, ফিরে যাওয়া নেই: নিখুঁত।</string>
+    <string name="win_praise_2">একটাও ইঙ্গিত ছাড়া: দারুণ খেলেছ।</string>
+    <string name="win_praise_1">ঘণ্টা বাজল, একটু সাহায্য নিয়ে।</string>
+    <string name="win_moves">%1$d চাল, সমাধান %2$dটিতে</string>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” সিলমোহর তোমার খাতায় যোগ হলো।</string>
+    <string name="win_unlock">পরের লেভেলে: %1$s।</string>
+    <string name="win_continue">এগিয়ে চলো</string>
+
+    <!-- Échec -->
+    <string name="lost_loop_title">আটকে গেছে!</string>
+    <string name="lost_loop_text">এই চাকাগুলো বিজোড় বৃত্ত বানিয়েছে: প্রত্যেকটা একসঙ্গে দুই দিকে ঘুরতে চায়।</string>
+    <string name="lost_rusted_title">মরচে-ধরা চাকা!</string>
+    <string name="lost_rusted_text">মরচে-ধরা চাকাটা ঘোরার মধ্যে পড়ে গেছে: সেটা ঘোরে না, সব আটকে দেয়।</string>
+    <string name="lost_wrong_title">উল্টো!</string>
+    <string name="lost_wrong_text">ঘণ্টা তার তীরের উল্টো ঘুরছে: পথে একটা চাকা বেশি বা একটা কম লাগবে।</string>
+    <string name="lost_undo">শেষ চালটা ফেরাও</string>
+    <string name="lost_restart">নতুন করে শুরু</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবে</string>
+    <string name="how_1">বাক্সের একটা চাকা ছোঁও, তারপর খালি অক্ষদণ্ড, বা টেনে নিয়ে যাও। দুটো চাকার দাঁত ছুঁলে তারা খাঁজে খাঁজে মেলে।</string>
+    <string name="how_2">খাঁজে মেলা দুটো চাকা উল্টো দিকে ঘোরে। বেল্ট দিক একই রাখে; ক্রস করলে উল্টে দেয়।</string>
+    <string name="how_3">ঘণ্টা বাজাও, আর তীর থাকলে সেই দিকেই। তিনটে চাকার বৃত্ত, বা ঘোরায় টেনে আনা মরচে-ধরা চাকা, সব আটকে দেয়।</string>
+    <string name="how_4">চাকা টানার সময় তার তীর দেখায় সেটা কোন দিকে ঘুরবে। ফেরানো, ইঙ্গিত আর নতুন করে শুরু বিনামূল্যে, কোনো সীমা ছাড়াই।</string>
+    <string name="settings_fair">এখানে বিজ্ঞাপন নেই, কেনাকাটা নেই, লাইফ নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছে দাও</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছোঁও</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet de l'horlogère -->
+    <string name="album_title">আদজোর খাতা</string>
+    <string name="album_progress">%1$d / %2$d লেভেল</string>
+    <string name="album_locked">লেভেল %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিলমোহর পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিলমোহর জেতা বাকি</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর কারখানার বাইরে %1$d লেভেল জেতা হয়েছে।</item>
+        <item quantity="other">আর কারখানার বাইরে %1$d লেভেল জেতা হয়েছে।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>
