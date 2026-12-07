@@ -116,7 +116,7 @@ fun HomeScreenContent(
                         title = false,
                     )
                     // Le plateau de l'établi tient le bas de l'écran : l'écrou d'action tombe sous le pouce (vers 75 %).
-                    EtabliBois(Modifier.fillMaxWidth().height(bench), Alignment.TopCenter) {
+                    EtabliBois(Modifier.fillMaxWidth().height(bench), Alignment.TopCenter, loosePieces = true) {
                         Actions(state, onEvent, Modifier.padding(horizontal = Spacing.l).padding(top = Spacing.l), atTop = true)
                     }
                 }

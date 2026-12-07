@@ -11,6 +11,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.unit.dp
@@ -25,6 +26,7 @@ import dev.kevin.kevrouage.ui.theme.EtabliColors
 fun EtabliBois(
     modifier: Modifier = Modifier,
     contentAlignment: Alignment = Alignment.Center,
+    loosePieces: Boolean = false,
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(
@@ -38,6 +40,8 @@ fun EtabliBois(
                     val radius = size.minDimension * r
                     Triple(c, radius, Brush.radialGradient(listOf(EtabliColors.OilStain, Color.Transparent), c, radius))
                 }
+            val piece = PIECE.toPx()
+            val nut = Path()
             onDrawBehind {
                 drawRect(Color.Black.copy(alpha = SHADOW), Offset(0f, -edge * 2), Size(size.width, edge * 2))
                 drawRect(wood)
@@ -49,11 +53,25 @@ fun EtabliBois(
                     }
                 }
                 drawRect(EtabliColors.TracingFaded, Offset.Zero, Size(size.width, edge), alpha = LIP_ALPHA)
+                if (loosePieces) drawLoosePieces(piece, nut)
             }
         },
         contentAlignment = contentAlignment,
         content = content,
     )
+}
+
+/** Quelques pièces laissées sur l'établi, en bas : deux écrous et une rondelle. */
+private fun DrawScope.drawLoosePieces(
+    r: Float,
+    nut: Path,
+) {
+    drawNut(Offset(size.width * NUT_A_X, size.height - r * 2), r, NUT_A_TURN, SteelNut, nut)
+    drawNut(Offset(size.width * NUT_B_X, size.height - r * 3), r * SMALLER, NUT_B_TURN, SteelNut, nut)
+    val washer = Offset(size.width * WASHER_X, size.height - r * 2.2f)
+    drawCircle(Color.Black, r, washer + Offset(0f, r * DROP), alpha = SHADOW)
+    drawCircle(EtabliColors.SteelShine, r, washer)
+    drawCircle(EtabliColors.WoodDeep, r * WASHER_HOLE, washer)
 }
 
 /** Le fil du bois : de longues ondes presque horizontales, une tous les [step] pixels. */
@@ -82,5 +100,14 @@ private const val RING = 0.55f
 private const val RING_ALPHA = 0.35f
 private const val LIP_ALPHA = 0.3f
 private val GRAIN = 7.dp
+private val PIECE = 14.dp
+private const val NUT_A_X = 0.12f
+private const val NUT_B_X = 0.22f
+private const val WASHER_X = 0.86f
+private const val NUT_A_TURN = 12f
+private const val NUT_B_TURN = 41f
+private const val SMALLER = 0.7f
+private const val WASHER_HOLE = 0.45f
+private const val DROP = 0.15f
 private val EDGE = 3.dp
 private val STAINS = listOf(Triple(0.16f, 0.65f, 0.45f), Triple(0.86f, 0.3f, 0.35f))
