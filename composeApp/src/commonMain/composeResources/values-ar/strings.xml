@@ -3,6 +3,7 @@
     <string name="back">رجوع</string>
 
     <!-- Accueil -->
+    <string name="home_play">ركِّب</string>
     <string name="home_resume">متابعة المستوى %1$d</string>
     <string name="home_daily_locked">آلة اليوم ابتداءً من المستوى %1$d</string>
     <string name="home_daily_done">أُنجزت آلة اليوم</string>

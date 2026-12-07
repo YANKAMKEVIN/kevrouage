@@ -3,6 +3,7 @@
     <string name="back">Kembali</string>
 
     <!-- Accueil -->
+    <string name="home_play">Rakit</string>
     <string name="home_resume">Lanjutkan level %1$d</string>
     <string name="home_daily_locked">Mekanisme hari ini mulai level %1$d</string>
     <string name="home_daily_done">Mekanisme hari ini selesai</string>

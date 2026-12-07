@@ -3,6 +3,7 @@
     <string name="back">Voltar</string>
 
     <!-- Accueil -->
+    <string name="home_play">Engrenar</string>
     <string name="home_resume">Retomar o nível %1$d</string>
     <string name="home_daily_locked">Mecanismo do dia a partir do nível %1$d</string>
     <string name="home_daily_done">Mecanismo do dia concluído</string>

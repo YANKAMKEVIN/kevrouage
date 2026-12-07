@@ -3,6 +3,7 @@
     <string name="back">ফিরে যাও</string>
 
     <!-- Accueil -->
+    <string name="home_play">জোড়া লাগাও</string>
     <string name="home_resume">লেভেল %1$d আবার শুরু করো</string>
     <string name="home_daily_locked">আজকের যন্ত্র লেভেল %1$d থেকে</string>
     <string name="home_daily_done">আজকের যন্ত্র সম্পূর্ণ</string>

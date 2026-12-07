@@ -3,6 +3,7 @@
     <string name="back">Back</string>
 
     <!-- Accueil -->
+    <string name="home_play">Gear up</string>
     <string name="home_resume">Resume level %1$d</string>
     <string name="home_daily_locked">Mechanism of the day from level %1$d</string>
     <string name="home_daily_done">Mechanism of the day complete</string>
