@@ -24,7 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -57,22 +57,23 @@ import dev.kevin.kevrouage.ui.components.LocalAnimated
 import dev.kevin.kevrouage.ui.components.MAX_STARS
 import dev.kevin.kevrouage.ui.components.Mascot
 import dev.kevin.kevrouage.ui.components.Mood
-import dev.kevin.kevrouage.ui.components.OutlinedText
 import dev.kevin.kevrouage.ui.components.Panel
-import dev.kevin.kevrouage.ui.components.ProgressPill
+import dev.kevin.kevrouage.ui.components.ProgressGauge
+import dev.kevin.kevrouage.ui.etabli.PlaqueRivetee
 import dev.kevin.kevrouage.ui.text.label
 import dev.kevin.kevrouage.ui.text.stageName
 import dev.kevin.kevrouage.ui.text.victoryTitle
-import dev.kevin.kevrouage.ui.theme.AtelierColors
 import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
+import dev.kevin.kevrouage.ui.theme.EtabliColors
 import dev.kevin.kevrouage.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Adjo l'horlogère dans une pose qui change,
+ * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre sur sa plaque
+ * orange rivetée, Adjo l'horlogère dans une pose qui change,
  * étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre.
  */
 @Composable
@@ -110,13 +111,12 @@ fun WinOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
             ) {
-                OutlinedText(
+                PlaqueRivetee(
                     stringResource(victoryTitle(overlay.title)),
-                    AtelierTheme.type.display,
-                    AtelierColors.Ink,
-                    Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(AtelierColors.White, AtelierColors.Sun)),
-                    outlineWidth = Dimens.titleOutline,
+                    AtelierTheme.type.title,
+                    Modifier.rotate(TITLE_TILT).semantics { heading() },
+                    face = EtabliColors.Safety,
+                    ink = EtabliColors.Graphite,
                 )
                 Mascot(victoryMood(overlay), Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                 Stars(overlay.stars, shown)
@@ -170,7 +170,7 @@ private fun Stars(
             Icon(
                 AtelierIcons.Star,
                 contentDescription = null,
-                tint = if (lit) AtelierColors.Sun else AtelierColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) EtabliColors.Safety else EtabliColors.Tracing.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -224,7 +224,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            ProgressGauge((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = AtelierTheme.type.label,
@@ -257,3 +257,4 @@ private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f
 private const val SIDE_STAR = 0.8f
+private const val TITLE_TILT = -2f

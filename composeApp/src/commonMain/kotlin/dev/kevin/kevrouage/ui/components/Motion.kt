@@ -12,7 +12,10 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 
-/** Faux pendant les parcours automatisés : aucune animation sans fin, l'écran est au repos tout de suite. */
+/**
+ * Faux pendant les parcours automatisés, et quand le système demande moins d'animations : aucune animation
+ * sans fin, l'écran est au repos tout de suite.
+ */
 val LocalAnimated = staticCompositionLocalOf { true }
 
 /**

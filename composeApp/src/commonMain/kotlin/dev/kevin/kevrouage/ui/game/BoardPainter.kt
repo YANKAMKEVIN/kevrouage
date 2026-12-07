@@ -1,6 +1,5 @@
 package dev.kevin.kevrouage.ui.game
 
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -16,6 +15,8 @@ import dev.kevin.kevrouage.domain.model.GearSize
 import dev.kevin.kevrouage.domain.model.Role
 import dev.kevin.kevrouage.scene.BoardGeometry
 import dev.kevin.kevrouage.scene.GearPose
+import dev.kevin.kevrouage.ui.etabli.drawBlueprintSheet
+import dev.kevin.kevrouage.ui.etabli.drawCenterMark
 import dev.kevin.kevrouage.ui.theme.AtelierColors
 import dev.kevin.kevrouage.ui.theme.MetalColors
 import dev.kevin.kevrouage.ui.theme.metal
@@ -28,65 +29,19 @@ import kotlin.math.hypot
 fun BoardGeometry.center(axle: Int): Offset = axle(axle).let { Offset(it.x, it.y) }
 
 /**
- * La planche de bois clair : veinure, et une frise pyrogravée sur le pourtour (traits et points,
- * comme les motifs brûlés des ateliers d'ici). Elle ne bouge jamais.
+ * Le plan du mécanisme : une planche de calque quadrillée au crayon bleu, scotchée sur l'établi. Elle ne
+ * bouge jamais, et se dessine sans rien allouer.
  */
 fun DrawScope.drawPlank(g: BoardGeometry) {
     val inset = g.unit * PLANK_INSET
-    val top = Offset(inset, inset)
-    val plank = Size(g.width - 2 * inset, g.boardHeight - 2 * inset)
-    val corner = CornerRadius(g.unit * CORNER)
-    drawRoundRect(AtelierColors.Shadow, top + Offset(0f, g.unit * SHADOW), plank, corner)
-    drawRoundRect(AtelierColors.Wood, top, plank, corner)
-    var y = top.y + g.unit * GRAIN
-    var row = 0
-    while (y < top.y + plank.height - g.unit) {
-        val wave =
-            Path().apply {
-                moveTo(top.x + g.unit, y)
-                val bend = if (row % 2 == 0) g.unit * BEND else -g.unit * BEND
-                quadraticTo(g.width / 2, y + bend, g.width - top.x - g.unit, y)
-            }
-        drawPath(wave, AtelierColors.WoodGrain, alpha = GRAIN_ALPHA, style = Stroke(g.unit * THIN))
-        y += g.unit * GRAIN
-        row++
-    }
-    drawFrieze(top, plank, g.unit)
-    drawRoundRect(AtelierColors.WoodEdge, top, plank, corner, style = Stroke(g.unit * EDGE))
+    drawBlueprintSheet(Offset(inset, inset), Size(g.width - 2 * inset, g.boardHeight - 2 * inset))
 }
 
-/** Frise du pourtour : une suite de tirets et de points, régulière. */
-private fun DrawScope.drawFrieze(
-    top: Offset,
-    plank: Size,
-    unit: Float,
-) {
-    val band = unit * BAND
-    val step = unit * FRIEZE_STEP
-    var x = top.x + band
-    var i = 0
-    while (x < top.x + plank.width - band) {
-        for (y in listOf(top.y + band / 2, top.y + plank.height - band / 2)) {
-            if (i % 2 == 0) {
-                drawLine(AtelierColors.WoodEdge, Offset(x - step / 4, y), Offset(x + step / 4, y), unit * THIN * 2, StrokeCap.Round)
-            } else {
-                drawCircle(AtelierColors.WoodEdge, unit * THIN * 1.5f, Offset(x, y))
-            }
-        }
-        x += step / 2
-        i++
-    }
-}
-
-/** Un axe libre : un trou cerclé dans la planche. */
+/** Un axe libre : son perçage repéré sur le plan, cercle et croix d'axe. */
 fun DrawScope.drawSocket(
     c: Offset,
     unit: Float,
-) {
-    drawCircle(AtelierColors.WoodDeep, unit * SOCKET, c)
-    drawCircle(AtelierColors.WoodEdge, unit * SOCKET, c, style = Stroke(unit * THIN))
-    drawCircle(AtelierColors.Ink, unit * PIN, c)
-}
+) = drawCenterMark(c, unit)
 
 /** Métal d'une roue selon son rôle : la rouille a sa propre teinte, le reste suit la taille. */
 fun metalFor(
@@ -245,17 +200,7 @@ fun DrawScope.drawBellArrows(
 }
 
 private const val PLANK_INSET = 0.3f
-private const val CORNER = 1.2f
-private const val SHADOW = 0.25f
-private const val GRAIN = 1.6f
-private const val BEND = 0.5f
-private const val GRAIN_ALPHA = 0.45f
 private const val THIN = 0.08f
-private const val EDGE = 0.2f
-private const val BAND = 0.9f
-private const val FRIEZE_STEP = 1.4f
-private const val SOCKET = 0.5f
-private const val PIN = 0.2f
 private const val KNOB_AT = 0.72f
 private const val ARM = 0.42f
 private const val KNOB = 0.62f

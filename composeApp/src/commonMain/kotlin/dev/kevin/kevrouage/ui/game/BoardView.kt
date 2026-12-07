@@ -35,6 +35,7 @@ import dev.kevin.kevrouage.ui.components.LocalAnimated
 import dev.kevin.kevrouage.ui.theme.AtelierColors
 import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
+import dev.kevin.kevrouage.ui.theme.onSteel
 import kotlin.math.PI
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -71,7 +72,7 @@ fun BoardView(
         } while (scene.animating(t) || pulsing || (animated && t < flashAt + FLASH_MS))
     }
     val measurer = rememberTextMeasurer()
-    val countStyle = AtelierTheme.type.label
+    val countStyle = AtelierTheme.type.label.onSteel()
     val current by rememberUpdatedState(state)
     val send by rememberUpdatedState(onEvent)
     BoxWithConstraints(modifier.fillMaxSize()) {

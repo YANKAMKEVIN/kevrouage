@@ -1,21 +1,19 @@
 package dev.kevin.kevrouage.ui.game
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -41,13 +39,17 @@ import dev.kevin.kevrouage.resources.tool_hint
 import dev.kevin.kevrouage.resources.tool_restart
 import dev.kevin.kevrouage.resources.tool_undo
 import dev.kevin.kevrouage.ui.components.AtelierIcons
-import dev.kevin.kevrouage.ui.components.RoundIconButton
+import dev.kevin.kevrouage.ui.components.IconButton
+import dev.kevin.kevrouage.ui.components.LocalUiFeedback
 import dev.kevin.kevrouage.ui.components.pulse
+import dev.kevin.kevrouage.ui.etabli.ClePlate
+import dev.kevin.kevrouage.ui.etabli.EtabliBois
+import dev.kevin.kevrouage.ui.etabli.SteelTag
 import dev.kevin.kevrouage.ui.text.stageName
-import dev.kevin.kevrouage.ui.theme.AtelierColors
 import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
 import dev.kevin.kevrouage.ui.theme.Spacing
+import dev.kevin.kevrouage.ui.theme.onSteel
 import org.jetbrains.compose.resources.stringResource
 
 /** Barre du haut : pause à gauche, niveau au centre, gestes joués et roues de la solution à droite. */
@@ -58,7 +60,7 @@ fun GameTopBar(
 ) {
     val movesLabel = stringResource(Res.string.game_moves, state.moves, state.par)
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
-        RoundIconButton(
+        IconButton(
             AtelierIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
@@ -69,7 +71,7 @@ fun GameTopBar(
                 is GameMode.Route -> {
                     Text(
                         stringResource(Res.string.game_level, mode.number),
-                        style = AtelierTheme.type.heading,
+                        style = AtelierTheme.type.heading.onSteel(),
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
@@ -80,60 +82,69 @@ fun GameTopBar(
                         } else {
                             stringResource(stageName(Campaign.stage(mode.number)))
                         },
-                        style = AtelierTheme.type.label,
+                        style = AtelierTheme.type.label.onSteel(soft = true),
                     )
                 }
                 is GameMode.Daily ->
                     Text(
                         stringResource(Res.string.game_daily),
-                        style = AtelierTheme.type.heading,
+                        style = AtelierTheme.type.heading.onSteel(),
                         modifier = Modifier.semantics { heading() },
                     )
             }
         }
-        Column(
+        SteelTag(
             Modifier
                 .align(Alignment.CenterEnd)
-                .clip(CircleShape)
-                .background(AtelierColors.Paper)
-                .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
                 .testTag("gestes")
                 .clearAndSetSemantics { contentDescription = movesLabel },
-            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("${state.moves} / ${state.par}", style = AtelierTheme.type.number)
-            Text(stringResource(Res.string.game_moves_short), style = AtelierTheme.type.caption)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("${state.moves} / ${state.par}", style = AtelierTheme.type.number.onSteel())
+                Text(stringResource(Res.string.game_moves_short), style = AtelierTheme.type.caption.onSteel(soft = true))
+            }
         }
     }
 }
 
-/** Les trois outils, gratuits et sans limite : annuler, indice, recommencer. */
+/** Les trois outils, gratuits et sans limite, posés en clés plates sur l'établi : annuler, indice, recommencer. */
 @Composable
 fun GameToolBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
     val playing = state.game.status == Status.PLAYING && state.overlay == Overlay.None
-    Row(
-        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Tool(
-            AtelierIcons.Undo,
-            stringResource(Res.string.tool_undo),
-            "annuler",
-            enabled = state.canUndo,
-            urgent = state.deadEnd && state.canUndo,
-        ) { onEvent(GameEvent.UndoClicked) }
-        Tool(AtelierIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(AtelierIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
-            onEvent(GameEvent.RestartClicked)
+    EtabliBois(Modifier.fillMaxWidth().height(Dimens.toolBar)) {
+        Row(
+            Modifier.fillMaxSize().padding(horizontal = Spacing.s),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Tools(state, playing, onEvent)
         }
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en jaune (impasse : il faut annuler). */
+@Composable
+private fun Tools(
+    state: GameUiState,
+    playing: Boolean,
+    onEvent: (GameEvent) -> Unit,
+) {
+    Tool(
+        AtelierIcons.Undo,
+        stringResource(Res.string.tool_undo),
+        "annuler",
+        enabled = state.canUndo,
+        urgent = state.deadEnd && state.canUndo,
+    ) { onEvent(GameEvent.UndoClicked) }
+    Tool(AtelierIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
+    Tool(AtelierIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+        onEvent(GameEvent.RestartClicked)
+    }
+}
+
+/** Un outil : une clé plate et son nom dessous. [urgent] la peint à l'orange et la fait battre (impasse : il faut annuler). */
 @Composable
 private fun Tool(
     icon: ImageVector,
@@ -149,13 +160,16 @@ private fun Tool(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
-        RoundIconButton(
+        val feedback = LocalUiFeedback.current
+        ClePlate(
             icon = icon,
-            contentDescription = label,
-            onClick = onClick,
+            label = label,
+            onClick = {
+                feedback()
+                onClick()
+            },
             enabled = enabled,
-            size = Dimens.toolButton,
-            background = if (urgent) AtelierColors.Sun else AtelierColors.Paper,
+            urgent = urgent,
             modifier =
                 Modifier.testTag(tag).graphicsLayer {
                     scaleX = 1f + beat * URGENT_GROW
@@ -164,7 +178,7 @@ private fun Tool(
         )
         Text(
             label,
-            style = AtelierTheme.type.label.copy(color = if (enabled) AtelierColors.Ink else AtelierColors.InkSoft),
+            style = AtelierTheme.type.label.onSteel(soft = !enabled),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }
