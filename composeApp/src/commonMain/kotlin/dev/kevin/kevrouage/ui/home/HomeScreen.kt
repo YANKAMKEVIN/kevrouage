@@ -91,7 +91,7 @@ fun HomeScreenContent(
     ScreenBackground(Modifier.testTag("ecran-accueil")) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val wide = maxWidth > maxHeight
-            val mascot = min(Dimens.mascot, maxHeight * if (wide) MASCOT_WIDE else MASCOT_SHARE)
+            val mascot = min(Dimens.mascotHome, maxHeight * if (wide) MASCOT_WIDE else MASCOT_SHARE)
             Column(Modifier.fillMaxSize()) {
                 TopRow(state, onEvent)
                 if (wide) {
@@ -260,7 +260,7 @@ private fun Daily(
     }
 }
 
-private const val MASCOT_SHARE = 0.19f
-private const val MASCOT_WIDE = 0.3f
+private const val MASCOT_SHARE = 0.23f
+private const val MASCOT_WIDE = 0.28f
 private const val PLAY_GROW = 0.05f
 private const val TITLE_TILT = -2f

@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.EtabliColors
 import dev.kevin.kevrouage.ui.theme.Spacing
@@ -71,8 +72,8 @@ fun Fiche(
         }
         Text(
             text,
-            style = AtelierTheme.type.bodyStrong,
-            maxLines = 2,
+            style = AtelierTheme.type.bodyStrong.copy(fontSize = TEXT, lineHeight = LINE),
+            maxLines = MAX_LINES,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(start = Spacing.m, end = Spacing.m, top = Spacing.xs, bottom = Spacing.xs + STRIPE),
         )
@@ -110,7 +111,10 @@ private val NoticeTone.tab: Color
 private val NoticeTone.onTab: Color
     get() = if (this == NoticeTone.WARNING) EtabliColors.White else EtabliColors.Tracing
 
-private val TAB = 40.dp
+private val TAB = 34.dp
+private val TEXT = 15.sp
+private val LINE = 19.sp
+private const val MAX_LINES = 3
 private val ICON = 22.dp
 private val DROP = 3.dp
 private val STRIPE = 5.dp

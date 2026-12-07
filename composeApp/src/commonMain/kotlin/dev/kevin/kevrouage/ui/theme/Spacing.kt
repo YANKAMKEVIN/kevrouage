@@ -33,9 +33,10 @@ object Dimens {
     val star = 22.dp
     val starBig = 54.dp
     val mascot = 150.dp
+    val mascotHome = 190.dp
     val stamp = 64.dp
     val hand = 54.dp
-    val messageStrip = 64.dp
+    val messageStrip = 76.dp
     val toolWidth = 76.dp
     val mascotSmall = 96.dp
     val chip = 36.dp

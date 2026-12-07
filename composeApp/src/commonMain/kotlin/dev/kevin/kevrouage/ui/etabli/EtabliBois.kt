@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.unit.dp
 import dev.kevin.kevrouage.ui.theme.EtabliColors
 
@@ -41,9 +42,11 @@ fun EtabliBois(
                 drawRect(Color.Black.copy(alpha = SHADOW), Offset(0f, -edge * 2), Size(size.width, edge * 2))
                 drawRect(wood)
                 drawPath(grain, EtabliColors.WoodDeep, alpha = GRAIN_ALPHA, style = Stroke(edge / 2))
-                stains.forEach { (c, r, brush) ->
-                    drawCircle(brush, r, c)
-                    drawCircle(EtabliColors.WoodDeep, r * RING, c, alpha = RING_ALPHA, style = Stroke(edge / 2))
+                clipRect {
+                    stains.forEach { (c, r, brush) ->
+                        drawCircle(brush, r, c)
+                        drawCircle(EtabliColors.WoodDeep, r * RING, c, alpha = RING_ALPHA, style = Stroke(edge / 2))
+                    }
                 }
                 drawRect(EtabliColors.TracingFaded, Offset.Zero, Size(size.width, edge), alpha = LIP_ALPHA)
             }

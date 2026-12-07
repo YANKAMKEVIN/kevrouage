@@ -41,7 +41,7 @@ class EtabliPaletteTest {
     }
 
     @Test
-    fun `l'action orange porte du graphite, et l'alerte du blanc`() {
+    fun `l'action orange porte du graphite et l'alerte du blanc`() {
         assertContrast("graphite sur orange", EtabliPalette.GRAPHITE, EtabliPalette.SAFETY)
         assertContrast("blanc sur alerte", EtabliPalette.WHITE, EtabliPalette.ALERT)
         assertContrast("orange (icônes, étoiles) sur l'acier", EtabliPalette.SAFETY, EtabliPalette.STEEL, GRAPHIC)
