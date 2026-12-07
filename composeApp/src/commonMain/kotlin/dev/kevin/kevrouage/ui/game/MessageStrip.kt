@@ -1,28 +1,17 @@
 package dev.kevin.kevrouage.ui.game
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevrouage.domain.campaign.Lesson
 import dev.kevin.kevrouage.domain.model.Refusal
 import dev.kevin.kevrouage.domain.session.Hint
@@ -46,25 +35,16 @@ import dev.kevin.kevrouage.resources.refused_no_gear
 import dev.kevin.kevrouage.resources.upcoming
 import dev.kevin.kevrouage.ui.components.AtelierIcons
 import dev.kevin.kevrouage.ui.text.label
-import dev.kevin.kevrouage.ui.theme.AtelierColors
-import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
 import dev.kevin.kevrouage.ui.theme.Spacing
+import dev.kevin.kit.ui.skin.LocalGameSkin
+import dev.kevin.kit.ui.skin.NoticeTone
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-private enum class Tone(
-    val background: Color,
-    val border: Color,
-) {
-    INFO(AtelierColors.Paper, AtelierColors.SandLine),
-    ADVICE(AtelierColors.Paper, AtelierColors.Sun),
-    WARNING(AtelierColors.Paper, AtelierColors.Danger),
-}
-
 private class Message(
     val text: String,
-    val tone: Tone,
+    val tone: NoticeTone,
     val icon: ImageVector?,
 )
 
@@ -83,22 +63,12 @@ fun MessageStrip(
         contentAlignment = Alignment.Center,
     ) {
         if (message != null) {
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(Dimens.cardRadius))
-                    .background(message.tone.background)
-                    .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
-                    .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
-                    .testTag("conseil")
-                    .semantics { liveRegion = LiveRegionMode.Polite },
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = AtelierColors.Ink, modifier = Modifier.size(Dimens.star))
-                }
-                Text(message.text, style = AtelierTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            }
+            LocalGameSkin.current.Notice(
+                message.text,
+                message.tone,
+                message.icon,
+                Modifier.testTag("conseil").semantics { liveRegion = LiveRegionMode.Polite },
+            )
         }
     }
 }
@@ -110,13 +80,13 @@ private fun messageFor(state: GameUiState): Message? {
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        refused != null -> Message(stringResource(refused.reason.text), Tone.WARNING, AtelierIcons.Lock)
-        hint is Hint.Place || hint is Hint.Remove -> Message(hintText(hint), Tone.ADVICE, AtelierIcons.Hint)
-        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, AtelierIcons.Undo)
-        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, AtelierIcons.Hint)
-        lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
+        refused != null -> Message(stringResource(refused.reason.text), NoticeTone.WARNING, AtelierIcons.Lock)
+        hint is Hint.Place || hint is Hint.Remove -> Message(hintText(hint), NoticeTone.ADVICE, AtelierIcons.Hint)
+        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), NoticeTone.WARNING, AtelierIcons.Undo)
+        hint == Hint.None -> Message(stringResource(Res.string.hint_none), NoticeTone.ADVICE, AtelierIcons.Hint)
+        lesson != null -> Message(stringResource(lesson.text), NoticeTone.ADVICE, null)
         upcoming != null ->
-            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, AtelierIcons.Lock)
+            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), NoticeTone.INFO, AtelierIcons.Lock)
         else -> null
     }
 }

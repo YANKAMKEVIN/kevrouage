@@ -42,14 +42,15 @@ import dev.kevin.kevrouage.ui.components.ButtonStyle
 import dev.kevin.kevrouage.ui.components.Mascot
 import dev.kevin.kevrouage.ui.components.Mood
 import dev.kevin.kevrouage.ui.components.Panel
-import dev.kevin.kevrouage.ui.theme.AtelierColors
+import dev.kevin.kevrouage.ui.etabli.PlaqueRivetee
 import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
+import dev.kevin.kevrouage.ui.theme.EtabliColors
 import dev.kevin.kevrouage.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Voile sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
+/** Voile d'atelier sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
 @Composable
 fun Scrim(
     modifier: Modifier = Modifier,
@@ -59,7 +60,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(AtelierColors.Scrim)
+            .background(EtabliColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -111,8 +112,8 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Échec : court, il dit quelle règle a cassé, sans punition. Un toucher retire la dernière roue et remet en jeu ;
- * rien n'est perdu, il n'y a ni vies ni attente.
+ * Échec : court, il dit quelle règle a cassé (sur une plaque rouge de danger), sans punition. Un toucher
+ * retire la dernière roue et remet en jeu ; rien n'est perdu, il n'y a ni vies ni attente.
  */
 @Composable
 fun LostOverlay(
@@ -132,11 +133,12 @@ fun LostOverlay(
         ) {
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
-                Text(
+                PlaqueRivetee(
                     stringResource(title),
-                    style = AtelierTheme.type.title,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().semantics { heading() },
+                    AtelierTheme.type.title,
+                    Modifier.align(Alignment.CenterHorizontally).semantics { heading() },
+                    face = EtabliColors.Alert,
+                    ink = EtabliColors.White,
                 )
                 Text(
                     stringResource(text),

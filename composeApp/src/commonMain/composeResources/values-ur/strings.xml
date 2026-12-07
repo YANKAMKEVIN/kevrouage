@@ -3,6 +3,7 @@
     <string name="back">واپس</string>
 
     <!-- Accueil -->
+    <string name="home_play">جوڑو</string>
     <string name="home_resume">لیول %1$d دوبارہ شروع کرو</string>
     <string name="home_daily_locked">آج کی مشین لیول %1$d سے</string>
     <string name="home_daily_done">آج کی مشین مکمل</string>

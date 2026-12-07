@@ -4,6 +4,7 @@
     <string name="back">Retour</string>
 
     <!-- Accueil -->
+    <string name="home_play">Engrener</string>
     <string name="home_resume">Reprendre le niveau %1$d</string>
     <string name="home_daily_locked">Mécanisme du jour dès le niveau %1$d</string>
     <string name="home_daily_done">Mécanisme du jour réussi</string>

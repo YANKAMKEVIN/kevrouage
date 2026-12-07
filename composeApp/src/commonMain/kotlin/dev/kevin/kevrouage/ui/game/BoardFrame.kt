@@ -17,6 +17,7 @@ import dev.kevin.kevrouage.scene.BoardGeometry
 import dev.kevin.kevrouage.scene.BoardScene
 import dev.kevin.kevrouage.scene.GearPose
 import dev.kevin.kevrouage.ui.theme.AtelierColors
+import dev.kevin.kevrouage.ui.theme.EtabliColors
 import dev.kevin.kevrouage.ui.theme.metal
 
 /** Ce que le dessin d'une image doit savoir en plus de la scène. */
@@ -56,7 +57,7 @@ fun DrawScope.drawBoard(
     val level = game.level
     drawPlank(g)
     level.axles.indices.forEach { if (game.gearAt(it) == null || it == held?.from) drawSocket(g.center(it), g.unit) }
-    drawRing(g, marks.hintAxle.coerceAtLeast(0), marks.hintSize, AtelierColors.Sun, if (marks.hintAxle >= 0) marks.beat else 0f)
+    drawRing(g, marks.hintAxle.coerceAtLeast(0), marks.hintSize, EtabliColors.Pencil, if (marks.hintAxle >= 0) marks.beat else 0f)
     level.axles.indices.forEach { axle ->
         val size = game.gearAt(axle) ?: return@forEach
         if (axle == held?.from) return@forEach
@@ -68,11 +69,11 @@ fun DrawScope.drawBoard(
         drawPlankGear(g, ghost.axle, ghost.size, null, pose, 0f, alpha = 1f - ghost.progress)
     }
     drawBellArrows(g, game)
-    if (marks.culprit >= 0) drawRing(g, marks.culprit, game.gearAt(marks.culprit), AtelierColors.Danger, marks.flash)
+    if (marks.culprit >= 0) drawRing(g, marks.culprit, game.gearAt(marks.culprit), EtabliColors.Alert, marks.flash)
     val jam = game.motion.jam
     if (game.status == Status.LOST) {
-        jam?.axles?.forEach { drawRing(g, it, game.gearAt(it), AtelierColors.Danger, JAM_RING) }
-        if (jam == null) level.bells.forEach { drawRing(g, it.axle, it.size, AtelierColors.Danger, JAM_RING) }
+        jam?.axles?.forEach { drawRing(g, it, game.gearAt(it), EtabliColors.Alert, JAM_RING) }
+        if (jam == null) level.bells.forEach { drawRing(g, it.axle, it.size, EtabliColors.Alert, JAM_RING) }
     }
     drawTray(g, game, marks, held, measurer, countStyle)
     if (held != null) drawHeld(g, game, held)
@@ -94,7 +95,7 @@ private fun DrawScope.drawHeld(
                 PreviewKind.TURNS -> AtelierColors.Ink
                 PreviewKind.RINGS -> AtelierColors.Good
                 PreviewKind.IDLE -> AtelierColors.InkSoft
-                PreviewKind.COLLIDES, PreviewKind.JAMS, PreviewKind.WRONG_WAY -> AtelierColors.Danger
+                PreviewKind.COLLIDES, PreviewKind.JAMS, PreviewKind.WRONG_WAY -> EtabliColors.Alert
             }
         val spin = preview.spin
         if (spin != null) drawSpinArrow(c, pitch + g.unit * ARROW_GAP, spin, color, g.unit * ARROW_WIDTH)
@@ -122,21 +123,21 @@ private fun DrawScope.drawTray(
     val unit = g.slotSize * TRAY_UNIT
     val box = Offset(g.width * TRAY_SIDE, g.boardHeight + g.trayHeight * TRAY_TOP)
     val boxSize = Size(g.width * (1 - 2 * TRAY_SIDE), g.trayHeight * (1 - 2 * TRAY_TOP))
-    drawRoundRect(AtelierColors.WoodDeep, box, boxSize, CornerRadius(unit * 2))
-    drawRoundRect(AtelierColors.WoodEdge, box, boxSize, CornerRadius(unit * 2), style = Stroke(unit * TRAY_EDGE))
+    drawRoundRect(EtabliColors.Steel, box, boxSize, CornerRadius(unit))
+    drawRoundRect(EtabliColors.SteelShine, box, boxSize, CornerRadius(unit), style = Stroke(unit * TRAY_EDGE))
     GearSize.entries.forEach { size ->
         val c = g.traySlot(size).let { Offset(it.x, it.y) }
         val half = g.slotSize / 2
         val total = game.level.trayCount(size)
         val left = game.inTray(size) - if (held != null && held.from == -1 && held.size == size) 1 else 0
-        drawRoundRect(AtelierColors.SandDeep, Offset(c.x - half, c.y - half), Size(g.slotSize, g.slotSize), CornerRadius(unit))
+        drawRoundRect(EtabliColors.SteelDeep, Offset(c.x - half, c.y - half), Size(g.slotSize, g.slotSize), CornerRadius(unit))
         if (total == 0) return@forEach
         val r = g.trayRadius(size)
         val gearUnit = r / size.radius
         drawGear(c, r, size.teeth, 0f, size.metal, gearUnit, size.ordinal + 1, if (left > 0) 1f else EMPTY_ALPHA)
         if (size == marks.selected && left > 0) {
             drawRoundRect(
-                AtelierColors.Action,
+                EtabliColors.Safety,
                 Offset(c.x - half, c.y - half),
                 Size(g.slotSize, g.slotSize),
                 CornerRadius(unit),

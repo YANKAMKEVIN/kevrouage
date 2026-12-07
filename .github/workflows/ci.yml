@@ -10,6 +10,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      captures:
+        description: "Seulement les captures d'écran, copiées dans le journal (outils/captures-du-journal.py)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,6 +26,7 @@ concurrency:
 jobs:
   qualite:
     name: Style, analyse et tests (JVM + bureau)
+    if: ${{ !inputs.captures }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -48,6 +54,7 @@ jobs:
 
   apk:
     name: APK Android (debug, release signée, tests instrumentés)
+    if: ${{ !inputs.captures }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
@@ -105,6 +112,25 @@ jobs:
             apk/kevrouage-debug.apk
             apk/kevrouage-tests.apk
           retention-days: 7
+
+  # Lancé à la main (workflow_dispatch, captures = vrai) : les captures du bureau imprimées dans le journal,
+  # pour relire l'interface quand les artefacts ne sont pas accessibles. Les autres travaux ne partent pas.
+  captures:
+    name: Captures dans le journal
+    if: ${{ inputs.captures }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Captures (téléphone portrait et couché, ordinateur)
+        env:
+          CAPTURES_JOURNAL: "1"
+        run: ./gradlew --no-daemon :composeApp:desktopTest --tests 'dev.kevin.kevrouage.apercu.ScreenCapturesTest'
 
   emulateur:
     name: Parcours complet sur Android (émulateur)

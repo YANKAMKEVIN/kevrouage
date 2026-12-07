@@ -3,6 +3,7 @@
     <string name="back">वापस</string>
 
     <!-- Accueil -->
+    <string name="home_play">जोड़ो</string>
     <string name="home_resume">लेवल %1$d फिर से शुरू करो</string>
     <string name="home_daily_locked">आज की मशीन लेवल %1$d से</string>
     <string name="home_daily_done">आज की मशीन पूरी हुई</string>

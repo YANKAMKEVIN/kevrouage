@@ -3,6 +3,7 @@
     <string name="back">Назад</string>
 
     <!-- Accueil -->
+    <string name="home_play">Сцепить</string>
     <string name="home_resume">Продолжить уровень %1$d</string>
     <string name="home_daily_locked">Механизм дня — с уровня %1$d</string>
     <string name="home_daily_done">Механизм дня собран</string>

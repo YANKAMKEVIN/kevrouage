@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,7 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -57,22 +58,23 @@ import dev.kevin.kevrouage.ui.components.LocalAnimated
 import dev.kevin.kevrouage.ui.components.MAX_STARS
 import dev.kevin.kevrouage.ui.components.Mascot
 import dev.kevin.kevrouage.ui.components.Mood
-import dev.kevin.kevrouage.ui.components.OutlinedText
 import dev.kevin.kevrouage.ui.components.Panel
-import dev.kevin.kevrouage.ui.components.ProgressPill
+import dev.kevin.kevrouage.ui.components.ProgressGauge
+import dev.kevin.kevrouage.ui.etabli.PlaqueRivetee
 import dev.kevin.kevrouage.ui.text.label
 import dev.kevin.kevrouage.ui.text.stageName
 import dev.kevin.kevrouage.ui.text.victoryTitle
-import dev.kevin.kevrouage.ui.theme.AtelierColors
 import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kevrouage.ui.theme.Dimens
+import dev.kevin.kevrouage.ui.theme.EtabliColors
 import dev.kevin.kevrouage.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Adjo l'horlogère dans une pose qui change,
+ * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre sur sa plaque
+ * orange rivetée, Adjo l'horlogère dans une pose qui change,
  * étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre.
  */
 @Composable
@@ -100,52 +102,101 @@ fun WinOverlay(
         if (animated) Confetti(Modifier.fillMaxSize())
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val screen = maxHeight
-            val buttonTop = screen * BUTTON_AT
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .height(buttonTop)
-                    .padding(horizontal = Spacing.l)
-                    .padding(top = Spacing.l),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
-            ) {
-                OutlinedText(
-                    stringResource(victoryTitle(overlay.title)),
-                    AtelierTheme.type.display,
-                    AtelierColors.Ink,
-                    Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(AtelierColors.White, AtelierColors.Sun)),
-                    outlineWidth = Dimens.titleOutline,
-                )
-                Mascot(victoryMood(overlay), Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
-                Stars(overlay.stars, shown)
-                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
-            }
-            Column(
-                Modifier.align(Alignment.TopCenter).offset(y = buttonTop),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                AppButton(
-                    when (mode) {
-                        is GameMode.Route -> stringResource(Res.string.game_level, mode.number + 1)
-                        is GameMode.Daily -> stringResource(Res.string.win_continue)
-                    },
-                    { onEvent(GameEvent.NextClicked) },
-                    Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
-                    ButtonStyle.PRIMARY,
-                )
-                if (mode is GameMode.Route) {
-                    AppButton(
-                        stringResource(Res.string.pause_home),
-                        { onEvent(GameEvent.HomeClicked) },
-                        Modifier.testTag("victoire-accueil"),
-                        ButtonStyle.GHOST,
-                        small = true,
-                    )
+            if (maxWidth > maxHeight) {
+                // Téléphone couché : la fête à gauche, le bilan et l'écrou du niveau suivant à droite.
+                Row(
+                    Modifier.fillMaxSize().padding(Spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(
+                        Modifier.weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
+                    ) { Celebration(overlay, shown, min(Dimens.mascot, screen * MASCOT_WIDE)) }
+                    Column(
+                        Modifier.weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+                    ) {
+                        Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
+                        NextButtons(mode, onEvent)
+                    }
                 }
+            } else {
+                Portrait(overlay, mode, shown, screen, onEvent)
             }
+        }
+    }
+}
+
+/** Téléphone debout : la fête au-dessus, l'écrou du niveau suivant à 72 % de la hauteur, sous le pouce. */
+@Composable
+private fun BoxScope.Portrait(
+    overlay: Overlay.Won,
+    mode: GameMode,
+    shown: Int,
+    screen: Dp,
+    onEvent: (GameEvent) -> Unit,
+) {
+    val buttonTop = screen * BUTTON_AT
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .height(buttonTop)
+            .padding(horizontal = Spacing.l)
+            .padding(top = Spacing.l),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+    ) {
+        Celebration(overlay, shown, min(Dimens.mascot, screen * MASCOT_SHARE))
+        Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
+    }
+    Column(Modifier.align(Alignment.TopCenter).offset(y = buttonTop)) { NextButtons(mode, onEvent) }
+}
+
+/** Le titre sur sa plaque orange rivetée, Adjo dans sa pose du jour, et les étoiles. */
+@Composable
+private fun Celebration(
+    overlay: Overlay.Won,
+    shown: Int,
+    mascot: Dp,
+) {
+    PlaqueRivetee(
+        stringResource(victoryTitle(overlay.title)),
+        AtelierTheme.type.title,
+        Modifier.rotate(TITLE_TILT).semantics { heading() },
+        face = EtabliColors.Safety,
+        ink = EtabliColors.Graphite,
+    )
+    Mascot(victoryMood(overlay), Modifier.size(mascot))
+    Stars(overlay.stars, shown)
+}
+
+/** L'écrou du niveau suivant, tout de suite sous le pouce, et le retour à l'accueil en discret. */
+@Composable
+private fun NextButtons(
+    mode: GameMode,
+    onEvent: (GameEvent) -> Unit,
+) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        AppButton(
+            when (mode) {
+                is GameMode.Route -> stringResource(Res.string.game_level, mode.number + 1)
+                is GameMode.Daily -> stringResource(Res.string.win_continue)
+            },
+            { onEvent(GameEvent.NextClicked) },
+            Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
+            ButtonStyle.PRIMARY,
+        )
+        if (mode is GameMode.Route) {
+            AppButton(
+                stringResource(Res.string.pause_home),
+                { onEvent(GameEvent.HomeClicked) },
+                Modifier.testTag("victoire-accueil"),
+                ButtonStyle.GHOST,
+                small = true,
+            )
         }
     }
 }
@@ -170,7 +221,7 @@ private fun Stars(
             Icon(
                 AtelierIcons.Star,
                 contentDescription = null,
-                tint = if (lit) AtelierColors.Sun else AtelierColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) EtabliColors.Safety else EtabliColors.Tracing.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -224,7 +275,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            ProgressGauge((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = AtelierTheme.type.label,
@@ -254,6 +305,8 @@ private fun Rewards(overlay: Overlay.Won) {
 private const val STAGGER_MS = 300L
 private const val BUTTON_AT = 0.72f
 private const val MASCOT_SHARE = 0.2f
+private const val MASCOT_WIDE = 0.3f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f
 private const val SIDE_STAR = 0.8f
+private const val TITLE_TILT = -2f

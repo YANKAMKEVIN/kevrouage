@@ -47,9 +47,10 @@ import dev.kevin.kevrouage.resources.settings_version
 import dev.kevin.kevrouage.ui.components.AppButton
 import dev.kevin.kevrouage.ui.components.MenuScaffold
 import dev.kevin.kevrouage.ui.components.Panel
-import dev.kevin.kevrouage.ui.theme.AtelierColors
 import dev.kevin.kevrouage.ui.theme.AtelierTheme
+import dev.kevin.kevrouage.ui.theme.EtabliColors
 import dev.kevin.kevrouage.ui.theme.Spacing
+import dev.kevin.kevrouage.ui.theme.onSteel
 import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -86,7 +87,7 @@ fun SettingsScreenContent(
                     Switch(
                         checked = state.haptics,
                         onCheckedChange = null,
-                        colors = SwitchDefaults.colors(checkedTrackColor = AtelierColors.Action, checkedThumbColor = AtelierColors.White),
+                        colors = SwitchDefaults.colors(checkedTrackColor = EtabliColors.Safety, checkedThumbColor = EtabliColors.Graphite),
                     )
                 }
             }
@@ -96,7 +97,7 @@ fun SettingsScreenContent(
                     style = AtelierTheme.type.heading,
                     modifier = Modifier.semantics { heading() },
                 )
-                LanguageChoices(stringResource(Res.string.language_device), AtelierTheme.type.bodyStrong, AtelierColors.Action)
+                LanguageChoices(stringResource(Res.string.language_device), AtelierTheme.type.bodyStrong, EtabliColors.PencilDark)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = AtelierTheme.type.heading, modifier = Modifier.semantics { heading() })
@@ -115,7 +116,7 @@ fun SettingsScreenContent(
             )
             Text(
                 stringResource(Res.string.settings_version, state.version),
-                style = AtelierTheme.type.caption,
+                style = AtelierTheme.type.caption.onSteel(soft = true),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -136,9 +137,9 @@ private fun Volume(
         onValueChange = onChange,
         colors =
             SliderDefaults.colors(
-                thumbColor = AtelierColors.Action,
-                activeTrackColor = AtelierColors.Action,
-                inactiveTrackColor = AtelierColors.SandLine,
+                thumbColor = EtabliColors.SafetyDeep,
+                activeTrackColor = EtabliColors.Safety,
+                inactiveTrackColor = EtabliColors.SteelShine,
             ),
         modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
     )

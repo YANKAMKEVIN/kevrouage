@@ -3,6 +3,7 @@
     <string name="back">返回</string>
 
     <!-- Accueil -->
+    <string name="home_play">咬合</string>
     <string name="home_resume">继续第 %1$d 关</string>
     <string name="home_daily_locked">第 %1$d 关起开放每日机关</string>
     <string name="home_daily_done">今日机关已完成</string>

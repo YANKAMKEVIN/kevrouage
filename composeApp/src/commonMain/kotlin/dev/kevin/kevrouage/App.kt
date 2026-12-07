@@ -17,6 +17,8 @@ import dev.kevin.kevrouage.ui.theme.AtelierTheme
 import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.ui.PlatformServices
 import dev.kevin.kit.ui.i18n.LocalizedApp
+import dev.kevin.kit.ui.skin.LocalIdleMotion
+import dev.kevin.kit.ui.skin.prefersReducedMotion
 import org.koin.compose.koinInject
 
 /** Point d'entrée Compose partagé par Android, iOS et le bureau (tests). Koin est démarré par la plateforme. */
@@ -34,12 +36,15 @@ fun App(
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { controller.onBackground(true) }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { controller.onBackground(false) }
+    // Parcours automatisés, ou animations réduites dans les réglages du système : tout se met au repos.
+    val animated = !config.fast && !prefersReducedMotion()
     LocalizedApp(language) {
         AtelierTheme {
             CompositionLocalProvider(
                 LocalUiFeedback provides controller::uiTap,
                 LocalEdgeSwipeBack provides services.edgeSwipeBack,
-                LocalAnimated provides !config.fast,
+                LocalAnimated provides animated,
+                LocalIdleMotion provides animated,
             ) {
                 AppNavHost(navigator)
             }

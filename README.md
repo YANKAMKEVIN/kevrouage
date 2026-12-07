@@ -26,9 +26,17 @@ les tailles, le sens, le blocage), des niveaux sans fin ensuite, un coffre et un
 croisées), et un mécanisme du jour qui fait grandir une série. Chaque niveau a une solution unique en
 un minimum de roues, vérifiée par le solveur dans les tests.
 
-Direction artistique : tout est dessiné en code (planche de bois clair à frise pyrogravée, laiton,
-cuivre et acier, foulard en wax d'Adjo), dans un atelier de réparation d'une ville d'Afrique de l'Ouest
-ou centrale d'aujourd'hui.
+Direction artistique « Établi et plans au crayon » : l'interface est faite de ce dont le jeu parle.
+Le fond est une tôle d'acier perforée ; les textes sont sur des plans en papier calque, cadrés et
+quadrillés au crayon bleu, avec leur cartouche ; on agit sur l'établi de bois huilé taché d'huile.
+Le bouton principal est une barre à six pans orange de sécurité dont l'écrou se visse d'un sixième de
+tour sous le doigt (« Engrener ») ; les icônes sont des écrous, les outils de la partie des clés plates,
+le nom du jeu est frappé sur une plaque rivetée (police Black Ops One). Au repos, un couple
+d'engrenages tracé au crayon tourne lentement derrière Adjo (immobile si le système demande moins
+d'animations). Palette : acier #3B4046, calque #D8D2C2, orange #E08A1E, crayon #2F6FB0, contrastes
+vérifiés dans les tests du moteur (`EtabliPaletteTest`). Le gabarit commun (`kit/ui`, `GameSkin`)
+demande chaque pièce à l'habillage du jeu (`ui/etabli/EtabliSkin.kt`). Tout est dessiné en code, dans
+un atelier de réparation d'une ville d'Afrique de l'Ouest ou centrale d'aujourd'hui.
 
 ## Architecture
 
@@ -73,11 +81,23 @@ iPhone. Les contrôles d'ergonomie sont automatisés : un seul écran avant de j
 moins de dix secondes, bouton principal sous le pouce, cibles d'au moins 44 dp, contraste des textes,
 simulation des daltonismes.
 
+Captures d'écran sans téléphone : `ScreenCapturesTest` (bureau) rend l'accueil, le carnet, les réglages,
+une partie, la pause, l'indice, l'échec et la victoire en téléphone debout (390 × 844 dp, densité 2),
+couché et sur ordinateur, dans `composeApp/build/reports/captures`. Quand seuls les journaux de la CI
+sont lisibles, lancer le travail « Captures dans le journal » (CI lancée à la main avec `captures` =
+vrai ; les autres travaux ne partent pas), puis reconstruire les images :
+
+```bash
+gh api -X POST repos/yankamkevin/kevrouage/actions/workflows/ci.yml/dispatches -f ref=<branche> -F 'inputs[captures]=true'
+gh api repos/yankamkevin/kevrouage/actions/jobs/<id>/logs > journal.txt
+python3 outils/captures-du-journal.py journal.txt captures/
+```
+
 La version est dans le fichier `VERSION`. Pour signer l'APK avec la clé de Kevin, ajouter les secrets
 `ANDROID_KEYSTORE_BASE64` et `ANDROID_KEYSTORE_PASSWORD` au dépôt ; sans eux, l'APK est signé avec une
 clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
+Polices Black Ops One et Nunito (SIL Open Font License ; celle de Black Ops One dans `composeApp/licences/`). Sons, musique, icône et illustrations créés pour
 le jeu, par synthèse et dessin en code.
