@@ -103,7 +103,7 @@ fun HomeScreenContent(
                             Blueprint(state, mascot, Modifier.weight(1f).fillMaxWidth(), title = true)
                         }
                         EtabliBois(Modifier.width(Dimens.benchSide).fillMaxHeight().padding(start = Spacing.l)) {
-                            Actions(state, onEvent, Modifier.padding(Spacing.l))
+                            Actions(state, onEvent, Modifier.padding(Spacing.l), atTop = false)
                         }
                     }
                 } else {
@@ -114,8 +114,9 @@ fun HomeScreenContent(
                         Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.l),
                         title = false,
                     )
-                    EtabliBois(Modifier.fillMaxWidth()) {
-                        Actions(state, onEvent, Modifier.padding(horizontal = Spacing.l, vertical = Spacing.xl))
+                    // Le plateau de l'établi tient le bas de l'écran : l'écrou d'action tombe sous le pouce (vers 75 %).
+                    EtabliBois(Modifier.fillMaxWidth().height(maxHeight * BENCH_SHARE), Alignment.TopCenter) {
+                        Actions(state, onEvent, Modifier.padding(horizontal = Spacing.l).padding(top = Spacing.l), atTop = true)
                     }
                 }
             }
@@ -208,11 +209,12 @@ private fun Actions(
     state: HomeUiState,
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier,
+    atTop: Boolean,
 ) {
     Column(
         modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m, if (atTop) Alignment.Top else Alignment.CenterVertically),
     ) {
         val beat by pulse(active = state.level == 1 && !state.inProgress)
         AppButton(
@@ -264,3 +266,4 @@ private const val MASCOT_SHARE = 0.23f
 private const val MASCOT_WIDE = 0.28f
 private const val PLAY_GROW = 0.05f
 private const val TITLE_TILT = -2f
+private const val BENCH_SHARE = 0.3f
