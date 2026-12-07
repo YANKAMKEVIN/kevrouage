@@ -91,6 +91,7 @@ fun HomeScreenContent(
     ScreenBackground(Modifier.testTag("ecran-accueil")) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val wide = maxWidth > maxHeight
+            val bench = maxHeight * BENCH_SHARE
             val mascot = min(Dimens.mascotHome, maxHeight * if (wide) MASCOT_WIDE else MASCOT_SHARE)
             Column(Modifier.fillMaxSize()) {
                 TopRow(state, onEvent)
@@ -115,7 +116,7 @@ fun HomeScreenContent(
                         title = false,
                     )
                     // Le plateau de l'établi tient le bas de l'écran : l'écrou d'action tombe sous le pouce (vers 75 %).
-                    EtabliBois(Modifier.fillMaxWidth().height(maxHeight * BENCH_SHARE), Alignment.TopCenter) {
+                    EtabliBois(Modifier.fillMaxWidth().height(bench), Alignment.TopCenter) {
                         Actions(state, onEvent, Modifier.padding(horizontal = Spacing.l).padding(top = Spacing.l), atTop = true)
                     }
                 }
