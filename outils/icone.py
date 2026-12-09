@@ -146,17 +146,29 @@ def rendre(jobs: list[tuple[str, int, pathlib.Path]]) -> None:
 
 DENSITIES = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 
+LOGO = ROOT / "outils/icone-vitrine.webp"
+
+
+def logo_vitrine() -> None:
+    """L'icône du lanceur (Android, iOS, vitrine) : le logo peint choisi pour la vitrine, en pleine icône.
+
+    Sur Android, il remplit tout le premier plan adaptatif (108 dp) : le lanceur n'en montre que le centre.
+    """
+    logo = Image.open(LOGO).convert("RGB")
+    for name, k in DENSITIES.items():
+        out = RES / f"mipmap-{name}/ic_launcher_foreground.webp"
+        logo.resize((round(108 * k),) * 2, Image.LANCZOS).save(out, "WEBP", quality=92, method=6)
+    logo.resize((1024, 1024), Image.LANCZOS).save(IOS / "AppIcon.appiconset/AppIcon-512@2x.png", "PNG", optimize=True)
+    for size in (512, 48):
+        logo.resize((size, size), Image.LANCZOS).save(VITRINE / f"icone-{size}.png", "PNG", optimize=True)
+
+
 if __name__ == "__main__":
     jobs = []
     for name, k in DENSITIES.items():
-        jobs.append((premier_plan(), round(108 * k), RES / f"mipmap-{name}/ic_launcher_foreground.webp"))
         jobs.append((demarrage(), round(288 * k), RES / f"drawable-{name}/splash_icon.webp"))
-    jobs.append((plein(), 1024, IOS / "AppIcon.appiconset/AppIcon-512@2x.png"))
     for i, size in enumerate((200, 400, 600), start=1):
         jobs.append((svg(pose(0.9)), size, IOS / f"Splash.imageset/splash-{i}x.png"))
-    jobs.append((icone(), 512, VITRINE / "icone-512.png"))
-    jobs.append((icone(), 48, VITRINE / "icone-48.png"))
-    jobs.append((icone(saison=True), 512, VITRINE / "icone-saison-512.png"))
-    jobs.append((icone(saison=True), 48, VITRINE / "icone-saison-48.png"))
     rendre(jobs)
+    logo_vitrine()
     print(f"{len(jobs)} images écrites")
